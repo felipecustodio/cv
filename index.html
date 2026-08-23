@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-locale="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Felipe Scrochio Custodio - CV</title>
+    <title><!-- UI:PAGE_TITLE:START -->
+Felipe Scrochio Custódio - CV
+<!-- UI:PAGE_TITLE:END --></title>
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap">
@@ -116,6 +118,13 @@
             flex-wrap: wrap;
         }
 
+        .utility-nav__controls {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+        }
+
         .action-button {
             min-height: 44px;
             min-width: 44px;
@@ -187,6 +196,68 @@
         .theme-toggle__label { margin-left: 1.6rem; }
         html[data-theme="dark"] .theme-toggle__icon--sun { opacity: 0; transform: rotate(90deg) scale(.7); }
         html[data-theme="dark"] .theme-toggle__icon--moon { opacity: 1; transform: rotate(0) scale(1); }
+
+        .language-picker {
+            position: relative;
+        }
+
+        .language-picker__trigger {
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            border: 0;
+            padding: 0.75rem 0.6rem;
+            background: transparent;
+            color: var(--foreground);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: opacity var(--speed-fast) linear;
+        }
+
+        .language-picker__trigger:hover,
+        .language-picker__trigger:focus-visible { opacity: 0.62; }
+        .language-picker__trigger:focus-visible { outline: 3px solid var(--border); outline-offset: 3px; }
+        .language-picker__arrow {
+            width: 0;
+            height: 0;
+            border-left: 0.24rem solid transparent;
+            border-right: 0.24rem solid transparent;
+            border-top: 0.28rem solid currentColor;
+            transition: transform 160ms ease;
+        }
+
+        .language-picker__trigger[aria-expanded="true"] .language-picker__arrow { transform: rotate(180deg); }
+
+        .language-picker__menu {
+            position: absolute;
+            top: calc(100% - 0.2rem);
+            right: 0;
+            z-index: 2;
+            min-width: 10rem;
+            padding: 0.35rem;
+            border: 1px solid var(--border-light);
+            background: var(--background);
+            box-shadow: 0.35rem 0.35rem 0 var(--border-light);
+        }
+
+        .language-picker__menu a {
+            display: block;
+            padding: 0.55rem 0.65rem;
+            color: var(--foreground);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .language-picker__menu a:hover,
+        .language-picker__menu a:focus-visible,
+        .language-picker__menu a[aria-current="page"] { background: var(--muted); }
+        .language-picker__menu a:focus-visible { outline: 2px solid var(--border); outline-offset: -2px; }
 
         .action-button:focus-visible,
         .contact-link:focus-visible,
@@ -459,28 +530,56 @@
             <div class="utility-nav__links">
                 <a class="action-button" href="https://felipecustodio.dev" rel="noopener">
                     <span class="button-icon" aria-hidden="true"><i data-lucide="house"></i></span>
-                    <span>Home</span>
+                    <span><!-- UI:HOME:START -->
+Home
+<!-- UI:HOME:END --></span>
                 </a>
-                <a class="action-button" href="https://cv.felipecustodio.dev/resume.pdf" download="Felipe_Scrochio_Custodio_CV.pdf">
+                <a class="action-button" href="resume.pdf" download="Felipe_Scrochio_Custodio_CV.pdf">
                     <span class="button-icon" aria-hidden="true"><i data-lucide="download"></i></span>
-                    <span>Download PDF</span>
+                    <span><!-- UI:DOWNLOAD_PDF:START -->
+Download PDF
+<!-- UI:DOWNLOAD_PDF:END --></span>
                 </a>
             </div>
-            <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+            <div class="utility-nav__controls">
+            <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" data-label-dark="Dark mode" data-label-light="Light mode" data-switch-dark="Switch to dark mode" data-switch-light="Switch to light mode">
                 <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true"><i data-lucide="sun"></i></span>
                 <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true"><i data-lucide="moon"></i></span>
-                <span class="theme-toggle__label">Dark mode</span>
+                <span class="theme-toggle__label"><!-- UI:THEME_MODE:START -->
+Dark mode
+<!-- UI:THEME_MODE:END --></span>
             </button>
+            <!-- LANGUAGE_SWITCHER:START -->
+<div class="language-picker">
+                <button class="language-picker__trigger" type="button" aria-expanded="false" aria-controls="language-options" aria-label="Language">
+                    <span class="language-picker__current">English</span>
+                    <span class="language-picker__arrow" aria-hidden="true"></span>
+                </button>
+                <div class="language-picker__menu" id="language-options" hidden>
+                    <a href="./" aria-current="page">English</a>
+                    <a href="pt-br/">Português (Brasil)</a>
+                </div>
+            </div>
+<!-- LANGUAGE_SWITCHER:END -->
+            </div>
         </nav>
 
         <header class="hero">
-            <p class="hero-kicker">Curriculum Vitae</p>
-            <h1>Felipe Scrochio Custodio</h1>
-            <p class="hero-role">Software Engineer</p>
+            <p class="hero-kicker"><!-- UI:CURRICULUM_VITAE:START -->
+Curriculum Vitae
+<!-- UI:CURRICULUM_VITAE:END --></p>
+            <h1><!-- UI:NAME:START -->
+Felipe Scrochio Custódio
+<!-- UI:NAME:END --></h1>
+            <p class="hero-role"><!-- UI:ROLE:START -->
+Software Engineer
+<!-- UI:ROLE:END --></p>
             <div class="contact-row">
                 <a class="contact-button" href="mailto:felipe.crochi@gmail.com">
                     <span class="button-icon" aria-hidden="true"><i data-lucide="mail"></i></span>
-                    <span>Email</span>
+                    <span><!-- UI:EMAIL:START -->
+Email
+<!-- UI:EMAIL:END --></span>
                 </a>
                 <a class="contact-button" href="https://github.com/felipecustodio" target="_blank" rel="noopener">
                     <span class="button-icon" aria-hidden="true">
@@ -489,7 +588,9 @@
                             <path d="M15 22v-4a4 4 0 0 0-1-3.5c3.5-.4 7-1.7 7-7.5a5.8 5.8 0 0 0-1.6-4A5.4 5.4 0 0 0 19.3 1S18 0.6 15 2.6a13.4 13.4 0 0 0-6 0C6 0.6 4.7 1 4.7 1A5.4 5.4 0 0 0 4.6 4 5.8 5.8 0 0 0 3 8c0 5.8 3.5 7.1 7 7.5A4 4 0 0 0 9 18v4"></path>
                         </svg>
                     </span>
-                    <span>GitHub</span>
+                    <span><!-- UI:GITHUB:START -->
+GitHub
+<!-- UI:GITHUB:END --></span>
                 </a>
                 <a class="contact-button" href="https://www.linkedin.com/in/fscustodio" target="_blank" rel="noopener">
                     <span class="button-icon" aria-hidden="true">
@@ -501,7 +602,9 @@
                             <path d="M14 14a4 4 0 0 1 4-4"></path>
                         </svg>
                     </span>
-                    <span>LinkedIn</span>
+                    <span><!-- UI:LINKEDIN:START -->
+LinkedIn
+<!-- UI:LINKEDIN:END --></span>
                 </a>
             </div>
         </header>
@@ -509,7 +612,9 @@
         <section class="section" aria-labelledby="experience-heading">
             <h2 id="experience-heading" class="section-heading">
                 <span class="button-icon" aria-hidden="true"><i data-lucide="briefcase"></i></span>
-                <span>Experience</span>
+                <span><!-- UI:EXPERIENCE:START -->
+Experience
+<!-- UI:EXPERIENCE:END --></span>
             </h2>
             <div class="entries">
                 <!-- EXPERIENCE:START -->
@@ -599,7 +704,9 @@
         <section class="section" aria-labelledby="education-heading">
             <h2 id="education-heading" class="section-heading">
                 <span class="button-icon" aria-hidden="true"><i data-lucide="graduation-cap"></i></span>
-                <span>Education</span>
+                <span><!-- UI:EDUCATION:START -->
+Education
+<!-- UI:EDUCATION:END --></span>
             </h2>
             <div class="entries">
                 <!-- EDUCATION:START -->
@@ -645,7 +752,9 @@
         <section class="section" aria-labelledby="skills-heading">
             <h2 id="skills-heading" class="section-heading">
                 <span class="button-icon" aria-hidden="true"><i data-lucide="wrench"></i></span>
-                <span>Skills</span>
+                <span><!-- UI:SKILLS:START -->
+Skills
+<!-- UI:SKILLS:END --></span>
             </h2>
             <div class="skills-panel">
                 <!-- SKILLS:START -->
@@ -657,25 +766,48 @@
             </div>
         </section>
     </main>
-    <script>
+            <script>
         document.addEventListener("DOMContentLoaded", function () {
             if (typeof lucide !== "undefined") {
                 lucide.createIcons();
             }
             var toggle = document.querySelector(".theme-toggle");
             var root = document.documentElement;
-            if (!toggle) return;
+            var languagePicker = document.querySelector(".language-picker");
             function updateTheme() {
                 var isDark = root.dataset.theme === "dark";
+                if (!toggle) return;
                 toggle.setAttribute("aria-pressed", String(isDark));
-                toggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-                toggle.querySelector(".theme-toggle__label").textContent = isDark ? "Light mode" : "Dark mode";
+                toggle.setAttribute("aria-label", isDark ? toggle.dataset.switchLight : toggle.dataset.switchDark);
+                toggle.querySelector(".theme-toggle__label").textContent = isDark ? toggle.dataset.labelLight : toggle.dataset.labelDark;
             }
-            toggle.addEventListener("click", function () {
+            if (toggle) toggle.addEventListener("click", function () {
                 root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
                 try { localStorage.setItem("theme", root.dataset.theme); } catch (error) {}
                 updateTheme();
             });
+            if (languagePicker) {
+                var languageTrigger = languagePicker.querySelector(".language-picker__trigger");
+                var languageMenu = languagePicker.querySelector(".language-picker__menu");
+                function closeLanguageMenu() {
+                    languageTrigger.setAttribute("aria-expanded", "false");
+                    languageMenu.hidden = true;
+                }
+                languageTrigger.addEventListener("click", function () {
+                    var isOpen = languageTrigger.getAttribute("aria-expanded") === "true";
+                    languageTrigger.setAttribute("aria-expanded", String(!isOpen));
+                    languageMenu.hidden = isOpen;
+                });
+                document.addEventListener("click", function (event) {
+                    if (!languagePicker.contains(event.target)) closeLanguageMenu();
+                });
+                document.addEventListener("keydown", function (event) {
+                    if (event.key === "Escape") {
+                        closeLanguageMenu();
+                        languageTrigger.focus();
+                    }
+                });
+            }
             updateTheme();
         });
     </script>
