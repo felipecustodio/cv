@@ -504,15 +504,14 @@ def update_latex_file(data, file_path, locale="en", template_content=None):
         start_date = format_date(job.get('startDate'), locale)
         end_date = format_date(job.get('endDate'), locale)
         job_name = escape_latex(job.get('name', ''))
-        job_url_raw = job.get('url', '')
-        job_url = escape_latex(job_url_raw)
-        url_domain = escape_latex(job_url_raw.replace('https://', '').replace('http://', '').rstrip('/'))
+        job_url = escape_latex(job.get('url'))
+        company_heading = f'\\href{{{job_url}}}{{{job_name}}}' if job_url else job_name
         position = escape_latex(job.get('position', ''))
         location = escape_latex(job.get('location', ''))
         summary = escape_latex(job.get('summary', ''))
 
         work_latex += f'''  \\resumeSubheading
-      {{{job_name} \\href{{{job_url}}}{{{url_domain}}}}}{{{location}}}
+      {{{company_heading}}}{{{location}}}
       {{{position}}}{{{start_date} - {end_date}}}
       \\resumeItemListStart
         \\resumeItemNoTitle

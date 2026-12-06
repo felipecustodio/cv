@@ -253,7 +253,7 @@ class TestResumeUpdate(unittest.TestCase):
 
         # Check that the content has been updated - the names should be there regardless of escaping
         self.assertIn('Test Name', content)
-        self.assertIn('Test Company', content)
+        self.assertIn(r'\href{https://testcompany.com}{Test Company}', content)
         self.assertIn('Test Position', content)
         self.assertIn('Jan. 2020 - Dec. 2022', content)
         self.assertIn('Test University', content)
@@ -265,6 +265,17 @@ class TestResumeUpdate(unittest.TestCase):
         # as the implementation could use either approach
         self.assertTrue('English' in content and 'Native' in content)
         self.assertTrue('Python | JavaScript | Git' in content)
+
+    def test_update_latex_file_keeps_unlinked_company_name(self):
+        self.yaml_data['work'][0].pop('url')
+
+        update_latex_file(self.yaml_data, self.tex_path)
+
+        with open(self.tex_path, 'r') as f:
+            content = f.read()
+
+        self.assertIn(r'{Test Company}{Test Location}', content)
+        self.assertNotIn(r'\href{}', content)
 
     def test_update_html_file_raises_when_marker_missing(self):
         """Missing template markers should fail fast instead of silently skipping."""
