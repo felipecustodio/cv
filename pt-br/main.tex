@@ -12,31 +12,24 @@
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
-\usepackage{tgpagella}
-
-% Choose a font
-
-% \usepackage{imfellEnglish}
-% \usepackage[T1]{fontenc}
-
-% \usepackage[familydefault,regular]{Chivo}
-% \usepackage[T1]{fontenc}
-
 \usepackage[T1]{fontenc}
-\AddToHook{package/fontspec/after}{%
-  \defaultfontfeatures[AccanthisADFStdNo3]{RawFeature=-rlig}%
-}
-\usepackage{accanthis}
-
-% \usepackage[T1]{fontenc}
-% \usepackage[light]{antpolt}
-
-% \usepackage{fontspec}
-% \setmainfont{QTEurotype}
-
-% \usepackage{fontspec}
-% \setmainfont{QTAgateType}
-
+% Define \ResumePagella before inputting this file to compare the two fonts.
+\ifdefined\ResumePagella
+  \usepackage{fontspec}
+  \setmainfont{texgyrepagella}[
+    Extension=.otf,
+    UprightFont=*-regular,
+    BoldFont=*-bold,
+    ItalicFont=*-italic,
+    BoldItalicFont=*-bolditalic,
+    Ligatures={TeX,NoCommon}
+  ]
+\else
+  \AddToHook{package/fontspec/after}{%
+    \defaultfontfeatures[AccanthisADFStdNo3]{RawFeature=-rlig}%
+  }
+  \usepackage{accanthis}
+\fi
 
 \pagestyle{fancy}
 \fancyhf{} % clear all header and footer fields
@@ -62,7 +55,7 @@
 
 % Sections formatting
 \titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large
+  \vspace{-4pt}\raggedright\large
 }{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
 
 %-------------------------
@@ -74,17 +67,12 @@
 }
 
 \newcommand{\resumeItemNoTitle}[1]{
-    \item\small{
-        {#1 \vspace{-2pt}}
-    }
+  \item #1 \vspace{-2pt}
 }
 
 \newcommand{\resumeSubheading}[4]{
-  \vspace{-1pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-5pt}
+  \vspace{-1pt}\item \textbf{#1}\par
+  {\small\textit{#3}\resumeFieldSeparator{}#2\resumeFieldSeparator{}#4\par}
 }
 
 \newcommand{\resumeDoubleSubheading}[6]{
@@ -103,17 +91,20 @@
 }
 
 \newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+\newcommand{\resumeHeadingLink}[2]{\enspace{\mdseries\small\href{#1}{#2}}}
+\newcommand{\resumeFieldSeparator}{\enspace\textbar\enspace}
+\newcommand{\resumeSkillLine}[2]{\noindent{\small\textbf{#1:} #2\par}}
 
 \newcommand{\resumeSubItemNoBullet}[1]{%
     \hspace*{\dimexpr-\labelsep -\labelwidth}%
-    \item[]\small{#1 \vspace{-2pt}}%
+    \item[] #1 \vspace{-2pt}%
 }
 
 \renewcommand{\labelitemii}{$\circ$}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,topsep=4pt,itemsep=2pt]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[label={},leftmargin=0pt,topsep=4pt,itemsep=6pt]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*,topsep=4pt,itemsep=1pt]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*,topsep=3pt,itemsep=1pt]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
 %-------------------------------------------
@@ -124,23 +115,9 @@
 
 %----------HEADING-----------------
 % HEADER:START
-\begin{tabular*}{\textwidth}
-    {
-    l@{\extracolsep{\fill}}l
-    @{\extracolsep{6pt}}r
-    l@{\extracolsep{\fill}}l
-    @{\extracolsep{6pt}}r
-    @{\extracolsep{6pt}}r
-    @{\extracolsep{6pt}}r
-    }
-
-\textbf{\LARGE Felipe Scrochio Custódio}
-& E-mail: & \href{mailto:felipe.crochi@gmail.com}{felipe.crochi@gmail.com} \\
-{\large Engenheiro de Software}
-& GitHub: & \href{https://github.com/felipecustodio}{github.com/felipecustodio} \\
-& LinkedIn: & \href{https://www.linkedin.com/in/fscustodio}{linkedin.com/in/fscustodio} \\
-
-\end{tabular*}
+\noindent\textbf{\LARGE Felipe Scrochio Custódio}\par
+\noindent{\large Engenheiro de Software}\par
+\noindent{\small E-mail: \href{mailto:felipe.crochi@gmail.com}{felipe.crochi@gmail.com} \resumeFieldSeparator{} GitHub: \href{https://github.com/felipecustodio}{github.com/felipecustodio} \resumeFieldSeparator{} LinkedIn: \href{https://www.linkedin.com/in/fscustodio}{linkedin.com/in/fscustodio}\par}
 % HEADER:END
 
 
@@ -151,7 +128,7 @@
   % EXPERIENCE:START
   \resumeSubHeadingListStart
   \resumeSubheading
-      {\href{https://belvo.com/}{Belvo}}{Remoto, Espanha}
+      {Belvo\resumeHeadingLink{https://belvo.com/}{belvo.com}}{Remoto, Espanha}
       {Engenheiro de Software}{mar. 2025 - Presente}
       \resumeItemListStart
         \resumeItemNoTitle
@@ -162,7 +139,7 @@
             {Provisiono com Terraform a infraestrutura das integrações na AWS e implemento mecanismos para controlar o volume de requisições e lidar com falhas de fontes externas em produção.}
       \resumeItemListEnd
   \resumeSubheading
-      {\href{https://www.zyte.com/}{Zyte}}{Remoto, Irlanda}
+      {Zyte\resumeHeadingLink{https://www.zyte.com/}{zyte.com}}{Remoto, Irlanda}
       {Engenheiro de Software}{jul. 2022 - dez. 2024}
       \resumeItemListStart
         \resumeItemNoTitle
@@ -171,11 +148,9 @@
             {Liderei o desenvolvimento de novos projetos e realizei refatorações, aumentando a escalabilidade e reduzindo a dívida técnica.}
         \resumeItemNoTitle
             {Colaborei com clientes para entregar soluções personalizadas de raspagem de dados, respeitando prazos e requisitos dos projetos.}
-        \resumeItemNoTitle
-            {Trabalhei em uma equipe remota e multicultural, usando Slack, Jira e Meet para manter uma comunicação fluida entre fusos horários.}
       \resumeItemListEnd
   \resumeSubheading
-      {\href{https://birdie.ai/}{Birdie}}{Remoto, Brasil}
+      {Birdie\resumeHeadingLink{https://birdie.ai/}{birdie.ai}}{Remoto, Brasil}
       {Engenheiro de Software}{jul. 2021 - jul. 2022}
       \resumeItemListStart
         \resumeItemNoTitle
@@ -188,7 +163,7 @@
             {Colaborei com stakeholders para definir requisitos e entregar soluções orientadas por dados em prazos apertados.}
       \resumeItemListEnd
   \resumeSubheading
-      {\href{https://www.monks.com/}{Raccoon Marketing Digital}}{Presencial, São Carlos, Brasil}
+      {Raccoon Marketing Digital\resumeHeadingLink{https://www.monks.com/}{monks.com}}{Presencial, São Carlos, Brasil}
       {Estagiário em Engenharia de Software}{abr. 2019 - ago. 2020}
       \resumeItemListStart
         \resumeItemNoTitle
@@ -208,23 +183,15 @@
   % EDUCATION:START
   \resumeSubHeadingListStart
     \resumeSubheading
-      {ICMC USP - Universidade de São Paulo \href{https://mba-iabigdata-icmc-usp-br.translate.goog/?\_x\_tr\_sl=pt\&\_x\_tr\_tl=en\&\_x\_tr\_hl=en}{mba.iabigdata.icmc.usp.br}}{São Carlos, São Paulo, Brasil}
-      {MBA em Administração de Empresas }{out. 2026}
-
+      {ICMC USP - Universidade de São Paulo\resumeHeadingLink{https://mba-iabigdata-icmc-usp-br.translate.goog/?\_x\_tr\_sl=pt\&\_x\_tr\_tl=en\&\_x\_tr\_hl=en}{mba.iabigdata.icmc.usp.br}}{São Carlos, São Paulo, Brasil}
+      {MBA em Administração de Empresas}{out. 2026}
       \resumeItemListStart
         \resumeSubItemNoBullet
-          {MBA em temas de IA avançada e Big Data, com foco em metodologias atuais de IA, armazenamento e processamento de dados, além de exercícios práticos de implementação.}
+          {IA avançada e Big Data, com atividades práticas de armazenamento e processamento de dados.}
       \resumeItemListEnd
-
     \resumeSubheading
-      {ICMC USP - Universidade de São Paulo \href{https://www.icmc.usp.br/en/}{www.icmc.usp.br/en}}{São Carlos, São Paulo, Brasil}
-      {Bacharelado em Ciência da Computação }{dez. 2021}
-
-      \resumeItemListStart
-        \resumeSubItemNoBullet
-          {Graduação pelo Instituto de Ciências Matemáticas e de Computação da Universidade de São Paulo (ICMC - USP), uma das instituições brasileiras mais importantes nas áreas de STEM.}
-      \resumeItemListEnd
-
+      {ICMC USP - Universidade de São Paulo\resumeHeadingLink{https://www.icmc.usp.br/en/}{www.icmc.usp.br/en}}{São Carlos, São Paulo, Brasil}
+      {Bacharelado em Ciência da Computação}{dez. 2021}
   \resumeSubHeadingListEnd
   % EDUCATION:END
  
@@ -248,20 +215,10 @@
 \section{Competências}
 % UI:SKILLS:END
   % SKILLS:START
-  \resumeItemListStart
-    \resumeItem{Idiomas}{}\vspace{-3pt}{
-        \resumeItemListStart
-            \resumeItem{Português}{(Nativo)}
-            \resumeItem{Inglês}{(Proficiência profissional completa)}
-        \resumeItemListEnd
-    }
-    \resumeItem{Competências e ferramentas}{}\vspace{-3pt}{
-        \resumeItemListStart
-            \resumeItemNoTitle
-            {Python | SQL | Git | Linux | Google Cloud Platform (BigQuery, Cloud Functions, Storage, App Engine) | AWS (Firehose, Athena, S3) | Microsoft Azure (AKS, VMs, Functions) | Raspagem web (Scrapy, Puppeteer, Selenium) | DevOps, infraestrutura (Docker, Kubernetes, Terraform) | CI/CD (ArgoCD, Gitlab) | Mensageria e cache (Redis) | Frameworks web (FastAPI, Flask) | Monitoramento (Grafana, InfluxDB, Loki) | Testes (Pytest, testes unitários)}
-        \resumeItemListEnd
-    }
-  \resumeItemListEnd
+  \resumeSkillLine{Idiomas}{Português (Nativo); Inglês (Proficiência profissional completa)}
+  \resumeSkillLine{Desenvolvimento e dados}{Python; SQL; Git; Linux; Raspagem web (Scrapy, Puppeteer, Selenium); Mensageria e cache (Redis); Frameworks web (FastAPI, Flask)}
+  \resumeSkillLine{Nuvem e infraestrutura}{Google Cloud Platform (BigQuery, Cloud Functions, Storage, App Engine); AWS (Firehose, Athena, S3); Microsoft Azure (AKS, VMs, Functions); DevOps (Docker, Kubernetes, Terraform); CI/CD (ArgoCD, Gitlab)}
+  \resumeSkillLine{Testes e observabilidade}{Monitoramento (Grafana, InfluxDB, Loki); Testes (Pytest, testes unitários)}
   % SKILLS:END
 
 

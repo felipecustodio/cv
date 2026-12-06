@@ -31,10 +31,7 @@ HTML_EDUCATION_TEMPLATE = '''
                     <p class="entry-role">{degree_type}</p>
                     <p class="entry-meta">{location} | {dates}</p>
                 </div>
-            </div>
-            <ul class="entry-list">
-                {courses_html}
-            </ul>
+            </div>{courses_html}
         </article>
 '''
 
@@ -243,6 +240,7 @@ def load_yaml_data(file_path):
         data = yaml.safe_load(file)
     return data
 
+
 def update_html_file(data, file_path, locale="en", asset_prefix="", template_content=None):
     """Update the HTML file with data from YAML"""
     if template_content is None:
@@ -373,9 +371,11 @@ def update_html_file(data, file_path, locale="en", asset_prefix="", template_con
     for edu in localized_data.get('education', []):
         dates = escape_html(format_education_dates(edu, locale))
 
-        courses_html = ""
-        for course in edu.get('courses', []):
-            courses_html += f'                <li>{escape_html(course)}</li>\n'
+        courses_html = ''.join(
+            f'                <li>{escape_html(course)}</li>\n' for course in edu.get('courses', [])
+        )
+        if courses_html:
+            courses_html = f'\n            <ul class="entry-list">\n{courses_html}            </ul>'
 
         degree_type = escape_html(build_degree_text(edu))
 
@@ -469,33 +469,24 @@ def update_latex_file(data, file_path, locale="en", template_content=None):
     linkedin_url = escape_latex(linkedin_profile.get('url', ''))
     linkedin_username = escape_latex(linkedin_profile.get('username', ''))
 
-    # Update header section with proper escaping for LaTeX
-    header_latex = f'''\\textbf{{\\LARGE {name}}}
-& {escape_latex(strings["email"])}: & \\href{{mailto:{email}}}{{{email}}} \\\\
-{{\\large {label}}}
-& {escape_latex(strings["github"])}: & \\href{{{github_url}}}{{github.com/{github_username}}} \\\\
-& {escape_latex(strings["linkedin"])}: & \\href{{{linkedin_url}}}{{linkedin.com/in/{linkedin_username}}} \\\\'''
-
-    # Update the header in the LaTeX file with proper escaping
-    header_table = f'''\\begin{{tabular*}}{{\\textwidth}}
-    {{
-    l@{{\\extracolsep{{\\fill}}}}l
-    @{{\\extracolsep{{6pt}}}}r
-    l@{{\\extracolsep{{\\fill}}}}l
-    @{{\\extracolsep{{6pt}}}}r
-    @{{\\extracolsep{{6pt}}}}r
-    @{{\\extracolsep{{6pt}}}}r
-    }}
-
-{header_latex}
-
-\\end{{tabular*}}'''
+    contacts = [
+        ("email", f"mailto:{email}" if email else "", email),
+        ("github", github_url, f"github.com/{github_username}"),
+        ("linkedin", linkedin_url, f"linkedin.com/in/{linkedin_username}"),
+    ]
+    contact_line = r' \resumeFieldSeparator{} '.join(
+        f'{escape_latex(strings[key])}: \\href{{{url}}}{{{display}}}'
+        for key, url, display in contacts if url
+    )
+    header_latex = f'''\\noindent\\textbf{{\\LARGE {name}}}\\par
+\\noindent{{\\large {label}}}\\par
+\\noindent{{\\small {contact_line}\\par}}'''
 
     latex_content = replace_section_or_raise(
         latex_content,
         r'(\% HEADER:START)(.*?)(\% HEADER:END)',
-        lambda m: f'{m.group(1)}\n{header_table}\n{m.group(3)}',
-        "LaTeX header table",
+        lambda m: f'{m.group(1)}\n{header_latex}\n{m.group(3)}',
+        "LaTeX header",
     )
 
     # Update experience section
@@ -504,8 +495,11 @@ def update_latex_file(data, file_path, locale="en", template_content=None):
         start_date = format_date(job.get('startDate'), locale)
         end_date = format_date(job.get('endDate'), locale)
         job_name = escape_latex(job.get('name', ''))
-        job_url = escape_latex(job.get('url'))
-        company_heading = f'\\href{{{job_url}}}{{{job_name}}}' if job_url else job_name
+        job_url = job.get('url') or ''
+        company_heading = job_name
+        if job_url:
+            domain = re.sub(r'^https?://(?:www\.)?', '', job_url).split('/')[0]
+            company_heading += f'\\resumeHeadingLink{{{escape_latex(job_url)}}}{{{escape_latex(domain)}}}'
         position = escape_latex(job.get('position', ''))
         location = escape_latex(job.get('location', ''))
         summary = escape_latex(job.get('summary', ''))
@@ -549,25 +543,22 @@ def update_latex_file(data, file_path, locale="en", template_content=None):
                 edu.get('urlLabel')
                 or edu_url_raw.replace('https://', '').replace('http://', '').rstrip('/')
             )
-            institution_text = f'{institution} \\href{{{edu_url}}}{{{url_domain}}}'
+            institution_text = f'{institution}\\resumeHeadingLink{{{edu_url}}}{{{url_domain}}}'
         else:
             institution_text = institution
 
         education_latex += f'''    \\resumeSubheading
       {{{institution_text}}}{{{location}}}
-      {{{degree} }}{{{dates}}}
-
-      \\resumeItemListStart
+      {{{degree}}}{{{dates}}}
 '''
-
-        for course in edu.get('courses', []):
-            education_latex += f'''        \\resumeSubItemNoBullet
+        courses = edu.get('courses', [])
+        if courses:
+            education_latex += '      \\resumeItemListStart\n'
+            for course in courses:
+                education_latex += f'''        \\resumeSubItemNoBullet
           {{{escape_latex(course)}}}
 '''
-
-        education_latex += '''      \\resumeItemListEnd
-
-'''
+            education_latex += '      \\resumeItemListEnd\n'
 
     # Update the education section in the LaTeX file
     latex_content = replace_section_or_raise(
@@ -578,47 +569,17 @@ def update_latex_file(data, file_path, locale="en", template_content=None):
     )
 
     # Update skills section
-    skills_latex = "\\resumeItemListStart\n"
-
+    skill_lines = []
     for skill in localized_data.get('skills', []):
-        skill_name = escape_latex(skill.get('name'))
-        keywords = skill.get('keywords', [])
-
-        if skill.get("_is_languages"):
-            skills_latex += f'''    \\resumeItem{{{skill_name}}}{{}}\\vspace{{-3pt}}{{
-        \\resumeItemListStart
-'''
-            for language in keywords:
-                parts = language.split("(")
-                if len(parts) > 1:
-                    lang_name = escape_latex(parts[0].strip())
-                    lang_level = escape_latex(f"({parts[1]}")
-                    skills_latex += f'''            \\resumeItem{{{lang_name}}}{{{lang_level}}}
-'''
-                else:
-                    skills_latex += f'''            \\resumeItem{{{escape_latex(language)}}}{{}}
-'''
-
-            skills_latex += '''        \\resumeItemListEnd
-    }
-'''
-        else:
-            escaped_keywords = [escape_latex(keyword) for keyword in keywords]
-            skills_latex += f'''    \\resumeItem{{{skill_name}}}{{}}\\vspace{{-3pt}}{{
-        \\resumeItemListStart
-            \\resumeItemNoTitle
-            {{{' | '.join(escaped_keywords)}}}
-        \\resumeItemListEnd
-    }}
-'''
-
-    skills_latex += "  \\resumeItemListEnd"
+        keywords = '; '.join(escape_latex(keyword) for keyword in skill.get('keywords', []))
+        skill_lines.append(f'  \\resumeSkillLine{{{escape_latex(skill.get("name"))}}}{{{keywords}}}')
+    skills_latex = '\n'.join(skill_lines)
 
     # Update the skills section in the LaTeX file
     latex_content = replace_section_or_raise(
         latex_content,
         r'(\% SKILLS:START)(.*?)(\% SKILLS:END)',
-        lambda m: f'{m.group(1)}\n  {skills_latex}\n  {m.group(3)}',
+        lambda m: f'{m.group(1)}\n{skills_latex}\n  {m.group(3)}',
         "LaTeX skills section",
     )
 

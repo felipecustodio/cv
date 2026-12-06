@@ -102,11 +102,9 @@ work:
       en:
         - Led the development of new projects and executed code refactoring, enhancing scalability and reducing technical debt.
         - Collaborated with clients to deliver customized data scraping solutions, adhering to project timelines and requirements.
-        - Worked in a remote, multicultural team, using Slack, Jira, and Meet to maintain seamless communication across time zones.
       pt-BR:
         - Liderei o desenvolvimento de novos projetos e realizei refatorações, aumentando a escalabilidade e reduzindo a dívida técnica.
         - Colaborei com clientes para entregar soluções personalizadas de raspagem de dados, respeitando prazos e requisitos dos projetos.
-        - Trabalhei em uma equipe remota e multicultural, usando Slack, Jira e Meet para manter uma comunicação fluida entre fusos horários.
   - name: Birdie
     url: https://birdie.ai/
     logo: assets/birdie-logo.svg
@@ -174,9 +172,9 @@ education:
     endDate: 2026-10-01
     courses:
       en:
-        - MBA in topics of Advanced AI and Big Data, focused on current methodologies in AI, data storage, and processing with practical implementation exercises.
+        - Advanced AI and Big Data, with hands-on work in data storage and processing.
       pt-BR:
-        - MBA em temas de IA avançada e Big Data, com foco em metodologias atuais de IA, armazenamento e processamento de dados, além de exercícios práticos de implementação.
+        - IA avançada e Big Data, com atividades práticas de armazenamento e processamento de dados.
   - institution:
       en: ICMC USP - University of São Paulo
       pt-BR: ICMC USP - Universidade de São Paulo
@@ -195,12 +193,6 @@ education:
       en: Bachelor in Computer Science
       pt-BR: Bacharelado em Ciência da Computação
     endDate: 2021-12-01
-    courses:
-      en:
-        - Received a Bachelor's Degree from the Instituto de Ciências Matemáticas e de Computação, at the University of São Paulo (ICMC - USP), one of the most important Brazilian institutions in the fields of STEM.
-      pt-BR:
-        - Graduação pelo Instituto de Ciências Matemáticas e de Computação da Universidade de São Paulo (ICMC - USP), uma das instituições brasileiras mais importantes nas áreas de STEM.
-
 skills:
   - name:
       en: Languages
@@ -213,36 +205,48 @@ skills:
         - Português (Nativo)
         - Inglês (Proficiência profissional completa)
   - name:
-      en: Skills and Tools
-      pt-BR: Competências e ferramentas
+      en: Development and data
+      pt-BR: Desenvolvimento e dados
     keywords:
       en:
         - Python
         - SQL
         - Git
         - Linux
-        - Google Cloud Platform (BigQuery, Cloud Functions, Storage, App Engine)
-        - AWS (Firehose, Athena, S3)
-        - Microsoft Azure (AKS, VMs, Functions)
         - Web scraping (Scrapy, Puppeteer, Selenium)
-        - DevOps, Infrastructure (Docker, Kubernetes, Terraform)
-        - CI/CD (ArgoCD, Gitlab)
         - Messaging and Caching (Redis)
         - Web Frameworks (FastAPI, Flask)
-        - Monitoring (Grafana, InfluxDB, Loki)
-        - Testing (Pytest, Unit Tests)
       pt-BR:
         - Python
         - SQL
         - Git
         - Linux
+        - Raspagem web (Scrapy, Puppeteer, Selenium)
+        - Mensageria e cache (Redis)
+        - Frameworks web (FastAPI, Flask)
+  - name:
+      en: Cloud and infrastructure
+      pt-BR: Nuvem e infraestrutura
+    keywords:
+      en:
         - Google Cloud Platform (BigQuery, Cloud Functions, Storage, App Engine)
         - AWS (Firehose, Athena, S3)
         - Microsoft Azure (AKS, VMs, Functions)
-        - Raspagem web (Scrapy, Puppeteer, Selenium)
-        - DevOps, infraestrutura (Docker, Kubernetes, Terraform)
+        - DevOps (Docker, Kubernetes, Terraform)
         - CI/CD (ArgoCD, Gitlab)
-        - Mensageria e cache (Redis)
-        - Frameworks web (FastAPI, Flask)
+      pt-BR:
+        - Google Cloud Platform (BigQuery, Cloud Functions, Storage, App Engine)
+        - AWS (Firehose, Athena, S3)
+        - Microsoft Azure (AKS, VMs, Functions)
+        - DevOps (Docker, Kubernetes, Terraform)
+        - CI/CD (ArgoCD, Gitlab)
+  - name:
+      en: Testing and observability
+      pt-BR: Testes e observabilidade
+    keywords:
+      en:
+        - Monitoring (Grafana, InfluxDB, Loki)
+        - Testing (Pytest, Unit Tests)
+      pt-BR:
         - Monitoramento (Grafana, InfluxDB, Loki)
         - Testes (Pytest, testes unitários)

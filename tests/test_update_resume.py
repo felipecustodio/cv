@@ -253,18 +253,20 @@ class TestResumeUpdate(unittest.TestCase):
 
         # Check that the content has been updated - the names should be there regardless of escaping
         self.assertIn('Test Name', content)
-        self.assertIn(r'\href{https://testcompany.com}{Test Company}', content)
+        self.assertIn(r'Test Company\resumeHeadingLink{https://testcompany.com}{testcompany.com}', content)
         self.assertIn('Test Position', content)
         self.assertIn('Jan. 2020 - Dec. 2022', content)
         self.assertIn('Test University', content)
         self.assertIn('https://university.example', content)
-        self.assertIn(r'\href{https://university.example}{university.example}', content)
+        self.assertIn(r'\resumeHeadingLink{https://university.example}{university.example}', content)
         self.assertIn('Test course description', content)
 
-        # For language-related checks, we need to check either with or without escaping
-        # as the implementation could use either approach
-        self.assertTrue('English' in content and 'Native' in content)
-        self.assertTrue('Python | JavaScript | Git' in content)
+        header = content.split('% HEADER:START')[1].split('% HEADER:END')[0]
+        self.assertIn(r'\href{mailto:test@example.com}{test@example.com}', header)
+        self.assertEqual(header.count(r'\resumeFieldSeparator'), 2)
+        self.assertNotIn(r'\begin{tabular*}', header)
+        self.assertIn(r'\resumeSkillLine{Languages}{English (Native); Spanish (Fluent)}', content)
+        self.assertIn(r'\resumeSkillLine{Skills and Tools}{Python; JavaScript; Git}', content)
 
     def test_update_latex_file_keeps_unlinked_company_name(self):
         self.yaml_data['work'][0].pop('url')
@@ -276,6 +278,28 @@ class TestResumeUpdate(unittest.TestCase):
 
         self.assertIn(r'{Test Company}{Test Location}', content)
         self.assertNotIn(r'\href{}', content)
+
+    def test_update_latex_file_skips_empty_education_list(self):
+        self.yaml_data['education'][0].pop('courses')
+
+        update_latex_file(self.yaml_data, self.tex_path)
+
+        with open(self.tex_path, 'r') as f:
+            education = f.read().split('% EDUCATION:START')[1].split('% EDUCATION:END')[0]
+
+        self.assertIn('Test University', education)
+        self.assertNotIn(r'\resumeItemListStart', education)
+
+    def test_update_html_file_skips_empty_education_list(self):
+        self.yaml_data['education'][0].pop('courses')
+
+        update_html_file(self.yaml_data, self.html_path)
+
+        with open(self.html_path, 'r') as f:
+            education = f.read().split('<!-- EDUCATION:START -->')[1].split('<!-- EDUCATION:END -->')[0]
+
+        self.assertIn('Test University', education)
+        self.assertNotIn('class="entry-list"', education)
 
     def test_update_html_file_raises_when_marker_missing(self):
         """Missing template markers should fail fast instead of silently skipping."""
