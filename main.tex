@@ -23,6 +23,9 @@
 % \usepackage[T1]{fontenc}
 
 \usepackage[T1]{fontenc}
+\AddToHook{package/fontspec/after}{%
+  \defaultfontfeatures[AccanthisADFStdNo3]{RawFeature=-rlig}%
+}
 \usepackage{accanthis}
 
 % \usepackage[T1]{fontenc}
@@ -152,11 +155,11 @@
       {Software Engineer (Mid-level, Full-time)}{Mar. 2025 - Present}
       \resumeItemListStart
         \resumeItemNoTitle
-            {Designed, developed, and maintained backend services in Python for financial, employment, and fiscal data products, taking services from initial design through production.}
+            {Build and operate Python services that deliver employment records, income estimates, and tax data through Belvo’s open finance API in Latin America.}
         \resumeItemNoTitle
-            {Built and operated complex data extraction pipelines and scrapers for high-difficulty sources, performing large-scale data processing and analysis to ensure accuracy, reliability, and performance.}
+            {Evaluate new data sources and build web scraping pipelines that map external records to shared data models across integrations.}
         \resumeItemNoTitle
-            {Implemented and maintained cloud infrastructure using AWS and Terraform, contributing to internal libraries and delivering reliably under tight deadlines in a fast-paced startup environment.}
+            {Provision AWS infrastructure for data integrations with Terraform and implement controls for request volume and upstream failures in production.}
       \resumeItemListEnd
   \resumeSubheading
       {Zyte \href{https://www.zyte.com/}{www.zyte.com}}{Remote, Ireland}

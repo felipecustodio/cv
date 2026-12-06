@@ -75,15 +75,15 @@ work:
       pt-BR: Engenheiro de Software (Pleno, Tempo integral)
     startDate: 2025-03-01
     summary:
-      en: Designed, developed, and maintained backend services in Python for financial, employment, and fiscal data products, taking services from initial design through production.
-      pt-BR: Projetei, desenvolvi e mantive serviços backend em Python para produtos de dados financeiros, trabalhistas e fiscais, levando os serviços do desenho inicial à produção.
+      en: Build and operate Python services that deliver employment records, income estimates, and tax data through Belvo’s open finance API in Latin America.
+      pt-BR: Desenvolvo e opero serviços em Python que disponibilizam dados de emprego, estimativas de renda e informações fiscais pela API de open finance da Belvo na América Latina.
     highlights:
       en:
-        - Built and operated complex data extraction pipelines and scrapers for high-difficulty sources, performing large-scale data processing and analysis to ensure accuracy, reliability, and performance.
-        - Implemented and maintained cloud infrastructure using AWS and Terraform, contributing to internal libraries and delivering reliably under tight deadlines in a fast-paced startup environment.
+        - Evaluate new data sources and build web scraping pipelines that map external records to shared data models across integrations.
+        - Provision AWS infrastructure for data integrations with Terraform and implement controls for request volume and upstream failures in production.
       pt-BR:
-        - Construí e operei pipelines complexos de extração de dados e scrapers para fontes de alta dificuldade, realizando processamento e análise em larga escala para garantir precisão, confiabilidade e desempenho.
-        - Implementei e mantive infraestrutura em nuvem com AWS e Terraform, contribuindo para bibliotecas internas e entregando com confiabilidade em prazos apertados, em um ambiente de startup dinâmico.
+        - Avalio novas fontes e desenvolvo pipelines de web scraping que convertem registros externos em modelos de dados comuns a várias integrações.
+        - Provisiono com Terraform a infraestrutura das integrações na AWS e implemento mecanismos para controlar o volume de requisições e lidar com falhas de fontes externas em produção.
   - name: Zyte
     url: https://www.zyte.com/
     logo: assets/zyte-favicon.svg
