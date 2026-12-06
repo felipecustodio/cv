@@ -71,8 +71,8 @@ work:
       en: Remote, Spain
       pt-BR: Remoto, Espanha
     position:
-      en: Software Engineer (Mid-level, Full-time)
-      pt-BR: Engenheiro de Software (Pleno, Tempo integral)
+      en: Software Engineer
+      pt-BR: Engenheiro de Software
     startDate: 2025-03-01
     summary:
       en: Build and operate Python services that deliver employment records, income estimates, and tax data through Belvo’s open finance API in Latin America.
@@ -91,8 +91,8 @@ work:
       en: Remote, Ireland
       pt-BR: Remoto, Irlanda
     position:
-      en: Software Engineer (Mid-level, Full-time)
-      pt-BR: Engenheiro de Software (Pleno, Tempo integral)
+      en: Software Engineer
+      pt-BR: Engenheiro de Software
     startDate: 2022-07-01
     endDate: 2024-12-01
     summary:
@@ -114,8 +114,8 @@ work:
       en: Remote, Brazil
       pt-BR: Remoto, Brasil
     position:
-      en: Software Engineer (Junior, Full-time)
-      pt-BR: Engenheiro de Software (Júnior, Tempo integral)
+      en: Software Engineer
+      pt-BR: Engenheiro de Software
     startDate: 2021-07-01
     endDate: 2022-07-01
     summary:
@@ -137,8 +137,8 @@ work:
       en: On-site, São Carlos, Brazil
       pt-BR: Presencial, São Carlos, Brasil
     position:
-      en: Software Engineer (Internship)
-      pt-BR: Engenheiro de Software (Estágio)
+      en: Software Engineering Intern
+      pt-BR: Estagiário em Engenharia de Software
     startDate: 2019-04-01
     endDate: 2020-08-01
     summary:
