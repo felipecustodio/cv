@@ -12,31 +12,15 @@
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
-\usepackage{tgpagella}
-
-% Choose a font
-
-% \usepackage{imfellEnglish}
-% \usepackage[T1]{fontenc}
-
-% \usepackage[familydefault,regular]{Chivo}
-% \usepackage[T1]{fontenc}
-
 \usepackage[T1]{fontenc}
-\AddToHook{package/fontspec/after}{%
-  \defaultfontfeatures[AccanthisADFStdNo3]{RawFeature=-rlig}%
-}
-\usepackage{accanthis}
-
-% \usepackage[T1]{fontenc}
-% \usepackage[light]{antpolt}
-
-% \usepackage{fontspec}
-% \setmainfont{QTEurotype}
-
-% \usepackage{fontspec}
-% \setmainfont{QTAgateType}
-
+\ifdefined\ResumePagella
+  \usepackage{tgpagella}
+\else
+  \AddToHook{package/fontspec/after}{%
+    \defaultfontfeatures[AccanthisADFStdNo3]{RawFeature=-rlig}%
+  }
+  \usepackage{accanthis}
+\fi
 
 \pagestyle{fancy}
 \fancyhf{} % clear all header and footer fields
@@ -103,6 +87,9 @@
 }
 
 \newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+\newcommand{\resumeHeadingLink}[2]{\enspace{\mdseries\small\href{#1}{#2}}}
+\newcommand{\resumeContactSeparator}{\enspace\textbar\enspace}
+\newcommand{\resumeSkillLine}[2]{\noindent{\small\textbf{#1:} #2\par}}
 
 \newcommand{\resumeSubItemNoBullet}[1]{%
     \hspace*{\dimexpr-\labelsep -\labelwidth}%
@@ -111,9 +98,9 @@
 
 \renewcommand{\labelitemii}{$\circ$}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,topsep=4pt,itemsep=2pt]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[label={},leftmargin=0pt,topsep=4pt,itemsep=4pt]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*,topsep=4pt,itemsep=1pt]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*,topsep=3pt,itemsep=1pt]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
 %-------------------------------------------
