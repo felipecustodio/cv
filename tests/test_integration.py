@@ -109,6 +109,14 @@ class TestIntegration(unittest.TestCase):
             <html>
             <head>
                 <title>Test Resume</title>
+                <style>
+                    :root { /* WEB_LAYOUT:START */ --page-shell-padding: 1rem; /* WEB_LAYOUT:END */ }
+                    html[data-theme="dark"] { /* WEB_DARK_LAYOUT:START */ --background: black; /* WEB_DARK_LAYOUT:END */ }
+                    /* WEB_BREAKPOINT:START */
+                    @media (max-width: 640px) {
+                    /* WEB_BREAKPOINT:END */
+                    }
+                </style>
             </head>
             <body>
                 <section>
@@ -142,7 +150,10 @@ class TestIntegration(unittest.TestCase):
         self.tex_path = os.path.join(self.test_dir, 'main.tex')
         with open(self.tex_path, 'w') as f:
             f.write(r"""
-            \documentclass[letterpaper,11pt]{article}
+            % PDF_LAYOUT:START
+            \documentclass[letterpaper,10pt]{article}
+            \def\ResumeLayoutTopMarginAdjustment{-.5in}
+            % PDF_LAYOUT:END
 
             \begin{document}
 
@@ -198,6 +209,17 @@ class TestIntegration(unittest.TestCase):
 %-------------------------------------------
             \end{document}
             """)
+
+        layout_path = os.path.join(self.test_dir, "layout.yaml")
+        with open(layout_path, "w") as f:
+            yaml.safe_dump({
+                "web": {
+                    "tokens": {"page-shell-padding": "2rem"},
+                    "dark": {"background": "#101010"},
+                    "mobile-breakpoint": "720px",
+                },
+                "pdf": {"PaperSize": "a4paper", "BaseFontSize": "11pt", "TopMarginAdjustment": "-0.25in"},
+            }, f)
 
         # Make a copy of the script to the test directory
         self.script_path = os.path.join(self.test_dir, '.github', 'scripts', 'update_resume.py')
@@ -316,12 +338,19 @@ if __name__ == "__main__":
             # Check specific content in files
             with open(self.html_path, 'r') as f:
                 html_content = f.read()
+            self.assertIn("--page-shell-padding: 2rem;", html_content)
+            self.assertIn("--background: #101010;", html_content)
+            self.assertIn("@media (max-width: 720px)", html_content)
+            self.assertNotIn("640px", html_content)
             self.assertNotIn('Old content', html_content)
             self.assertEqual(html_content.count("Integration Corp"), 1)
             self.assertEqual(html_content.count("Testing University"), 1)
 
             with open(self.tex_path, 'r') as f:
                 tex_content = f.read()
+            self.assertIn(r"\documentclass[a4paper,11pt]{article}", tex_content)
+            self.assertIn(r"\def\ResumeLayoutTopMarginAdjustment{-0.25in}", tex_content)
+            self.assertNotIn(r"\documentclass[letterpaper,10pt]", tex_content)
             self.assertNotIn('Old Name', tex_content)
             self.assertNotIn('Old Label', tex_content)
             self.assertEqual(tex_content.count(r"\section{Experience}"), 1)

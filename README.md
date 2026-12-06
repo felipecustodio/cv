@@ -35,6 +35,7 @@ The system also supports Overleaf git sync, allowing use of the Overleaf editor 
 ```
 ├── index.html          # HTML template/output
 ├── main.tex            # LaTeX template/output
+├── layout.yaml         # Web and PDF layout settings
 ├── resume.yaml         # Source data (edit this file!)
 ├── resume.pdf          # Generated PDF output
 ├── pt-br/              # Brazilian Portuguese generated HTML, LaTeX, and PDF
@@ -95,7 +96,7 @@ This project uses two main GitHub Actions workflows:
    - Fails if generated `index.html` and `main.tex` are out of sync with committed files
 
 2. **Update Resume from YAML**:
-   - Triggered when `resume.yaml` is changed
+   - Triggered when `resume.yaml` or `layout.yaml` changes
    - Runs tests to validate changes
    - Updates HTML and LaTeX files for every locale configured in `resume.yaml`
    - Commits changes back to the repository
@@ -118,6 +119,10 @@ python -m unittest discover tests/
 The website is automatically deployed to Vercel when changes are pushed to the main branch.
 
 ## Customization
+
+Edit [`layout.yaml`](layout.yaml) to adjust margins, spacing, typography, theme colors, or the mobile breakpoint. The `web` section uses CSS values. The `pdf` section uses LaTeX dimensions and document options. PDF margin adjustments are relative to the dimensions set by `fullpage`.
+
+Run `python .github/scripts/update_resume.py` to apply the settings to both languages. Run `tectonic main.tex` and `tectonic pt-br/main.tex` to compile the updated LaTeX sources.
 
 ### Customize HTML Template
 

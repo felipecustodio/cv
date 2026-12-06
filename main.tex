@@ -1,4 +1,28 @@
+% PDF_LAYOUT:START
 \documentclass[letterpaper,10pt]{article}
+\def\ResumeLayoutHeaderRuleWidth{0pt}
+\def\ResumeLayoutFooterRuleWidth{0pt}
+\def\ResumeLayoutSideMarginAdjustment{-0.5in}
+\def\ResumeLayoutTopMarginAdjustment{-.5in}
+\def\ResumeLayoutTextWidthAdjustment{1in}
+\def\ResumeLayoutTextHeightAdjustment{1.0in}
+\def\ResumeLayoutTableColumnPadding{0in}
+\def\ResumeLayoutParagraphIndent{0.2em}
+\def\ResumeLayoutSectionSpaceBefore{-4pt}
+\def\ResumeLayoutSectionLabelGap{0em}
+\def\ResumeLayoutSectionSpaceAfterRule{-5pt}
+\def\ResumeLayoutItemSpaceAfter{-2pt}
+\def\ResumeLayoutSubheadingSpaceBefore{-1pt}
+\def\ResumeLayoutSubheadingWidth{0.97\textwidth}
+\def\ResumeLayoutSubheadingSpaceAfter{-5pt}
+\def\ResumeLayoutSubItemSpaceAfter{-4pt}
+\def\ResumeLayoutHeadingListLeftMargin{0pt}
+\def\ResumeLayoutHeadingListSpaceBefore{4pt}
+\def\ResumeLayoutHeadingListItemSpace{6pt}
+\def\ResumeLayoutDetailListSpaceBefore{3pt}
+\def\ResumeLayoutDetailListItemSpace{1pt}
+\def\ResumeLayoutDetailListSpaceAfter{-5pt}
+% PDF_LAYOUT:END
 
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
@@ -34,78 +58,78 @@
 \pagestyle{fancy}
 \fancyhf{} % clear all header and footer fields
 \fancyfoot{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrulewidth}{\ResumeLayoutHeaderRuleWidth}
+\renewcommand{\footrulewidth}{\ResumeLayoutFooterRuleWidth}
 
 % Adjust margins
-\addtolength{\oddsidemargin}{-0.5in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.5in}
-\addtolength{\textheight}{1.0in}
+\addtolength{\oddsidemargin}{\ResumeLayoutSideMarginAdjustment}
+\addtolength{\evensidemargin}{\ResumeLayoutSideMarginAdjustment}
+\addtolength{\textwidth}{\ResumeLayoutTextWidthAdjustment}
+\addtolength{\topmargin}{\ResumeLayoutTopMarginAdjustment}
+\addtolength{\textheight}{\ResumeLayoutTextHeightAdjustment}
 
 \urlstyle{same}
 
 \raggedbottom
 \raggedright
-\setlength{\tabcolsep}{0in}
+\setlength{\tabcolsep}{\ResumeLayoutTableColumnPadding}
 
 % TAB FORMATTING
-\setlength{\parindent}{0.2em}
+\setlength{\parindent}{\ResumeLayoutParagraphIndent}
 
 % Sections formatting
 \titleformat{\section}{
-  \vspace{-4pt}\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+  \vspace{\ResumeLayoutSectionSpaceBefore}\raggedright\large
+}{}{\ResumeLayoutSectionLabelGap}{}[\color{black}\titlerule \vspace{\ResumeLayoutSectionSpaceAfterRule}]
 
 %-------------------------
 % Custom commands
 \newcommand{\resumeItem}[2]{
   \item\small{
-    \textbf{#1:}{ #2 \vspace{-2pt}}
+    \textbf{#1:}{ #2 \vspace{\ResumeLayoutItemSpaceAfter}}
   }
 }
 
 \newcommand{\resumeItemNoTitle}[1]{
-  \item #1 \vspace{-2pt}
+  \item #1 \vspace{\ResumeLayoutItemSpaceAfter}
 }
 
 \newcommand{\resumeSubheading}[4]{
-  \vspace{-1pt}\item \textbf{#1}\par
+  \vspace{\ResumeLayoutSubheadingSpaceBefore}\item \textbf{#1}\par
   {\small\textit{#3}\resumeFieldSeparator{}#2\resumeFieldSeparator{}#4\par}
 }
 
 \newcommand{\resumeDoubleSubheading}[6]{
-  \vspace{-1pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+  \vspace{\ResumeLayoutSubheadingSpaceBefore}\item
+    \begin{tabular*}{\ResumeLayoutSubheadingWidth}[t]{l@{\extracolsep{\fill}}r}
       \textbf{#1} & #2 \\
       \textit{\small#3} & \textit{\small#4} \\
       \textit{\small#5} & \textit{\small#6} \\
-    \end{tabular*}\vspace{-5pt}
+    \end{tabular*}\vspace{\ResumeLayoutSubheadingSpaceAfter}
 }
 
 \newcommand{\resumeSubSubheading}[2]{
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+    \begin{tabular*}{\ResumeLayoutSubheadingWidth}{l@{\extracolsep{\fill}}r}
       \textit{\small#1} & \textit{\small#2} \\
-    \end{tabular*}\vspace{-5pt}
+    \end{tabular*}\vspace{\ResumeLayoutSubheadingSpaceAfter}
 }
 
-\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{\ResumeLayoutSubItemSpaceAfter}}
 \newcommand{\resumeHeadingLink}[2]{\enspace{\mdseries\small\href{#1}{#2}}}
 \newcommand{\resumeFieldSeparator}{\enspace\textbar\enspace}
 \newcommand{\resumeSkillLine}[2]{\noindent{\small\textbf{#1:} #2\par}}
 
 \newcommand{\resumeSubItemNoBullet}[1]{%
     \hspace*{\dimexpr-\labelsep -\labelwidth}%
-    \item[] #1 \vspace{-2pt}%
+    \item[] #1 \vspace{\ResumeLayoutItemSpaceAfter}%
 }
 
 \renewcommand{\labelitemii}{$\circ$}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[label={},leftmargin=0pt,topsep=4pt,itemsep=6pt]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[label={},leftmargin=\ResumeLayoutHeadingListLeftMargin,topsep=\ResumeLayoutHeadingListSpaceBefore,itemsep=\ResumeLayoutHeadingListItemSpace]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*,topsep=3pt,itemsep=1pt]}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*,topsep=\ResumeLayoutDetailListSpaceBefore,itemsep=\ResumeLayoutDetailListItemSpace]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{\ResumeLayoutDetailListSpaceAfter}}
 
 %-------------------------------------------
 %%%%%%  CV STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%

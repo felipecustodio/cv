@@ -241,13 +241,47 @@ def load_yaml_data(file_path):
     return data
 
 
-def update_html_file(data, file_path, locale="en", asset_prefix="", template_content=None):
+def apply_web_layout(content, layout):
+    """Refresh the CSS variables and breakpoint in a standalone HTML output."""
+    for marker, values in (("WEB_LAYOUT", layout["tokens"]), ("WEB_DARK_LAYOUT", layout["dark"])):
+        declarations = "\n".join(f"            --{name}: {value};" for name, value in values.items())
+        content = replace_section_or_raise(
+            content, rf"(/\* {marker}:START \*/).*?(/\* {marker}:END \*/)",
+            lambda match: f"{match[1]}\n{declarations}\n            {match[2]}",
+            marker,
+        )
+    return replace_section_or_raise(
+        content, r"(/\* WEB_BREAKPOINT:START \*/).*?(/\* WEB_BREAKPOINT:END \*/)",
+        lambda match: f"{match[1]}\n        @media (max-width: {layout['mobile-breakpoint']}) {{\n        {match[2]}",
+        "web breakpoint",
+    )
+
+
+def apply_pdf_layout(content, layout):
+    """Refresh the document options and layout macros in a standalone LaTeX output."""
+    document_class = rf"\documentclass[{layout['PaperSize']},{layout['BaseFontSize']}]{{article}}"
+    dimensions = [
+        rf"\def\ResumeLayout{name}{{{value}}}"
+        for name, value in layout.items()
+        if name not in ("PaperSize", "BaseFontSize")
+    ]
+    return replace_section_or_raise(
+        content, r"(% PDF_LAYOUT:START).*?(% PDF_LAYOUT:END)",
+        lambda match: "\n".join([match[1], document_class, *dimensions, match[2]]),
+        "PDF layout",
+    )
+
+
+def update_html_file(data, file_path, locale="en", asset_prefix="", template_content=None, layout=None):
     """Update the HTML file with data from YAML"""
     if template_content is None:
         with open(file_path, 'r') as file:
             html_content = file.read()
     else:
         html_content = template_content
+
+    if layout is not None:
+        html_content = apply_web_layout(html_content, layout)
 
     localized_data = localize_resume_data(data, locale)
     strings = get_locale_strings(data, locale)
@@ -446,13 +480,16 @@ def update_html_file(data, file_path, locale="en", asset_prefix="", template_con
     with open(file_path, 'w') as file:
         file.write(html_content)
 
-def update_latex_file(data, file_path, locale="en", template_content=None):
+def update_latex_file(data, file_path, locale="en", template_content=None, layout=None):
     """Update the LaTeX file with data from YAML"""
     if template_content is None:
         with open(file_path, 'r') as file:
             latex_content = file.read()
     else:
         latex_content = template_content
+
+    if layout is not None:
+        latex_content = apply_pdf_layout(latex_content, layout)
 
     localized_data = localize_resume_data(data, locale)
     strings = get_locale_strings(data, locale)
@@ -610,6 +647,7 @@ def main():
     tex_path = os.path.join(repo_root, 'main.tex')
 
     data = load_yaml_data(yaml_path)
+    layout = load_yaml_data(os.path.join(repo_root, 'layout.yaml'))
 
     with open(html_path, 'r') as file:
         html_template = file.read()
@@ -624,8 +662,8 @@ def main():
         asset_prefix = "" if directory == "." else "../"
         localized_html_path = os.path.join(output_dir, "index.html")
         localized_tex_path = os.path.join(output_dir, "main.tex")
-        update_html_file(data, localized_html_path, locale, asset_prefix, html_template)
-        update_latex_file(data, localized_tex_path, locale, tex_template)
+        update_html_file(data, localized_html_path, locale, asset_prefix, html_template, layout['web'])
+        update_latex_file(data, localized_tex_path, locale, tex_template, layout['pdf'])
         generated_files.extend([localized_html_path, localized_tex_path])
 
     print(f"Updated HTML and LaTeX files successfully! Generated {len(generated_files)} localized resume files.")

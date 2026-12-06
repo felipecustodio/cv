@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - resume.yaml
+      - layout.yaml
       - index.html
       - main.tex
       - pt-br/index.html

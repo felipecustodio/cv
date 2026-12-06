@@ -5,6 +5,7 @@ on:
       - main
     paths:
       - 'resume.yaml'
+      - 'layout.yaml'
       - 'index.html'
       - 'main.tex'
       - 'pt-br/index.html'
