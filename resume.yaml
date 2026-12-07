@@ -189,6 +189,74 @@ education:
     endDate: 2021-12-01
 skills:
   - name:
+      en: Backend
+      pt-BR: Backend
+    keywords:
+      en:
+        - Python
+        - SQL
+        - API Integrations
+        - FastAPI
+        - Redis
+      pt-BR:
+        - Python
+        - SQL
+        - Integração de APIs
+        - FastAPI
+        - Redis
+  - name:
+      en: Data Engineering
+      pt-BR: Engenharia de Dados
+    keywords:
+      en:
+        - Data Ingestion
+        - Data Modeling
+        - Data Quality
+        - Distributed Crawling
+        - Scrapy
+        - BigQuery
+      pt-BR:
+        - Ingestão de dados
+        - Modelagem de dados
+        - Qualidade de dados
+        - Crawling distribuído
+        - Scrapy
+        - BigQuery
+  - name:
+      en: Cloud & Reliability
+      pt-BR: Nuvem e Confiabilidade
+    keywords:
+      en:
+        - AWS (S3, Athena, Firehose)
+        - Google Cloud Platform
+        - Terraform
+        - Docker
+        - Kubernetes
+        - CI/CD
+        - Grafana
+        - pytest
+        - Unit Testing
+      pt-BR:
+        - AWS (S3, Athena, Firehose)
+        - Google Cloud Platform
+        - Terraform
+        - Docker
+        - Kubernetes
+        - CI/CD
+        - Grafana
+        - pytest
+        - Testes unitários
+  - name:
+      en: AI Tooling
+      pt-BR: Ferramentas de IA
+    keywords:
+      en:
+        - Agent Skills
+        - AI Developer Tooling
+      pt-BR:
+        - Agent Skills
+        - Ferramentas de IA para desenvolvimento
+  - name:
       en: Languages
       pt-BR: Idiomas
     keywords:
@@ -198,57 +266,3 @@ skills:
       pt-BR:
         - Português (Nativo)
         - Inglês (Proficiência profissional completa)
-  - name:
-      en: Development and data
-      pt-BR: Desenvolvimento e dados
-    keywords:
-      en:
-        - Python
-        - SQL
-        - Git
-        - Linux
-        - Web scraping (Scrapy, Puppeteer, Selenium)
-        - Messaging and Caching (Redis)
-        - Web Frameworks (FastAPI, Flask)
-      pt-BR:
-        - Python
-        - SQL
-        - Git
-        - Linux
-        - Raspagem web (Scrapy, Puppeteer, Selenium)
-        - Mensageria e cache (Redis)
-        - Frameworks web (FastAPI, Flask)
-  - name:
-      en: Cloud and infrastructure
-      pt-BR: Nuvem e infraestrutura
-    keywords:
-      en:
-        - Google Cloud Platform
-        - BigQuery
-        - Cloud Functions
-        - Cloud Storage
-        - App Engine
-        - AWS (Firehose, Athena, S3)
-        - Microsoft Azure (AKS, VMs, Functions)
-        - DevOps (Docker, Kubernetes, Terraform)
-        - CI/CD (ArgoCD, Gitlab)
-      pt-BR:
-        - Google Cloud Platform
-        - BigQuery
-        - Cloud Functions
-        - Cloud Storage
-        - App Engine
-        - AWS (Firehose, Athena, S3)
-        - Microsoft Azure (AKS, VMs, Functions)
-        - DevOps (Docker, Kubernetes, Terraform)
-        - CI/CD (ArgoCD, Gitlab)
-  - name:
-      en: Testing and observability
-      pt-BR: Testes e observabilidade
-    keywords:
-      en:
-        - Monitoring (Grafana, InfluxDB, Loki)
-        - Testing (Pytest, Unit Tests)
-      pt-BR:
-        - Monitoramento (Grafana, InfluxDB, Loki)
-        - Testes (Pytest, testes unitários)
