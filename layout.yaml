@@ -132,6 +132,13 @@ pdf:
   NameSize: 26pt
   NameLeading: 29pt
   ContactLineGap: 2pt
+  ContactIconWidth: 9pt
+  ContactIconGap: 2.5pt
+  SectionIconWidth: 10pt
+  HeadingArtGap: 4pt
+  LogoHeight: 10pt
+  WorkLogoMaxWidth: 27pt
+  EducationLogoMaxWidth: 21pt
   SectionSpaceBefore: 10pt
   SectionLabelGap: 0em
   SectionRuleOffset: -1pt

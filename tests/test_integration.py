@@ -444,7 +444,10 @@ if __name__ == "__main__":
         self.assertIn("Experi", pt_html_content)
         self.assertIn('href="resume.pdf"', pt_html_content)
         self.assertIn("Pular para o conteúdo", pt_html_content)
-        self.assertIn('src="../assets/belvo-logo.svg" width="48" height="48" alt=""', pt_html_content)
+        self.assertIn('src="../assets/belvo.svg" width="48" height="48" alt=""', pt_html_content)
+        self.assertIn(r'\resumeLogo{belvo}{\ResumeLayoutWorkLogoMaxWidth}', pt_tex_content)
+        self.assertIn(r'\resumeLogo{logo-usp}{\ResumeLayoutEducationLogoMaxWidth}', pt_tex_content)
+        self.assertIn(r'\texorpdfstring{\resumeSectionIcon{briefcase}}{}', pt_tex_content)
         self.assertIn(r"\section{Experi", pt_tex_content)
         self.assertIn("Presente", pt_tex_content)
 

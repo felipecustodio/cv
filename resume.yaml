@@ -66,7 +66,7 @@ basics:
 work:
   - name: Belvo
     url: https://belvo.com/
-    logo: assets/belvo-logo.svg
+    logo: assets/belvo.svg
     location:
       en: Remote, Spain
       pt-BR: Remoto, Espanha

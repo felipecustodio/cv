@@ -165,6 +165,14 @@ def escape_latex(value):
     return re.sub(r"[\\{}$&%#_^~]", lambda match: replacements[match.group(0)], text)
 
 
+def latex_logo(item, max_width):
+    """Reference the optional PDF raster matching the website logo's filename."""
+    name = os.path.splitext(os.path.basename(item.get("logo") or ""))[0]
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+", name):
+        return ""
+    return f"\\resumeLogo{{{name}}}{{{max_width}}}"
+
+
 def escape_html(value):
     """Escape HTML-special characters in user-provided content."""
     if value is None:
@@ -507,13 +515,13 @@ def update_latex_file(data, file_path, locale="en", template_content=None, layou
     linkedin_username = escape_latex(linkedin_profile.get('username', ''))
 
     contacts = [
-        ("email", f"mailto:{email}" if email else "", email),
-        ("github", github_url, f"github.com/{github_username}"),
-        ("linkedin", linkedin_url, f"linkedin.com/in/{linkedin_username}"),
+        ("email", "envelope-simple", f"mailto:{email}" if email else "", email),
+        ("github", "github-logo", github_url, f"github.com/{github_username}"),
+        ("linkedin", "linkedin-logo", linkedin_url, f"linkedin.com/in/{linkedin_username}"),
     ]
     contact_line = r' \resumeFieldSeparator{} '.join(
-        f'{escape_latex(strings[key])}: \\href{{{url}}}{{{display}}}'
-        for key, url, display in contacts if url
+        f'\\resumeContactIcon{{{icon}}}{escape_latex(strings[key])}: \\href{{{url}}}{{{display}}}'
+        for key, icon, url, display in contacts if url
     )
     header_latex = f'''\\resumeName{{{name}}}
 \\resumeRole{{{label}}}
@@ -534,6 +542,7 @@ def update_latex_file(data, file_path, locale="en", template_content=None, layou
         job_name = escape_latex(job.get('name', ''))
         job_url = escape_latex(job.get('url'))
         company_heading = f'\\href{{{job_url}}}{{{job_name}}}' if job_url else job_name
+        company_heading += latex_logo(job, r'\ResumeLayoutWorkLogoMaxWidth')
         position = escape_latex(job.get('position', ''))
         location = escape_latex(job.get('location', ''))
         summary = escape_latex(job.get('summary', ''))
@@ -572,6 +581,7 @@ def update_latex_file(data, file_path, locale="en", template_content=None, layou
 
         edu_url = escape_latex(edu.get('url'))
         institution_text = f'\\href{{{edu_url}}}{{{institution}}}' if edu_url else institution
+        institution_text += latex_logo(edu, r'\ResumeLayoutEducationLogoMaxWidth')
 
         education_latex += f'''    \\resumeSubheading
       {{{institution_text}}}{{{location}}}
@@ -611,16 +621,16 @@ def update_latex_file(data, file_path, locale="en", template_content=None, layou
         "LaTeX skills section",
     )
 
-    for marker, value in (
-        ("EXPERIENCE", strings["experience"]),
-        ("EDUCATION", strings["education"]),
-        ("SKILLS", strings["skills"]),
+    for marker, value, icon in (
+        ("EXPERIENCE", strings["experience"], "briefcase"),
+        ("EDUCATION", strings["education"], "graduation-cap"),
+        ("SKILLS", strings["skills"], "stack"),
     ):
         latex_content = replace_marker(
             latex_content,
             f"% UI:{marker}:START",
             f"% UI:{marker}:END",
-            f"\\section{{{escape_latex(value)}}}",
+            f"\\section{{{escape_latex(value)}\\texorpdfstring{{\\resumeSectionIcon{{{icon}}}}}{{}}}}",
             f"LaTeX {marker.lower()} heading",
         )
 

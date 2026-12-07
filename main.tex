@@ -11,6 +11,13 @@
 \def\ResumeLayoutNameSize{26pt}
 \def\ResumeLayoutNameLeading{29pt}
 \def\ResumeLayoutContactLineGap{2pt}
+\def\ResumeLayoutContactIconWidth{9pt}
+\def\ResumeLayoutContactIconGap{2.5pt}
+\def\ResumeLayoutSectionIconWidth{10pt}
+\def\ResumeLayoutHeadingArtGap{4pt}
+\def\ResumeLayoutLogoHeight{10pt}
+\def\ResumeLayoutWorkLogoMaxWidth{27pt}
+\def\ResumeLayoutEducationLogoMaxWidth{21pt}
 \def\ResumeLayoutSectionSpaceBefore{10pt}
 \def\ResumeLayoutSectionLabelGap{0em}
 \def\ResumeLayoutSectionRuleOffset{-1pt}
@@ -51,8 +58,10 @@
 \usepackage{fontspec}
 % Tectonic also compiles the localized template from its own directory.
 \IfFileExists{assets/fonts/archivo/Archivo-Regular.ttf}
-  {\def\ResumeFontPath{assets/fonts/archivo/}}
-  {\def\ResumeFontPath{../assets/fonts/archivo/}}
+  {\def\ResumeAssetPath{assets/}}
+  {\def\ResumeAssetPath{../assets/}}
+\def\ResumeFontPath{\ResumeAssetPath fonts/archivo/}
+\def\ResumePdfArtPath{\ResumeAssetPath pdf/}
 \setmainfont{Archivo-Regular.ttf}[
   Path=\ResumeFontPath,
   BoldFont=Archivo-Semibold.ttf,
@@ -101,6 +110,31 @@
 }
 \newcommand{\resumeContacts}[1]{%
   \vspace{\ResumeLayoutContactLineGap}\noindent{\small #1\par}
+}
+
+\newcommand{\resumeIcon}[2]{%
+  \raisebox{-1pt}[0pt][0pt]{\XeTeXpicfile "\ResumePdfArtPath phosphor/#1.png" width #2\relax}%
+}
+\newcommand{\resumeContactIcon}[1]{%
+  \resumeIcon{#1}{\ResumeLayoutContactIconWidth}\hspace{\ResumeLayoutContactIconGap}%
+}
+\newcommand{\resumeSectionIcon}[1]{%
+  \hspace{\ResumeLayoutHeadingArtGap}\resumeIcon{#1}{\ResumeLayoutSectionIconWidth}%
+}
+
+\newsavebox{\resumeLogoBox}
+\newcommand{\resumeLogo}[2]{%
+  \IfFileExists{\ResumePdfArtPath\detokenize{#1}.png}{%
+    \sbox{\resumeLogoBox}{\XeTeXpicfile "\ResumePdfArtPath\detokenize{#1}.png" height \ResumeLayoutLogoHeight\relax}%
+    \hspace{\ResumeLayoutHeadingArtGap}%
+    \raisebox{-0.7pt}[0pt][0pt]{%
+      \ifdim\wd\resumeLogoBox>#2\relax
+        \XeTeXpicfile "\ResumePdfArtPath\detokenize{#1}.png" width #2\relax
+      \else
+        \usebox{\resumeLogoBox}%
+      \fi
+    }%
+  }{}%
 }
 
 \newcommand{\resumeItem}[2]{
@@ -185,18 +219,18 @@
 % HEADER:START
 \resumeName{Felipe Scrochio Custódio}
 \resumeRole{Software Engineer}
-\resumeContacts{Email: \href{mailto:felipe.crochi@gmail.com}{felipe.crochi@gmail.com} \resumeFieldSeparator{} GitHub: \href{https://github.com/felipecustodio}{github.com/felipecustodio} \resumeFieldSeparator{} LinkedIn: \href{https://www.linkedin.com/in/fscustodio}{linkedin.com/in/fscustodio}}
+\resumeContacts{\resumeContactIcon{envelope-simple}Email: \href{mailto:felipe.crochi@gmail.com}{felipe.crochi@gmail.com} \resumeFieldSeparator{} \resumeContactIcon{github-logo}GitHub: \href{https://github.com/felipecustodio}{github.com/felipecustodio} \resumeFieldSeparator{} \resumeContactIcon{linkedin-logo}LinkedIn: \href{https://www.linkedin.com/in/fscustodio}{linkedin.com/in/fscustodio}}
 % HEADER:END
 
 
 %-----------EXPERIENCE-----------------
 % UI:EXPERIENCE:START
-\section{Experience}
+\section{Experience\texorpdfstring{\resumeSectionIcon{briefcase}}{}}
 % UI:EXPERIENCE:END
   % EXPERIENCE:START
   \resumeSubHeadingListStart
   \resumeWorkSubheading
-      {\href{https://belvo.com/}{Belvo}}{Remote, Spain}
+      {\href{https://belvo.com/}{Belvo}\resumeLogo{belvo}{\ResumeLayoutWorkLogoMaxWidth}}{Remote, Spain}
       {Software Engineer}{Mar. 2025 - Present}
       \resumeItemListStart
         \resumeItemNoTitle
@@ -207,7 +241,7 @@
             {Provision AWS infrastructure with Terraform for distributed ingestion pipelines, managing request volume and keeping data collection reliable when external sources fail.}
       \resumeItemListEnd
   \resumeWorkSubheading
-      {\href{https://www.zyte.com/}{Zyte}}{Remote, Ireland}
+      {\href{https://www.zyte.com/}{Zyte}\resumeLogo{zyte-favicon}{\ResumeLayoutWorkLogoMaxWidth}}{Remote, Ireland}
       {Software Engineer}{Jul. 2022 - Dec. 2024}
       \resumeItemListStart
         \resumeItemNoTitle
@@ -218,7 +252,7 @@
             {Worked with clients to deliver custom scraping projects on schedule and meet their data requirements.}
       \resumeItemListEnd
   \resumeWorkSubheading
-      {\href{https://birdie.ai/}{Birdie}}{Remote, Brazil}
+      {\href{https://birdie.ai/}{Birdie}\resumeLogo{birdie-logo}{\ResumeLayoutWorkLogoMaxWidth}}{Remote, Brazil}
       {Software Engineer}{Jul. 2021 - Jul. 2022}
       \resumeItemListStart
         \resumeItemNoTitle
@@ -231,7 +265,7 @@
             {Worked with stakeholders to define requirements for data projects and deliver on tight deadlines.}
       \resumeItemListEnd
   \resumeWorkSubheading
-      {\href{https://www.monks.com/}{Raccoon Marketing Digital}}{On-site, Brazil}
+      {\href{https://www.monks.com/}{Raccoon Marketing Digital}\resumeLogo{monks-logo}{\ResumeLayoutWorkLogoMaxWidth}}{On-site, Brazil}
       {Software Engineering Intern}{Apr. 2019 - Aug. 2020}
       \resumeItemListStart
         \resumeItemNoTitle
@@ -246,15 +280,15 @@
   
 %-----------EDUCATION-----------------
 % UI:EDUCATION:START
-\section{Education}
+\section{Education\texorpdfstring{\resumeSectionIcon{graduation-cap}}{}}
 % UI:EDUCATION:END
   % EDUCATION:START
   \resumeSubHeadingListStart
     \resumeSubheading
-      {\href{https://mba-iabigdata-icmc-usp-br.translate.goog/?\_x\_tr\_sl=pt\&\_x\_tr\_tl=en\&\_x\_tr\_hl=en}{ICMC USP - University of São Paulo}}{São Carlos, São Paulo, Brazil}
+      {\href{https://mba-iabigdata-icmc-usp-br.translate.goog/?\_x\_tr\_sl=pt\&\_x\_tr\_tl=en\&\_x\_tr\_hl=en}{ICMC USP - University of São Paulo}\resumeLogo{logo-usp}{\ResumeLayoutEducationLogoMaxWidth}}{São Carlos, São Paulo, Brazil}
       {Master in Business Administration (Advanced AI and Big Data)}{Oct. 2026}
     \resumeSubheading
-      {\href{https://www.icmc.usp.br/en/}{ICMC USP - University of São Paulo}}{São Carlos, São Paulo, Brazil}
+      {\href{https://www.icmc.usp.br/en/}{ICMC USP - University of São Paulo}\resumeLogo{logo-usp}{\ResumeLayoutEducationLogoMaxWidth}}{São Carlos, São Paulo, Brazil}
       {Bachelor in Computer Science}{Dec. 2021}
   \resumeSubHeadingListEnd
   % EDUCATION:END
@@ -276,7 +310,7 @@
 
 %-------- SKILLS------------
 % UI:SKILLS:START
-\section{Skills}
+\section{Skills\texorpdfstring{\resumeSectionIcon{stack}}{}}
 % UI:SKILLS:END
   % SKILLS:START
   \resumeSkillLine{Backend}{\resumeSkillItem{Python}; \resumeSkillItem{SQL}; \resumeSkillItem{API Integrations}; \resumeSkillItem{FastAPI}; \resumeSkillItem{Redis}}

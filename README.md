@@ -89,6 +89,8 @@ tectonic pt-br/main.tex
 
 The PDF build uses the [bundled Archivo fonts](assets/fonts/archivo/OFL.txt). The static font files come from the [Archivo project](https://github.com/Omnibus-Type/Archivo) and are included so Tectonic can use the same faces locally and in CI.
 
+PDF graphics are bundled as PNGs in [assets/pdf](assets/pdf). A company or school logo uses the same filename stem as its website asset in `resume.yaml`. Contact and section icons come from [Phosphor Core v2.0.8](https://github.com/phosphor-icons/core/tree/v2.0.8) under the [MIT license](assets/pdf/phosphor/LICENSE.txt).
+
 ## GitHub Actions Workflow
 
 This project uses two main GitHub Actions workflows:
