@@ -1,5 +1,6 @@
 name: 'Update Resume from YAML'
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -16,6 +17,7 @@ on:
 
 jobs:
   test-and-update:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
