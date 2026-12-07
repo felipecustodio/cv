@@ -532,11 +532,8 @@ def update_latex_file(data, file_path, locale="en", template_content=None, layou
         start_date = format_date(job.get('startDate'), locale)
         end_date = format_date(job.get('endDate'), locale)
         job_name = escape_latex(job.get('name', ''))
-        job_url = job.get('url') or ''
-        company_heading = job_name
-        if job_url:
-            domain = re.sub(r'^https?://(?:www\.)?', '', job_url).split('/')[0]
-            company_heading += f'\\resumeHeadingLink{{{escape_latex(job_url)}}}{{{escape_latex(domain)}}}'
+        job_url = escape_latex(job.get('url'))
+        company_heading = f'\\href{{{job_url}}}{{{job_name}}}' if job_url else job_name
         position = escape_latex(job.get('position', ''))
         location = escape_latex(job.get('location', ''))
         summary = escape_latex(job.get('summary', ''))
@@ -573,16 +570,8 @@ def update_latex_file(data, file_path, locale="en", template_content=None, layou
         location = escape_latex(edu.get('location', ''))
         degree = escape_latex(build_degree_text(edu))
 
-        edu_url_raw = edu.get('url', '')
-        if edu_url_raw:
-            edu_url = escape_latex(edu_url_raw)
-            url_domain = escape_latex(
-                edu.get('urlLabel')
-                or edu_url_raw.replace('https://', '').replace('http://', '').rstrip('/')
-            )
-            institution_text = f'{institution}\\resumeHeadingLink{{{edu_url}}}{{{url_domain}}}'
-        else:
-            institution_text = institution
+        edu_url = escape_latex(edu.get('url'))
+        institution_text = f'\\href{{{edu_url}}}{{{institution}}}' if edu_url else institution
 
         education_latex += f'''    \\resumeSubheading
       {{{institution_text}}}{{{location}}}

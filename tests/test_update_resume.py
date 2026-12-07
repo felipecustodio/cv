@@ -253,12 +253,12 @@ class TestResumeUpdate(unittest.TestCase):
 
         # Check that the content has been updated - the names should be there regardless of escaping
         self.assertIn('Test Name', content)
-        self.assertIn(r'Test Company\resumeHeadingLink{https://testcompany.com}{testcompany.com}', content)
+        self.assertIn(r'\href{https://testcompany.com}{Test Company}', content)
         self.assertIn('Test Position', content)
         self.assertIn('Jan. 2020 - Dec. 2022', content)
         self.assertIn('Test University', content)
         self.assertIn('https://university.example', content)
-        self.assertIn(r'\resumeHeadingLink{https://university.example}{university.example}', content)
+        self.assertIn(r'\href{https://university.example}{Test University}', content)
         self.assertIn('Test course description', content)
 
         header = content.split('% HEADER:START')[1].split('% HEADER:END')[0]
