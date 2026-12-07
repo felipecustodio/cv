@@ -86,6 +86,7 @@ def localize_resume_data(data, locale):
     localized = copy.deepcopy(data)
     basics = localized.setdefault("basics", {})
     basics["label"] = localized_value(basics.get("label", ""), locale)
+    basics["summary"] = localized_value(basics.get("summary", ""), locale)
 
     for job in localized.get("work", []):
         for field in ("location", "position", "summary"):
@@ -343,6 +344,15 @@ def update_html_file(data, file_path, locale="en", asset_prefix="", template_con
             f"HTML {key.lower()} label",
         )
 
+    summary = escape_html(basics["summary"])
+    html_content = replace_marker(
+        html_content,
+        "<!-- UI:SUMMARY:START -->",
+        "<!-- UI:SUMMARY:END -->",
+        f'            <p class="hero-summary">{summary}</p>' if summary else "",
+        "HTML summary",
+    )
+
     language_switcher = '<div class="language-picker">\n'
     language_switcher += f'                <button class="language-picker__trigger" type="button" aria-expanded="false" aria-controls="language-options" aria-label="{escape_html(strings["languageMenu"])}">\n'
     language_switcher += f'                    <span class="language-picker__current">{escape_html(get_locales(data).get(locale, {}).get("label", locale))}</span>\n'
@@ -526,6 +536,8 @@ def update_latex_file(data, file_path, locale="en", template_content=None, layou
     header_latex = f'''\\resumeName{{{name}}}
 \\resumeRole{{{label}}}
 \\resumeContacts{{{contact_line}}}'''
+    if basics["summary"]:
+        header_latex += f'\n\\resumeSummary{{{escape_latex(basics["summary"])}}}'
 
     latex_content = replace_section_or_raise(
         latex_content,

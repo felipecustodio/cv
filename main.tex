@@ -111,6 +111,9 @@
 \newcommand{\resumeContacts}[1]{%
   \vspace{\ResumeLayoutContactLineGap}\noindent{\small #1\par}
 }
+\newcommand{\resumeSummary}[1]{%
+  \vspace{\ResumeLayoutContactLineGap}\noindent #1\par
+}
 
 \newcommand{\resumeIcon}[2]{%
   \raisebox{-1pt}[0pt][0pt]{\XeTeXpicfile "\ResumePdfArtPath phosphor/#1.png" width #2\relax}%
@@ -220,6 +223,7 @@
 \resumeName{Felipe Scrochio Custódio}
 \resumeRole{Software Engineer}
 \resumeContacts{\resumeContactIcon{envelope-simple}Email: \href{mailto:felipe.crochi@gmail.com}{felipe.crochi@gmail.com} \resumeFieldSeparator{} \resumeContactIcon{github-logo}GitHub: \href{https://github.com/felipecustodio}{github.com/felipecustodio} \resumeFieldSeparator{} \resumeContactIcon{linkedin-logo}LinkedIn: \href{https://www.linkedin.com/in/fscustodio}{linkedin.com/in/fscustodio}}
+\resumeSummary{I build agent skills and harnesses for LLM integration and deploy LLM-powered applications.}
 % HEADER:END
 
 
@@ -234,18 +238,18 @@
       {Software Engineer}{Mar. 2025 - Present}
       \resumeItemListStart
         \resumeItemNoTitle
-            {Build and operate Python services on Belvo’s Data Integration team, delivering employment records, income estimates, and tax data through its data aggregation API in Latin America.}
+            {Build and operate Python services on Belvo’s Data Integration team, delivering 3 types of data (employment records, income estimates, and tax data) through its data aggregation API in Latin America.}
         \resumeItemNoTitle
-            {Evaluate new data sources and build web scraping pipelines that map external records to shared data models across integrations.}
+            {Evaluate new sources and build web scraping pipelines, using data modeling to map external records to shared schemas.}
         \resumeItemNoTitle
-            {Provision AWS infrastructure with Terraform for distributed ingestion pipelines, managing request volume and keeping data collection reliable when external sources fail.}
+            {Provision AWS infrastructure with Terraform for distributed data ingestion pipelines, managing request volume and keeping collection reliable when external sources fail.}
       \resumeItemListEnd
   \resumeWorkSubheading
       {\href{https://www.zyte.com/}{Zyte}\resumeLogo{zyte-favicon}{\ResumeLayoutWorkLogoMaxWidth}}{Remote, Ireland}
       {Software Engineer}{Jul. 2022 - Dec. 2024}
       \resumeItemListStart
         \resumeItemNoTitle
-            {Developed and optimized hundreds of Scrapy spiders across multiple Python projects, improving data extraction performance and reliability.}
+            {Developed and optimized more than 100 Scrapy spiders across Python projects, improving data extraction performance and reliability.}
         \resumeItemNoTitle
             {Led the development of new projects and executed code refactoring, enhancing scalability and reducing technical debt.}
         \resumeItemNoTitle
@@ -258,7 +262,7 @@
         \resumeItemNoTitle
             {Built and maintained data scraping spiders using Scrapy and Python, extracting information from diverse sources, such as e-commerce platforms and forums.}
         \resumeItemNoTitle
-            {Implemented distributed crawling to scrape millions of pages per week.}
+            {Implemented distributed crawling to scrape more than 1 million pages per week.}
         \resumeItemNoTitle
             {Created real-time dashboards for monitoring scraping activities and data pipeline efficiency.}
         \resumeItemNoTitle
@@ -269,9 +273,9 @@
       {Software Engineering Intern}{Apr. 2019 - Aug. 2020}
       \resumeItemListStart
         \resumeItemNoTitle
-            {Developed data extraction tools for APIs, databases, and web sources, supporting business intelligence and analytics pipelines.}
+            {Built API integrations and data extraction tools for databases and web sources, supporting business intelligence and analytics pipelines.}
         \resumeItemNoTitle
-            {Designed and automated dashboards, spreadsheets, and reports, integrating data from Google BigQuery and Google Sheets for real-time marketing insights.}
+            {Automated dashboards, spreadsheets, and reports using BigQuery on Google Cloud Platform and Google Sheets for real-time marketing insights.}
         \resumeItemNoTitle
             {Built data governance tools, reducing maintenance costs and improving data quality across pipelines.}
       \resumeItemListEnd

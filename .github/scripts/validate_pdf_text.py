@@ -36,7 +36,13 @@ def expected_text(data, locale):
         if profile.get("url"):
             contacts.append(f'{strings[network.lower()]}: {prefix}{profile.get("username", "")}')
 
-    lines = [basics.get("name", ""), basics.get("label", ""), " | ".join(contacts), strings["experience"]]
+    lines = [
+        basics.get("name", ""),
+        basics.get("label", ""),
+        " | ".join(contacts),
+        basics["summary"],
+        strings["experience"],
+    ]
     for job in resume.get("work", []):
         dates = " - ".join(format_date(job.get(key), locale) for key in ("startDate", "endDate"))
         lines.extend([

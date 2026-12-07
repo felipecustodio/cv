@@ -111,6 +111,9 @@
 \newcommand{\resumeContacts}[1]{%
   \vspace{\ResumeLayoutContactLineGap}\noindent{\small #1\par}
 }
+\newcommand{\resumeSummary}[1]{%
+  \vspace{\ResumeLayoutContactLineGap}\noindent #1\par
+}
 
 \newcommand{\resumeIcon}[2]{%
   \raisebox{-1pt}[0pt][0pt]{\XeTeXpicfile "\ResumePdfArtPath phosphor/#1.png" width #2\relax}%
@@ -220,6 +223,7 @@
 \resumeName{Felipe Scrochio Custódio}
 \resumeRole{Engenheiro de Software}
 \resumeContacts{\resumeContactIcon{envelope-simple}E-mail: \href{mailto:felipe.crochi@gmail.com}{felipe.crochi@gmail.com} \resumeFieldSeparator{} \resumeContactIcon{github-logo}GitHub: \href{https://github.com/felipecustodio}{github.com/felipecustodio} \resumeFieldSeparator{} \resumeContactIcon{linkedin-logo}LinkedIn: \href{https://www.linkedin.com/in/fscustodio}{linkedin.com/in/fscustodio}}
+\resumeSummary{Desenvolvo Agent Skills e harnesses para agentes e faço deploy de aplicações com integração de LLMs.}
 % HEADER:END
 
 
@@ -234,9 +238,9 @@
       {Engenheiro de Software}{mar. 2025 - Presente}
       \resumeItemListStart
         \resumeItemNoTitle
-            {Desenvolvo e opero serviços em Python no time de Data Integration da Belvo, disponibilizando dados de emprego, estimativas de renda e informações fiscais pela API de agregação de dados na América Latina.}
+            {Desenvolvo e opero serviços em Python no time de Data Integration da Belvo, disponibilizando 3 tipos de dados (emprego, estimativas de renda e informações fiscais) pela API de agregação de dados na América Latina.}
         \resumeItemNoTitle
-            {Avalio novas fontes e desenvolvo pipelines de web scraping que convertem registros externos em modelos de dados comuns a várias integrações.}
+            {Avalio novas fontes e desenvolvo pipelines de web scraping, usando modelagem de dados para mapear registros externos para esquemas compartilhados.}
         \resumeItemNoTitle
             {Provisiono infraestrutura na AWS com Terraform para pipelines distribuídos de ingestão de dados, gerenciando o volume de requisições e mantendo a coleta confiável quando fontes externas falham.}
       \resumeItemListEnd
@@ -245,7 +249,7 @@
       {Engenheiro de Software}{jul. 2022 - dez. 2024}
       \resumeItemListStart
         \resumeItemNoTitle
-            {Desenvolvi e otimizei centenas de spiders Scrapy em diversos projetos Python, melhorando o desempenho e a confiabilidade da extração de dados.}
+            {Desenvolvi e otimizei mais de 100 spiders Scrapy em projetos Python, melhorando o desempenho e a confiabilidade da extração de dados.}
         \resumeItemNoTitle
             {Liderei o desenvolvimento de novos projetos e realizei refatorações, aumentando a escalabilidade e reduzindo a dívida técnica.}
         \resumeItemNoTitle
@@ -258,7 +262,7 @@
         \resumeItemNoTitle
             {Construí e mantive spiders de raspagem de dados com Scrapy e Python, extraindo informações de fontes diversas, como plataformas de e-commerce e fóruns.}
         \resumeItemNoTitle
-            {Implementei um sistema de crawling distribuído para raspar milhões de páginas por semana.}
+            {Implementei um sistema de crawling distribuído para raspar mais de 1 milhão de páginas por semana.}
         \resumeItemNoTitle
             {Criei dashboards em tempo real para monitorar atividades de raspagem e a eficiência dos pipelines de dados.}
         \resumeItemNoTitle
@@ -269,11 +273,11 @@
       {Estagiário em Engenharia de Software}{abr. 2019 - ago. 2020}
       \resumeItemListStart
         \resumeItemNoTitle
-            {Desenvolvi ferramentas de extração de dados para APIs, bancos de dados e fontes web, apoiando pipelines de business intelligence e analytics.}
+            {Desenvolvi ferramentas de integração de APIs e extração de dados de bancos de dados e fontes web para pipelines de business intelligence e analytics.}
         \resumeItemNoTitle
-            {Projetei e automatizei dashboards, planilhas e relatórios, integrando dados do Google BigQuery e Google Sheets para gerar insights de marketing em tempo real.}
+            {Automatizei dashboards, planilhas e relatórios usando BigQuery no Google Cloud Platform e Google Sheets para análises de marketing em tempo real.}
         \resumeItemNoTitle
-            {Construí ferramentas de governança de dados, reduzindo custos de manutenção e melhorando a qualidade dos dados nos pipelines.}
+            {Construí ferramentas de governança de dados, reduzindo custos de manutenção e melhorando a qualidade de dados nos pipelines.}
       \resumeItemListEnd
   \resumeSubHeadingListEnd
   % EXPERIENCE:END

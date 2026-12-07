@@ -53,6 +53,9 @@ basics:
   label:
     en: Software Engineer
     pt-BR: Engenheiro de Software
+  summary:
+    en: I build agent skills and harnesses for LLM integration and deploy LLM-powered applications.
+    pt-BR: Desenvolvo Agent Skills e harnesses para agentes e faço deploy de aplicações com integração de LLMs.
   email: felipe.crochi@gmail.com
   url: https://github.com/felipecustodio
   profiles:
@@ -75,14 +78,14 @@ work:
       pt-BR: Engenheiro de Software
     startDate: 2025-03-01
     summary:
-      en: Build and operate Python services on Belvo’s Data Integration team, delivering employment records, income estimates, and tax data through its data aggregation API in Latin America.
-      pt-BR: Desenvolvo e opero serviços em Python no time de Data Integration da Belvo, disponibilizando dados de emprego, estimativas de renda e informações fiscais pela API de agregação de dados na América Latina.
+      en: Build and operate Python services on Belvo’s Data Integration team, delivering 3 types of data (employment records, income estimates, and tax data) through its data aggregation API in Latin America.
+      pt-BR: Desenvolvo e opero serviços em Python no time de Data Integration da Belvo, disponibilizando 3 tipos de dados (emprego, estimativas de renda e informações fiscais) pela API de agregação de dados na América Latina.
     highlights:
       en:
-        - Evaluate new data sources and build web scraping pipelines that map external records to shared data models across integrations.
-        - Provision AWS infrastructure with Terraform for distributed ingestion pipelines, managing request volume and keeping data collection reliable when external sources fail.
+        - Evaluate new sources and build web scraping pipelines, using data modeling to map external records to shared schemas.
+        - Provision AWS infrastructure with Terraform for distributed data ingestion pipelines, managing request volume and keeping collection reliable when external sources fail.
       pt-BR:
-        - Avalio novas fontes e desenvolvo pipelines de web scraping que convertem registros externos em modelos de dados comuns a várias integrações.
+        - Avalio novas fontes e desenvolvo pipelines de web scraping, usando modelagem de dados para mapear registros externos para esquemas compartilhados.
         - Provisiono infraestrutura na AWS com Terraform para pipelines distribuídos de ingestão de dados, gerenciando o volume de requisições e mantendo a coleta confiável quando fontes externas falham.
   - name: Zyte
     url: https://www.zyte.com/
@@ -96,8 +99,8 @@ work:
     startDate: 2022-07-01
     endDate: 2024-12-01
     summary:
-      en: Developed and optimized hundreds of Scrapy spiders across multiple Python projects, improving data extraction performance and reliability.
-      pt-BR: Desenvolvi e otimizei centenas de spiders Scrapy em diversos projetos Python, melhorando o desempenho e a confiabilidade da extração de dados.
+      en: Developed and optimized more than 100 Scrapy spiders across Python projects, improving data extraction performance and reliability.
+      pt-BR: Desenvolvi e otimizei mais de 100 spiders Scrapy em projetos Python, melhorando o desempenho e a confiabilidade da extração de dados.
     highlights:
       en:
         - Led the development of new projects and executed code refactoring, enhancing scalability and reducing technical debt.
@@ -121,11 +124,11 @@ work:
       pt-BR: Construí e mantive spiders de raspagem de dados com Scrapy e Python, extraindo informações de fontes diversas, como plataformas de e-commerce e fóruns.
     highlights:
       en:
-        - Implemented distributed crawling to scrape millions of pages per week.
+        - Implemented distributed crawling to scrape more than 1 million pages per week.
         - Created real-time dashboards for monitoring scraping activities and data pipeline efficiency.
         - Worked with stakeholders to define requirements for data projects and deliver on tight deadlines.
       pt-BR:
-        - Implementei um sistema de crawling distribuído para raspar milhões de páginas por semana.
+        - Implementei um sistema de crawling distribuído para raspar mais de 1 milhão de páginas por semana.
         - Criei dashboards em tempo real para monitorar atividades de raspagem e a eficiência dos pipelines de dados.
         - Defini requisitos com as equipes envolvidas e entreguei projetos de dados em prazos curtos.
   - name: Raccoon Marketing Digital
@@ -140,15 +143,15 @@ work:
     startDate: 2019-04-01
     endDate: 2020-08-01
     summary:
-      en: Developed data extraction tools for APIs, databases, and web sources, supporting business intelligence and analytics pipelines.
-      pt-BR: Desenvolvi ferramentas de extração de dados para APIs, bancos de dados e fontes web, apoiando pipelines de business intelligence e analytics.
+      en: Built API integrations and data extraction tools for databases and web sources, supporting business intelligence and analytics pipelines.
+      pt-BR: Desenvolvi ferramentas de integração de APIs e extração de dados de bancos de dados e fontes web para pipelines de business intelligence e analytics.
     highlights:
       en:
-        - Designed and automated dashboards, spreadsheets, and reports, integrating data from Google BigQuery and Google Sheets for real-time marketing insights.
+        - Automated dashboards, spreadsheets, and reports using BigQuery on Google Cloud Platform and Google Sheets for real-time marketing insights.
         - Built data governance tools, reducing maintenance costs and improving data quality across pipelines.
       pt-BR:
-        - Projetei e automatizei dashboards, planilhas e relatórios, integrando dados do Google BigQuery e Google Sheets para gerar insights de marketing em tempo real.
-        - Construí ferramentas de governança de dados, reduzindo custos de manutenção e melhorando a qualidade dos dados nos pipelines.
+        - Automatizei dashboards, planilhas e relatórios usando BigQuery no Google Cloud Platform e Google Sheets para análises de marketing em tempo real.
+        - Construí ferramentas de governança de dados, reduzindo custos de manutenção e melhorando a qualidade de dados nos pipelines.
 
 education:
   - institution:
