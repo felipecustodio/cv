@@ -16,15 +16,7 @@ web:
     speed-fast: 100ms
     radius-none: '0'
     logo-surface: '#FFFFFF'
-    skills-grid: '#00000008'
     body-line-height: '1.6'
-    body-before-background-image: 'repeating-linear-gradient(0deg, transparent, transparent 1px, #000000 1px, #000000 2px)'
-    body-before-background-size: 100% 4px
-    body-before-opacity: '0.015'
-    noise-texture: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence
-      type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")
-    skills-grid-line-width: 1px
-    body-after-opacity: '0.02'
     page-shell-max-width: 72rem
     page-shell-padding: 1.25rem 1.5rem 3rem
     utility-nav-gap: 0.75rem
@@ -37,9 +29,6 @@ web:
     action-padding: 0.75rem 1rem
     action-button-font-size: 0.74rem
     action-button-letter-spacing: 0.12em
-    icon-hover-animation: button-icon-hover 420ms cubic-bezier(.2,.8,.2,1)
-    icon-pressed-transform: rotate(-12deg) scale(.82)
-    icon-hover-peak-transform: rotate(-10deg) scale(1.14)
     picker-font-size: 0.68rem
     theme-toggle-letter-spacing: 0.1em
     focus-outline-width: 3px
@@ -60,7 +49,6 @@ web:
     language-arrow-height: 0.28rem
     language-arrow-open-transform: rotate(180deg)
     language-menu-overlap: 0.2rem
-    content-layer: '1'
     menu-layer: '2'
     language-picker-menu-min-width: 10rem
     language-picker-menu-padding: 0.35rem
@@ -73,11 +61,6 @@ web:
     hero-border-top-width: 4px
     hero-padding: 1.5rem 0 1.2rem
     hero-margin-bottom: 1.8rem
-    hero-kicker-gap: 0.7rem
-    hero-kicker-font-size: 0.74rem
-    hero-kicker-letter-spacing: 0.14em
-    hero-kicker-before-width: 2.5rem
-    hero-kicker-before-height: 1px
     h1-margin: 0.55rem 0 0
     h1-font-size: clamp(2.25rem, 8vw, 4.5rem)
     display-line-height: '0.95'
@@ -96,15 +79,12 @@ web:
     section-margin-top: 1.4rem
     section-h2-font-size: clamp(2rem, 4vw, 3.4rem)
     section-h2-letter-spacing: -0.03em
-    section-heading-gap: 0.6rem
-    section-icon-size: 1.2rem
     entries-margin-top: 1rem
     entries-gap: 1rem
-    entry-card-padding: 1.25rem
+    entry-divider-padding: 1rem
     entry-header-gap: 1.25rem
     entry-header-margin-bottom: 0.5rem
     entry-logo-size: 48px
-    entry-logo-border-radius: 4px
     entry-logo-padding: 6px
     entry-title-font-size: 1.8rem
     entry-title-letter-spacing: -0.02em
@@ -119,9 +99,6 @@ web:
     entry-list-gap: 0.25rem
     entry-list-font-size: 1.1rem
     entry-list-line-height: '1.45'
-    skills-panel-margin-top: 1rem
-    skills-panel-padding: 1.25rem
-    skills-grid-size: 40px
     skills-list-padding-left: 1.2rem
     skills-list-gap: 0.75rem
     skills-label-font-size: 0.73rem
@@ -140,7 +117,6 @@ web:
     border: '#F3F0E8'
     border-light: '#3A3938'
     logo-surface: '#F3F0E8'
-    skills-grid: '#FFFFFF10'
 pdf:
   PaperSize: letterpaper
   BaseFontSize: 10pt

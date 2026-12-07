@@ -409,6 +409,10 @@ if __name__ == "__main__":
         self.assertIn("<!-- EXPERIENCE:START -->", html_first)
         self.assertIn("<!-- EDUCATION:START -->", html_first)
         self.assertIn("<!-- SKILLS:START -->", html_first)
+        self.assertIn('href="#resume-content"', html_first)
+        self.assertIn('id="resume-content" tabindex="-1"', html_first)
+        self.assertIn("Skip to content", html_first)
+        self.assertNotIn("UI:CURRICULUM_VITAE", html_first)
 
         self.assertIn("% HEADER:START", tex_first)
         self.assertIn("% EXPERIENCE:START", tex_first)
@@ -439,7 +443,8 @@ if __name__ == "__main__":
         self.assertNotIn("UI:PAGE_TITLE", pt_html_content)
         self.assertIn("Experi", pt_html_content)
         self.assertIn('href="resume.pdf"', pt_html_content)
-        self.assertIn('src="../assets/belvo-logo.svg"', pt_html_content)
+        self.assertIn("Pular para o conteúdo", pt_html_content)
+        self.assertIn('src="../assets/belvo-logo.svg" width="48" height="48" alt=""', pt_html_content)
         self.assertIn(r"\section{Experi", pt_tex_content)
         self.assertIn("Presente", pt_tex_content)
 

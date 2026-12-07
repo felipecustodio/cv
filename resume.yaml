@@ -19,7 +19,7 @@ strings:
     darkMode: Dark mode
     lightMode: Light mode
     languageMenu: Language
-    curriculumVitae: Curriculum Vitae
+    skipToContent: Skip to content
     email: Email
     github: GitHub
     linkedin: LinkedIn
@@ -38,7 +38,7 @@ strings:
     darkMode: Modo escuro
     lightMode: Modo claro
     languageMenu: Idioma
-    curriculumVitae: Currículo
+    skipToContent: Pular para o conteúdo
     email: E-mail
     github: GitHub
     linkedin: LinkedIn
@@ -101,10 +101,10 @@ work:
     highlights:
       en:
         - Led the development of new projects and executed code refactoring, enhancing scalability and reducing technical debt.
-        - Collaborated with clients to deliver customized data scraping solutions, adhering to project timelines and requirements.
+        - Worked with clients to deliver custom scraping projects on schedule and meet their data requirements.
       pt-BR:
         - Liderei o desenvolvimento de novos projetos e realizei refatorações, aumentando a escalabilidade e reduzindo a dívida técnica.
-        - Colaborei com clientes para entregar soluções personalizadas de raspagem de dados, respeitando prazos e requisitos dos projetos.
+        - Trabalhei com clientes para entregar projetos de raspagem no prazo e atender aos requisitos de dados.
   - name: Birdie
     url: https://birdie.ai/
     logo: assets/birdie-logo.svg
@@ -121,13 +121,13 @@ work:
       pt-BR: Construí e mantive spiders de raspagem de dados com Scrapy e Python, extraindo informações de fontes diversas, como plataformas de e-commerce e fóruns.
     highlights:
       en:
-        - Implemented distributed crawling architecture, enabling the scraping of millions of pages weekly, boosting performance.
+        - Implemented distributed crawling to scrape millions of pages per week.
         - Created real-time dashboards for monitoring scraping activities and data pipeline efficiency.
-        - Collaborated with stakeholders to define requirements and deliver data-driven solutions within tight deadlines.
+        - Worked with stakeholders to define requirements for data projects and deliver on tight deadlines.
       pt-BR:
-        - Implementei uma arquitetura distribuída de crawling, permitindo raspar milhões de páginas por semana e aumentando o desempenho.
+        - Implementei um sistema de crawling distribuído para raspar milhões de páginas por semana.
         - Criei dashboards em tempo real para monitorar atividades de raspagem e a eficiência dos pipelines de dados.
-        - Colaborei com stakeholders para definir requisitos e entregar soluções orientadas por dados em prazos apertados.
+        - Defini requisitos com as equipes envolvidas e entreguei projetos de dados em prazos curtos.
   - name: Raccoon Marketing Digital
     url: https://www.monks.com/
     logo: assets/monks-logo.svg

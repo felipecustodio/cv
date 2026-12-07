@@ -46,7 +46,7 @@ DEFAULT_STRINGS = {
     "darkMode": "Dark mode",
     "lightMode": "Light mode",
     "languageMenu": "Language",
-    "curriculumVitae": "Curriculum Vitae",
+    "skipToContent": "Skip to content",
     "email": "Email",
     "github": "GitHub",
     "linkedin": "LinkedIn",
@@ -317,7 +317,7 @@ def update_html_file(data, file_path, locale="en", asset_prefix="", template_con
         ("DOWNLOAD_PDF", strings["downloadPdf"]),
         ("THEME_MODE", strings["darkMode"]),
         ("LANGUAGE_MENU", strings["languageMenu"]),
-        ("CURRICULUM_VITAE", strings["curriculumVitae"]),
+        ("SKIP_TO_CONTENT", strings["skipToContent"]),
         ("NAME", basics.get("name", "")),
         ("ROLE", basics.get("label", "")),
         ("EMAIL", strings["email"]),
@@ -384,7 +384,7 @@ def update_html_file(data, file_path, locale="en", asset_prefix="", template_con
                 logo_path = f"{asset_prefix}{logo_path}"
             logo_html = f'''
             <div class="entry-logo">
-                <img src="{escape_html(logo_path)}" alt="{job_name} logo">
+                <img src="{escape_html(logo_path)}" width="48" height="48" alt="" loading="lazy">
             </div>'''
         else:
             logo_html = ''
@@ -426,7 +426,7 @@ def update_html_file(data, file_path, locale="en", asset_prefix="", template_con
                 logo_path = f"{asset_prefix}{logo_path}"
             logo_html = f'''
             <div class="entry-logo">
-                <img src="{escape_html(logo_path)}" alt="{edu_name} logo">
+                <img src="{escape_html(logo_path)}" width="48" height="48" alt="" loading="lazy">
             </div>'''
         else:
             logo_html = ''

@@ -34,14 +34,7 @@
             --speed-fast: 100ms;
             --radius-none: 0;
             --logo-surface: #FFFFFF;
-            --skills-grid: #00000008;
             --body-line-height: 1.6;
-            --body-before-background-image: repeating-linear-gradient(0deg, transparent, transparent 1px, #000000 1px, #000000 2px);
-            --body-before-background-size: 100% 4px;
-            --body-before-opacity: 0.015;
-            --noise-texture: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-            --skills-grid-line-width: 1px;
-            --body-after-opacity: 0.02;
             --page-shell-max-width: 72rem;
             --page-shell-padding: 1.25rem 1.5rem 3rem;
             --utility-nav-gap: 0.75rem;
@@ -54,9 +47,6 @@
             --action-padding: 0.75rem 1rem;
             --action-button-font-size: 0.74rem;
             --action-button-letter-spacing: 0.12em;
-            --icon-hover-animation: button-icon-hover 420ms cubic-bezier(.2,.8,.2,1);
-            --icon-pressed-transform: rotate(-12deg) scale(.82);
-            --icon-hover-peak-transform: rotate(-10deg) scale(1.14);
             --picker-font-size: 0.68rem;
             --theme-toggle-letter-spacing: 0.1em;
             --focus-outline-width: 3px;
@@ -77,7 +67,6 @@
             --language-arrow-height: 0.28rem;
             --language-arrow-open-transform: rotate(180deg);
             --language-menu-overlap: 0.2rem;
-            --content-layer: 1;
             --menu-layer: 2;
             --language-picker-menu-min-width: 10rem;
             --language-picker-menu-padding: 0.35rem;
@@ -90,11 +79,6 @@
             --hero-border-top-width: 4px;
             --hero-padding: 1.5rem 0 1.2rem;
             --hero-margin-bottom: 1.8rem;
-            --hero-kicker-gap: 0.7rem;
-            --hero-kicker-font-size: 0.74rem;
-            --hero-kicker-letter-spacing: 0.14em;
-            --hero-kicker-before-width: 2.5rem;
-            --hero-kicker-before-height: 1px;
             --h1-margin: 0.55rem 0 0;
             --h1-font-size: clamp(2.25rem, 8vw, 4.5rem);
             --display-line-height: 0.95;
@@ -113,15 +97,12 @@
             --section-margin-top: 1.4rem;
             --section-h2-font-size: clamp(2rem, 4vw, 3.4rem);
             --section-h2-letter-spacing: -0.03em;
-            --section-heading-gap: 0.6rem;
-            --section-icon-size: 1.2rem;
             --entries-margin-top: 1rem;
             --entries-gap: 1rem;
-            --entry-card-padding: 1.25rem;
+            --entry-divider-padding: 1rem;
             --entry-header-gap: 1.25rem;
             --entry-header-margin-bottom: 0.5rem;
             --entry-logo-size: 48px;
-            --entry-logo-border-radius: 4px;
             --entry-logo-padding: 6px;
             --entry-title-font-size: 1.8rem;
             --entry-title-letter-spacing: -0.02em;
@@ -136,9 +117,6 @@
             --entry-list-gap: 0.25rem;
             --entry-list-font-size: 1.1rem;
             --entry-list-line-height: 1.45;
-            --skills-panel-margin-top: 1rem;
-            --skills-panel-padding: 1.25rem;
-            --skills-grid-size: 40px;
             --skills-list-padding-left: 1.2rem;
             --skills-list-gap: 0.75rem;
             --skills-label-font-size: 0.73rem;
@@ -162,7 +140,6 @@
             --border: #F3F0E8;
             --border-light: #3A3938;
             --logo-surface: #F3F0E8;
-            --skills-grid: #FFFFFF10;
             /* WEB_DARK_LAYOUT:END */
         }
 
@@ -185,34 +162,27 @@
             line-height: var(--body-line-height);
         }
 
-        body::before,
-        body::after {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        body::before {
-            background-image: var(--body-before-background-image);
-            background-size: var(--body-before-background-size);
-            opacity: var(--body-before-opacity);
-        }
-
-        body::after {
-            background-image: var(--noise-texture);
-            opacity: var(--body-after-opacity);
-        }
-
         a {
             color: inherit;
             text-decoration: none;
         }
 
+        .skip-link {
+            position: absolute;
+            z-index: var(--menu-layer);
+            top: 1rem;
+            left: 1rem;
+            padding: var(--action-padding);
+            background: var(--accent);
+            color: var(--accent-foreground);
+            transform: translateY(calc(-100% - 1rem));
+        }
+
+        .skip-link:focus {
+            transform: none;
+        }
+
         .page-shell {
-            position: relative;
-            z-index: var(--content-layer);
             max-width: var(--page-shell-max-width);
             margin: 0 auto;
             padding: var(--page-shell-padding);
@@ -264,24 +234,6 @@
             color: var(--accent-foreground);
         }
 
-        .action-button:hover .button-icon,
-        .action-button:focus-visible .button-icon,
-        .contact-button:hover .button-icon,
-        .contact-button:focus-visible .button-icon {
-            animation: var(--icon-hover-animation);
-        }
-
-        .action-button:active .button-icon,
-        .contact-button:active .button-icon {
-            animation: none;
-            transform: var(--icon-pressed-transform);
-        }
-
-        @keyframes button-icon-hover {
-            0%, 100% { transform: rotate(0) scale(1); }
-            50% { transform: var(--icon-hover-peak-transform); }
-        }
-
         .theme-toggle {
             min-height: var(--control-target-size);
             display: inline-flex;
@@ -301,9 +253,7 @@
         }
 
         .theme-toggle:hover,
-        .theme-toggle:focus-visible { background: transparent; color: var(--foreground); }
-        .theme-toggle:hover .theme-toggle__icon { animation: var(--icon-hover-animation); }
-        .theme-toggle:active .theme-toggle__icon { animation: none; transform: var(--icon-pressed-transform); }
+        .theme-toggle:focus-visible { background: var(--muted); }
         .theme-toggle:focus-visible { outline: var(--focus-outline-width) solid var(--border); outline-offset: var(--focus-outline-offset); }
         .theme-toggle__icon { position: absolute; left: var(--theme-toggle-icon-left); width: var(--control-icon-size); height: var(--control-icon-size); display: grid; place-items: center; transition: var(--icon-transform-transition), var(--theme-icon-fade-transition); }
         .theme-toggle__icon svg { width: 100%; height: 100%; stroke: currentColor; stroke-width: var(--theme-toggle-icon-svg-stroke-width); stroke-linecap: round; stroke-linejoin: round; }
@@ -375,8 +325,8 @@
         .language-picker__menu a:focus-visible { outline: var(--language-picker-menu-a-focus-outline-width) solid var(--border); outline-offset: var(--language-picker-menu-a-focus-outline-offset); }
 
         .action-button:focus-visible,
-        .contact-link:focus-visible,
-        .entry-card:focus-visible {
+        .contact-button:focus-visible,
+        .company-link:focus-visible {
             outline: var(--focus-outline-width) solid var(--border);
             outline-offset: var(--focus-outline-offset);
         }
@@ -405,24 +355,6 @@
             border-bottom: 0;
             padding: var(--hero-padding);
             margin-bottom: var(--hero-margin-bottom);
-        }
-
-        .hero-kicker {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--hero-kicker-gap);
-            font-family: var(--font-ui);
-            font-size: var(--hero-kicker-font-size);
-            text-transform: uppercase;
-            letter-spacing: var(--hero-kicker-letter-spacing);
-            color: var(--muted-foreground);
-        }
-
-        .hero-kicker::before {
-            content: "";
-            width: var(--hero-kicker-before-width);
-            height: var(--hero-kicker-before-height);
-            background: var(--foreground);
         }
 
         h1 {
@@ -485,28 +417,15 @@
             letter-spacing: var(--section-h2-letter-spacing);
         }
 
-        .section-heading {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--section-heading-gap);
-        }
-
-        .section-heading .button-icon {
-            width: var(--section-icon-size);
-            height: var(--section-icon-size);
-        }
-
         .entries {
             margin-top: var(--entries-margin-top);
             display: grid;
             gap: var(--entries-gap);
         }
 
-        .entry-card {
-            border: var(--border-width) solid var(--border-light);
-            background: var(--background);
-            padding: var(--entry-card-padding);
-            transition: background-color var(--speed-fast) linear, color var(--speed-fast) linear, border-color var(--speed-fast) linear;
+        .entry-card + .entry-card {
+            border-top: var(--border-width) solid var(--border-light);
+            padding-top: var(--entry-divider-padding);
         }
 
         .entry-header {
@@ -524,31 +443,18 @@
             align-items: center;
             justify-content: center;
             background: var(--logo-surface);
-            border: var(--border-width) solid var(--border-light);
-            border-radius: var(--entry-logo-border-radius);
             padding: var(--entry-logo-padding);
         }
 
         .entry-logo img {
-            max-width: 100%;
-            max-height: 100%;
+            width: 100%;
+            height: 100%;
             object-fit: contain;
         }
 
         .entry-header-text {
+            min-width: 0;
             flex-grow: 1;
-        }
-
-        .entry-card:hover,
-        .entry-card:focus-within {
-            background: var(--muted);
-            border-color: var(--border);
-            color: var(--foreground);
-        }
-
-        .entry-card:hover .entry-meta,
-        .entry-card:focus-within .entry-meta {
-            color: var(--muted-foreground);
         }
 
         .entry-title {
@@ -561,12 +467,14 @@
 
         .company-link {
             color: inherit;
-            text-decoration: none;
-            cursor: pointer;
+            text-decoration: underline;
+            text-decoration-color: var(--muted-foreground);
+            text-underline-offset: 0.15em;
         }
 
-        .company-link:hover {
-            text-decoration: underline;
+        .company-link:hover,
+        .company-link:focus-visible {
+            text-decoration-color: currentColor;
         }
 
         .entry-role {
@@ -593,18 +501,8 @@
             line-height: var(--entry-list-line-height);
         }
 
-        .skills-panel {
-            margin-top: var(--skills-panel-margin-top);
-            border: var(--border-width) solid var(--border-light);
-            padding: var(--skills-panel-padding);
-            background:
-                linear-gradient(var(--skills-grid) var(--skills-grid-line-width), transparent var(--skills-grid-line-width)),
-                linear-gradient(90deg, var(--skills-grid) var(--skills-grid-line-width), transparent var(--skills-grid-line-width));
-            background-size: var(--skills-grid-size) var(--skills-grid-size);
-        }
-
         .skills-list {
-            margin: 0;
+            margin: var(--entries-margin-top) 0 0;
             padding-left: var(--skills-list-padding-left);
             display: grid;
             gap: var(--skills-list-gap);
@@ -638,17 +536,18 @@
         @media (prefers-reduced-motion: reduce) {
             * {
                 transition-duration: 0ms !important;
-                animation-duration: 0ms !important;
             }
         }
     </style>
 </head>
 <body>
-    <main class="page-shell">
+    <div class="page-shell">
+        <a class="skip-link" href="#resume-content"><!-- UI:SKIP_TO_CONTENT:START -->
+Pular para o conteúdo
+<!-- UI:SKIP_TO_CONTENT:END --></a>
         <nav class="utility-nav" aria-label="Links utilitários">
             <div class="utility-nav__links">
                 <a class="action-button" href="https://felipecustodio.dev" rel="noopener">
-                    <span class="button-icon" aria-hidden="true"><i data-lucide="house"></i></span>
                     <span><!-- UI:HOME:START -->
 Início
 <!-- UI:HOME:END --></span>
@@ -683,10 +582,8 @@ Modo escuro
             </div>
         </nav>
 
+        <main id="resume-content" tabindex="-1">
         <header class="hero">
-            <p class="hero-kicker"><!-- UI:CURRICULUM_VITAE:START -->
-Currículo
-<!-- UI:CURRICULUM_VITAE:END --></p>
             <h1><!-- UI:NAME:START -->
 Felipe Scrochio Custódio
 <!-- UI:NAME:END --></h1>
@@ -729,8 +626,7 @@ LinkedIn
         </header>
 
         <section class="section" aria-labelledby="experience-heading">
-            <h2 id="experience-heading" class="section-heading">
-                <span class="button-icon" aria-hidden="true"><i data-lucide="briefcase"></i></span>
+            <h2 id="experience-heading">
                 <span><!-- UI:EXPERIENCE:START -->
 Experiência
 <!-- UI:EXPERIENCE:END --></span>
@@ -741,7 +637,7 @@ Experiência
         <article class="entry-card">
             <div class="entry-header">
             <div class="entry-logo">
-                <img src="../assets/belvo-logo.svg" alt="Belvo logo">
+                <img src="../assets/belvo-logo.svg" width="48" height="48" alt="" loading="lazy">
             </div>
                 <div class="entry-header-text">
                     <h3 class="entry-title"><a href="https://belvo.com/" target="_blank" rel="noopener" class="company-link">Belvo</a></h3>
@@ -760,7 +656,7 @@ Experiência
         <article class="entry-card">
             <div class="entry-header">
             <div class="entry-logo">
-                <img src="../assets/zyte-favicon.svg" alt="Zyte logo">
+                <img src="../assets/zyte-favicon.svg" width="48" height="48" alt="" loading="lazy">
             </div>
                 <div class="entry-header-text">
                     <h3 class="entry-title"><a href="https://www.zyte.com/" target="_blank" rel="noopener" class="company-link">Zyte</a></h3>
@@ -771,7 +667,7 @@ Experiência
             <ul class="entry-list">
                 <li>Desenvolvi e otimizei centenas de spiders Scrapy em diversos projetos Python, melhorando o desempenho e a confiabilidade da extração de dados.</li>
                                 <li>Liderei o desenvolvimento de novos projetos e realizei refatorações, aumentando a escalabilidade e reduzindo a dívida técnica.</li>
-                <li>Colaborei com clientes para entregar soluções personalizadas de raspagem de dados, respeitando prazos e requisitos dos projetos.</li>
+                <li>Trabalhei com clientes para entregar projetos de raspagem no prazo e atender aos requisitos de dados.</li>
 
             </ul>
         </article>
@@ -779,7 +675,7 @@ Experiência
         <article class="entry-card">
             <div class="entry-header">
             <div class="entry-logo">
-                <img src="../assets/birdie-logo.svg" alt="Birdie logo">
+                <img src="../assets/birdie-logo.svg" width="48" height="48" alt="" loading="lazy">
             </div>
                 <div class="entry-header-text">
                     <h3 class="entry-title"><a href="https://birdie.ai/" target="_blank" rel="noopener" class="company-link">Birdie</a></h3>
@@ -789,9 +685,9 @@ Experiência
             </div>
             <ul class="entry-list">
                 <li>Construí e mantive spiders de raspagem de dados com Scrapy e Python, extraindo informações de fontes diversas, como plataformas de e-commerce e fóruns.</li>
-                                <li>Implementei uma arquitetura distribuída de crawling, permitindo raspar milhões de páginas por semana e aumentando o desempenho.</li>
+                                <li>Implementei um sistema de crawling distribuído para raspar milhões de páginas por semana.</li>
                 <li>Criei dashboards em tempo real para monitorar atividades de raspagem e a eficiência dos pipelines de dados.</li>
-                <li>Colaborei com stakeholders para definir requisitos e entregar soluções orientadas por dados em prazos apertados.</li>
+                <li>Defini requisitos com as equipes envolvidas e entreguei projetos de dados em prazos curtos.</li>
 
             </ul>
         </article>
@@ -799,7 +695,7 @@ Experiência
         <article class="entry-card">
             <div class="entry-header">
             <div class="entry-logo">
-                <img src="../assets/monks-logo.svg" alt="Raccoon Marketing Digital logo">
+                <img src="../assets/monks-logo.svg" width="48" height="48" alt="" loading="lazy">
             </div>
                 <div class="entry-header-text">
                     <h3 class="entry-title"><a href="https://www.monks.com/" target="_blank" rel="noopener" class="company-link">Raccoon Marketing Digital</a></h3>
@@ -820,8 +716,7 @@ Experiência
         </section>
 
         <section class="section" aria-labelledby="education-heading">
-            <h2 id="education-heading" class="section-heading">
-                <span class="button-icon" aria-hidden="true"><i data-lucide="graduation-cap"></i></span>
+            <h2 id="education-heading">
                 <span><!-- UI:EDUCATION:START -->
 Formação
 <!-- UI:EDUCATION:END --></span>
@@ -832,7 +727,7 @@ Formação
         <article class="entry-card entry-card--education">
             <div class="entry-header">
             <div class="entry-logo">
-                <img src="../assets/logo-usp.svg" alt="ICMC USP - Universidade de São Paulo logo">
+                <img src="../assets/logo-usp.svg" width="48" height="48" alt="" loading="lazy">
             </div>
                 <div class="entry-header-text">
                     <h3 class="entry-title"><a href="https://mba-iabigdata-icmc-usp-br.translate.goog/?_x_tr_sl=pt&amp;_x_tr_tl=en&amp;_x_tr_hl=en" target="_blank" rel="noopener" class="company-link">ICMC USP - Universidade de São Paulo</a></h3>
@@ -845,7 +740,7 @@ Formação
         <article class="entry-card entry-card--education">
             <div class="entry-header">
             <div class="entry-logo">
-                <img src="../assets/logo-usp.svg" alt="ICMC USP - Universidade de São Paulo logo">
+                <img src="../assets/logo-usp.svg" width="48" height="48" alt="" loading="lazy">
             </div>
                 <div class="entry-header-text">
                     <h3 class="entry-title"><a href="https://www.icmc.usp.br/en/" target="_blank" rel="noopener" class="company-link">ICMC USP - Universidade de São Paulo</a></h3>
@@ -860,14 +755,12 @@ Formação
         </section>
 
         <section class="section" aria-labelledby="skills-heading">
-            <h2 id="skills-heading" class="section-heading">
-                <span class="button-icon" aria-hidden="true"><i data-lucide="wrench"></i></span>
+            <h2 id="skills-heading">
                 <span><!-- UI:SKILLS:START -->
 Competências
 <!-- UI:SKILLS:END --></span>
             </h2>
-            <div class="skills-panel">
-                <!-- SKILLS:START -->
+            <!-- SKILLS:START -->
 <ul class="skills-list">
     <li><span class="skills-label">Backend</span> Python, SQL, Integração de APIs, FastAPI, Redis</li>
     <li><span class="skills-label">Engenharia de Dados</span> Ingestão de dados, Modelagem de dados, Qualidade de dados, Crawling distribuído, Scrapy, BigQuery</li>
@@ -876,10 +769,10 @@ Competências
     <li><span class="skills-label">Idiomas</span> Português (Nativo), Inglês (Proficiência profissional completa)</li>
 </ul>
         <!-- SKILLS:END -->
-            </div>
         </section>
-    </main>
-            <script>
+        </main>
+    </div>
+    <script>
         document.addEventListener("DOMContentLoaded", function () {
             if (typeof lucide !== "undefined") {
                 lucide.createIcons();
@@ -915,7 +808,7 @@ Competências
                     if (!languagePicker.contains(event.target)) closeLanguageMenu();
                 });
                 document.addEventListener("keydown", function (event) {
-                    if (event.key === "Escape") {
+                    if (event.key === "Escape" && !languageMenu.hidden) {
                         closeLanguageMenu();
                         languageTrigger.focus();
                     }
