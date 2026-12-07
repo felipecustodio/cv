@@ -223,13 +223,21 @@ skills:
       pt-BR: Nuvem e infraestrutura
     keywords:
       en:
-        - Google Cloud Platform (BigQuery, Cloud Functions, Storage, App Engine)
+        - Google Cloud Platform
+        - BigQuery
+        - Cloud Functions
+        - Cloud Storage
+        - App Engine
         - AWS (Firehose, Athena, S3)
         - Microsoft Azure (AKS, VMs, Functions)
         - DevOps (Docker, Kubernetes, Terraform)
         - CI/CD (ArgoCD, Gitlab)
       pt-BR:
-        - Google Cloud Platform (BigQuery, Cloud Functions, Storage, App Engine)
+        - Google Cloud Platform
+        - BigQuery
+        - Cloud Functions
+        - Cloud Storage
+        - App Engine
         - AWS (Firehose, Athena, S3)
         - Microsoft Azure (AKS, VMs, Functions)
         - DevOps (Docker, Kubernetes, Terraform)

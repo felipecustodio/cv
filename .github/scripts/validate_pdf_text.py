@@ -40,8 +40,8 @@ def expected_text(data, locale):
     for job in resume.get("work", []):
         dates = " - ".join(format_date(job.get(key), locale) for key in ("startDate", "endDate"))
         lines.extend([
-            job.get("name", ""),
-            f'{job.get("position", "")} | {job.get("location", "")} | {dates}',
+            f'{job.get("name", "")} | {job.get("location", "")}',
+            f'{job.get("position", "")} | {dates}',
             job.get("summary", ""),
             *job.get("highlights", []),
         ])
@@ -95,15 +95,14 @@ def compare_text(expected, actual, label, *, pypdf_spacing=False):
             return False
 
 
-def ats_diagnostics(data, locale, parsed):
-    """Report heuristic field differences separately from the exact text check."""
+def compare_ats_fields(data, locale, parsed):
+    """Require the checked ATS to associate each role with the correct employer."""
     resume = localize_resume_data(data, locale)
-    expected_employers = {job["name"] for job in resume.get("work", [])}
-    parsed_employers = {role.get("employer") for role in parsed.get("roles", [])}
-    missing_employers = sorted(expected_employers - parsed_employers)
-    if missing_employers:
-        print(f"::warning title=ATS employer parsing ({locale})::"
-              f"Names absent from structured employer fields: {', '.join(missing_employers)}")
+    expected_roles = [(job["name"], job["position"]) for job in resume.get("work", [])]
+    parsed_roles = [(role.get("employer"), role.get("title")) for role in parsed.get("roles", [])]
+    if parsed_roles != expected_roles:
+        print(f"{locale} / ATS Engine: structured roles do not match resume.yaml")
+        print(f"  expected: {expected_roles}\n  parsed:   {parsed_roles}")
 
     expected_skills = {
         keyword for skill in resume.get("skills", []) if not skill.get("_is_languages")
@@ -112,8 +111,11 @@ def ats_diagnostics(data, locale, parsed):
     parsed_skills = {skill.casefold() for skill in parsed.get("skills", [])}
     missing_skills = sorted(skill for skill in expected_skills if skill.casefold() not in parsed_skills)
     if missing_skills:
-        print(f"::warning title=ATS skills parsing ({locale})::"
-              f"Entries absent from structured skills: {', '.join(missing_skills)}")
+        print(f"{locale} / ATS Engine: missing structured skills: {', '.join(missing_skills)}")
+    if parsed_roles == expected_roles and not missing_skills:
+        print(f"{locale} / ATS Engine: employers, titles and skills match resume.yaml")
+        return True
+    return False
 
 
 def check_locale(data, locale, pdf):
@@ -145,7 +147,7 @@ def check_locale(data, locale, pdf):
         if parsed.get(field, "") != data["basics"].get(field, ""):
             print(f"{locale} / ATS Engine: structured {field} does not match resume.yaml")
             results.append(False)
-    ats_diagnostics(data, locale, parsed)
+    results.append(compare_ats_fields(data, locale, parsed))
     return all(results)
 
 

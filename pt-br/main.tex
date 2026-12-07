@@ -5,7 +5,7 @@
 \def\ResumeLayoutSideMarginAdjustment{-0.5in}
 \def\ResumeLayoutTopMarginAdjustment{-.5in}
 \def\ResumeLayoutTextWidthAdjustment{1in}
-\def\ResumeLayoutTextHeightAdjustment{1.12in}
+\def\ResumeLayoutTextHeightAdjustment{1.2in}
 \def\ResumeLayoutTableColumnPadding{0in}
 \def\ResumeLayoutParagraphIndent{0.2em}
 \def\ResumeLayoutNameSize{26pt}
@@ -32,7 +32,7 @@
 \def\ResumeLayoutSkillSize{9pt}
 \def\ResumeLayoutSkillLeading{11.5pt}
 \def\ResumeLayoutSkillLabelWidth{118pt}
-\def\ResumeLayoutSkillGroupGap{2pt}
+\def\ResumeLayoutSkillGroupGap{4pt}
 % PDF_LAYOUT:END
 
 \usepackage{latexsym}
@@ -118,6 +118,12 @@
   {\small\textit{#3}\resumeFieldSeparator{}#2\resumeFieldSeparator{}#4\par}
 }
 
+\newcommand{\resumeWorkSubheading}[4]{
+  \vspace{\ResumeLayoutSubheadingSpaceBefore}\item
+  \textbf{#1}{\small\resumeFieldSeparator{}#2}\par
+  {\small\textit{#3}\resumeFieldSeparator{}#4\par}
+}
+
 \newcommand{\resumeDoubleSubheading}[6]{
   \vspace{\ResumeLayoutSubheadingSpaceBefore}\item
     \begin{tabular*}{\ResumeLayoutSubheadingWidth}[t]{l@{\extracolsep{\fill}}r}
@@ -140,6 +146,17 @@
   \hangindent=\ResumeLayoutSkillLabelWidth\hangafter=1\noindent
   \makebox[\ResumeLayoutSkillLabelWidth][l]{\textbf{#1:}}#2\par}
   \vspace{\ResumeLayoutSkillGroupGap}%
+}
+
+% Keep a skill and its examples on one line when they fit.
+\newsavebox{\resumeSkillBox}
+\newcommand{\resumeSkillItem}[1]{%
+  \sbox{\resumeSkillBox}{#1}%
+  \ifdim\wd\resumeSkillBox>\dimexpr\linewidth-\ResumeLayoutSkillLabelWidth\relax
+    #1%
+  \else
+    \usebox{\resumeSkillBox}%
+  \fi
 }
 
 \newcommand{\resumeSubItemNoBullet}[1]{%
@@ -178,7 +195,7 @@
 % UI:EXPERIENCE:END
   % EXPERIENCE:START
   \resumeSubHeadingListStart
-  \resumeSubheading
+  \resumeWorkSubheading
       {\href{https://belvo.com/}{Belvo}}{Remoto, Espanha}
       {Engenheiro de Software}{mar. 2025 - Presente}
       \resumeItemListStart
@@ -189,7 +206,7 @@
         \resumeItemNoTitle
             {Provisiono com Terraform a infraestrutura das integrações na AWS e implemento mecanismos para controlar o volume de requisições e lidar com falhas de fontes externas em produção.}
       \resumeItemListEnd
-  \resumeSubheading
+  \resumeWorkSubheading
       {\href{https://www.zyte.com/}{Zyte}}{Remoto, Irlanda}
       {Engenheiro de Software}{jul. 2022 - dez. 2024}
       \resumeItemListStart
@@ -200,7 +217,7 @@
         \resumeItemNoTitle
             {Colaborei com clientes para entregar soluções personalizadas de raspagem de dados, respeitando prazos e requisitos dos projetos.}
       \resumeItemListEnd
-  \resumeSubheading
+  \resumeWorkSubheading
       {\href{https://birdie.ai/}{Birdie}}{Remoto, Brasil}
       {Engenheiro de Software}{jul. 2021 - jul. 2022}
       \resumeItemListStart
@@ -213,7 +230,7 @@
         \resumeItemNoTitle
             {Colaborei com stakeholders para definir requisitos e entregar soluções orientadas por dados em prazos apertados.}
       \resumeItemListEnd
-  \resumeSubheading
+  \resumeWorkSubheading
       {\href{https://www.monks.com/}{Raccoon Marketing Digital}}{Presencial, São Carlos, Brasil}
       {Estagiário em Engenharia de Software}{abr. 2019 - ago. 2020}
       \resumeItemListStart
@@ -262,10 +279,10 @@
 \section{Competências}
 % UI:SKILLS:END
   % SKILLS:START
-  \resumeSkillLine{Idiomas}{Português (Nativo); Inglês (Proficiência profissional completa)}
-  \resumeSkillLine{Desenvolvimento e dados}{Python; SQL; Git; Linux; Raspagem web (Scrapy, Puppeteer, Selenium); Mensageria e cache (Redis); Frameworks web (FastAPI, Flask)}
-  \resumeSkillLine{Nuvem e infraestrutura}{Google Cloud Platform (BigQuery, Cloud Functions, Storage, App Engine); AWS (Firehose, Athena, S3); Microsoft Azure (AKS, VMs, Functions); DevOps (Docker, Kubernetes, Terraform); CI/CD (ArgoCD, Gitlab)}
-  \resumeSkillLine{Testes e observabilidade}{Monitoramento (Grafana, InfluxDB, Loki); Testes (Pytest, testes unitários)}
+  \resumeSkillLine{Idiomas}{\resumeSkillItem{Português (Nativo)}; \resumeSkillItem{Inglês (Proficiência profissional completa)}}
+  \resumeSkillLine{Desenvolvimento e dados}{\resumeSkillItem{Python}; \resumeSkillItem{SQL}; \resumeSkillItem{Git}; \resumeSkillItem{Linux}; \resumeSkillItem{Raspagem web (Scrapy, Puppeteer, Selenium)}; \resumeSkillItem{Mensageria e cache (Redis)}; \resumeSkillItem{Frameworks web (FastAPI, Flask)}}
+  \resumeSkillLine{Nuvem e infraestrutura}{\resumeSkillItem{Google Cloud Platform}; \resumeSkillItem{BigQuery}; \resumeSkillItem{Cloud Functions}; \resumeSkillItem{Cloud Storage}; \resumeSkillItem{App Engine}; \resumeSkillItem{AWS (Firehose, Athena, S3)}; \resumeSkillItem{Microsoft Azure (AKS, VMs, Functions)}; \resumeSkillItem{DevOps (Docker, Kubernetes, Terraform)}; \resumeSkillItem{CI/CD (ArgoCD, Gitlab)}}
+  \resumeSkillLine{Testes e observabilidade}{\resumeSkillItem{Monitoramento (Grafana, InfluxDB, Loki)}; \resumeSkillItem{Testes (Pytest, testes unitários)}}
   % SKILLS:END
 
 

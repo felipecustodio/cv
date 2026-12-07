@@ -8,7 +8,7 @@ import unittest
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".github/scripts"))
-from validate_pdf_text import ats_visible_text, compare_text
+from validate_pdf_text import ats_visible_text, compare_ats_fields, compare_text
 
 
 class ValidatePdfTextTest(unittest.TestCase):
@@ -36,6 +36,20 @@ class ValidatePdfTextTest(unittest.TestCase):
             f"Experience\n{url}\nSkills\nPython",
         )
         self.assertEqual(ats_visible_text(lines, {url}), "\n".join(lines))
+
+    def test_rejects_incorrect_employer_and_missing_skill(self):
+        data = {
+            "work": [{"name": "Belvo", "position": "Software Engineer"}],
+            "skills": [{"name": "Cloud", "keywords": ["Google Cloud Platform", "BigQuery"]}],
+        }
+        role = {"employer": "Belvo", "title": "Software Engineer"}
+        skills = ["Google Cloud Platform", "BigQuery"]
+        with redirect_stdout(io.StringIO()):
+            self.assertTrue(compare_ats_fields(data, "en", {"roles": [role], "skills": skills}))
+            self.assertFalse(compare_ats_fields(
+                data, "en", {"roles": [{**role, "employer": "Remote"}], "skills": skills}
+            ))
+            self.assertFalse(compare_ats_fields(data, "en", {"roles": [role], "skills": ["BigQuery"]}))
 
 
 if __name__ == "__main__":

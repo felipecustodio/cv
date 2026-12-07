@@ -253,7 +253,12 @@ class TestResumeUpdate(unittest.TestCase):
 
         # Check that the content has been updated - the names should be there regardless of escaping
         self.assertIn('Test Name', content)
-        self.assertIn(r'\href{https://testcompany.com}{Test Company}', content)
+        self.assertIn(
+            "\\resumeWorkSubheading\n"
+            "      {\\href{https://testcompany.com}{Test Company}}{Test Location}\n"
+            "      {Test Position}{Jan. 2020 - Dec. 2022}",
+            content,
+        )
         self.assertIn('Test Position', content)
         self.assertIn('Jan. 2020 - Dec. 2022', content)
         self.assertIn('Test University', content)
@@ -268,8 +273,14 @@ class TestResumeUpdate(unittest.TestCase):
         self.assertIn(r'\href{mailto:test@example.com}{test@example.com}', header)
         self.assertEqual(header.count(r'\resumeFieldSeparator'), 2)
         self.assertNotIn(r'\begin{tabular*}', header)
-        self.assertIn(r'\resumeSkillLine{Languages}{English (Native); Spanish (Fluent)}', content)
-        self.assertIn(r'\resumeSkillLine{Skills and Tools}{Python; JavaScript; Git}', content)
+        self.assertIn(
+            r'\resumeSkillLine{Languages}{\resumeSkillItem{English (Native)}; \resumeSkillItem{Spanish (Fluent)}}',
+            content,
+        )
+        self.assertIn(
+            r'\resumeSkillLine{Skills and Tools}{\resumeSkillItem{Python}; \resumeSkillItem{JavaScript}; \resumeSkillItem{Git}}',
+            content,
+        )
 
     def test_update_latex_file_keeps_unlinked_company_name(self):
         self.yaml_data['work'][0].pop('url')

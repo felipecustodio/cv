@@ -181,10 +181,10 @@ pdf:
 pdf-locales:
   pt-BR:
     # The longer Portuguese text needs slightly tighter gaps to fit one page.
-    TextHeightAdjustment: 1.12in
+    TextHeightAdjustment: 1.2in
     SectionSpaceBefore: 9pt
     HeadingListItemSpace: 6pt
     DetailListSpaceBefore: 3pt
     DetailListItemSpace: 2pt
     DetailListSpaceAfter: -4pt
-    SkillGroupGap: 2pt
+    SkillGroupGap: 4pt

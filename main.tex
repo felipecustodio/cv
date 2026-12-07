@@ -118,6 +118,12 @@
   {\small\textit{#3}\resumeFieldSeparator{}#2\resumeFieldSeparator{}#4\par}
 }
 
+\newcommand{\resumeWorkSubheading}[4]{
+  \vspace{\ResumeLayoutSubheadingSpaceBefore}\item
+  \textbf{#1}{\small\resumeFieldSeparator{}#2}\par
+  {\small\textit{#3}\resumeFieldSeparator{}#4\par}
+}
+
 \newcommand{\resumeDoubleSubheading}[6]{
   \vspace{\ResumeLayoutSubheadingSpaceBefore}\item
     \begin{tabular*}{\ResumeLayoutSubheadingWidth}[t]{l@{\extracolsep{\fill}}r}
@@ -140,6 +146,17 @@
   \hangindent=\ResumeLayoutSkillLabelWidth\hangafter=1\noindent
   \makebox[\ResumeLayoutSkillLabelWidth][l]{\textbf{#1:}}#2\par}
   \vspace{\ResumeLayoutSkillGroupGap}%
+}
+
+% Keep a skill and its examples on one line when they fit.
+\newsavebox{\resumeSkillBox}
+\newcommand{\resumeSkillItem}[1]{%
+  \sbox{\resumeSkillBox}{#1}%
+  \ifdim\wd\resumeSkillBox>\dimexpr\linewidth-\ResumeLayoutSkillLabelWidth\relax
+    #1%
+  \else
+    \usebox{\resumeSkillBox}%
+  \fi
 }
 
 \newcommand{\resumeSubItemNoBullet}[1]{%
@@ -178,7 +195,7 @@
 % UI:EXPERIENCE:END
   % EXPERIENCE:START
   \resumeSubHeadingListStart
-  \resumeSubheading
+  \resumeWorkSubheading
       {\href{https://belvo.com/}{Belvo}}{Remote, Spain}
       {Software Engineer}{Mar. 2025 - Present}
       \resumeItemListStart
@@ -189,7 +206,7 @@
         \resumeItemNoTitle
             {Provision AWS infrastructure for data integrations with Terraform and implement controls for request volume and upstream failures in production.}
       \resumeItemListEnd
-  \resumeSubheading
+  \resumeWorkSubheading
       {\href{https://www.zyte.com/}{Zyte}}{Remote, Ireland}
       {Software Engineer}{Jul. 2022 - Dec. 2024}
       \resumeItemListStart
@@ -200,7 +217,7 @@
         \resumeItemNoTitle
             {Collaborated with clients to deliver customized data scraping solutions, adhering to project timelines and requirements.}
       \resumeItemListEnd
-  \resumeSubheading
+  \resumeWorkSubheading
       {\href{https://birdie.ai/}{Birdie}}{Remote, Brazil}
       {Software Engineer}{Jul. 2021 - Jul. 2022}
       \resumeItemListStart
@@ -213,7 +230,7 @@
         \resumeItemNoTitle
             {Collaborated with stakeholders to define requirements and deliver data-driven solutions within tight deadlines.}
       \resumeItemListEnd
-  \resumeSubheading
+  \resumeWorkSubheading
       {\href{https://www.monks.com/}{Raccoon Marketing Digital}}{On-site, São Carlos, Brazil}
       {Software Engineering Intern}{Apr. 2019 - Aug. 2020}
       \resumeItemListStart
@@ -262,10 +279,10 @@
 \section{Skills}
 % UI:SKILLS:END
   % SKILLS:START
-  \resumeSkillLine{Languages}{Portuguese (Native); English (Full Professional Proficiency)}
-  \resumeSkillLine{Development and data}{Python; SQL; Git; Linux; Web scraping (Scrapy, Puppeteer, Selenium); Messaging and Caching (Redis); Web Frameworks (FastAPI, Flask)}
-  \resumeSkillLine{Cloud and infrastructure}{Google Cloud Platform (BigQuery, Cloud Functions, Storage, App Engine); AWS (Firehose, Athena, S3); Microsoft Azure (AKS, VMs, Functions); DevOps (Docker, Kubernetes, Terraform); CI/CD (ArgoCD, Gitlab)}
-  \resumeSkillLine{Testing and observability}{Monitoring (Grafana, InfluxDB, Loki); Testing (Pytest, Unit Tests)}
+  \resumeSkillLine{Languages}{\resumeSkillItem{Portuguese (Native)}; \resumeSkillItem{English (Full Professional Proficiency)}}
+  \resumeSkillLine{Development and data}{\resumeSkillItem{Python}; \resumeSkillItem{SQL}; \resumeSkillItem{Git}; \resumeSkillItem{Linux}; \resumeSkillItem{Web scraping (Scrapy, Puppeteer, Selenium)}; \resumeSkillItem{Messaging and Caching (Redis)}; \resumeSkillItem{Web Frameworks (FastAPI, Flask)}}
+  \resumeSkillLine{Cloud and infrastructure}{\resumeSkillItem{Google Cloud Platform}; \resumeSkillItem{BigQuery}; \resumeSkillItem{Cloud Functions}; \resumeSkillItem{Cloud Storage}; \resumeSkillItem{App Engine}; \resumeSkillItem{AWS (Firehose, Athena, S3)}; \resumeSkillItem{Microsoft Azure (AKS, VMs, Functions)}; \resumeSkillItem{DevOps (Docker, Kubernetes, Terraform)}; \resumeSkillItem{CI/CD (ArgoCD, Gitlab)}}
+  \resumeSkillLine{Testing and observability}{\resumeSkillItem{Monitoring (Grafana, InfluxDB, Loki)}; \resumeSkillItem{Testing (Pytest, Unit Tests)}}
   % SKILLS:END
 
 

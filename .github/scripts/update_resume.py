@@ -538,7 +538,7 @@ def update_latex_file(data, file_path, locale="en", template_content=None, layou
         location = escape_latex(job.get('location', ''))
         summary = escape_latex(job.get('summary', ''))
 
-        work_latex += f'''  \\resumeSubheading
+        work_latex += f'''  \\resumeWorkSubheading
       {{{company_heading}}}{{{location}}}
       {{{position}}}{{{start_date} - {end_date}}}
       \\resumeItemListStart
@@ -597,7 +597,9 @@ def update_latex_file(data, file_path, locale="en", template_content=None, layou
     # Update skills section
     skill_lines = []
     for skill in localized_data.get('skills', []):
-        keywords = '; '.join(escape_latex(keyword) for keyword in skill.get('keywords', []))
+        keywords = '; '.join(
+            f'\\resumeSkillItem{{{escape_latex(keyword)}}}' for keyword in skill.get('keywords', [])
+        )
         skill_lines.append(f'  \\resumeSkillLine{{{escape_latex(skill.get("name"))}}}{{{keywords}}}')
     skills_latex = '\n'.join(skill_lines)
 

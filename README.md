@@ -113,7 +113,7 @@ This project uses two main GitHub Actions workflows:
 
 ### PDF text and ATS checks
 
-Poppler, pypdf, and [ATS Engine](https://github.com/VeriWorkly/ats-engine) read the English and Brazilian Portuguese PDFs on the CI runner. Their extracted text must match the localized content and reading order defined by `resume.yaml`. The check allows differences in wrapping and the spaces some readers insert around punctuation. ATS Engine also reports when its structured employer or skills fields omit entries. These warnings identify that scanner's interpretation and do not affect the exact-text check.
+Poppler, pypdf, and [ATS Engine](https://github.com/VeriWorkly/ats-engine) read the English and Brazilian Portuguese PDFs on the CI runner. Their extracted text must match the localized content and reading order defined by `resume.yaml`. The check allows differences in wrapping and the spaces some readers insert around punctuation. The CI also requires ATS Engine to recover the contact fields, associate each job title with its employer in order, and include all listed technical skills.
 
 To check the committed PDFs locally, install Poppler (including `pdftotext`) and Node.js 24, then run:
 
