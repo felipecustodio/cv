@@ -1,0 +1,9 @@
+{
+  "name": "resume-ats-ci",
+  "private": true,
+  "dependencies": {
+    "@veriworkly/ats-engine": "0.22.0",
+    "pdf-parse": "2.4.5",
+    "pdfjs-dist": "5.4.296"
+  }
+}

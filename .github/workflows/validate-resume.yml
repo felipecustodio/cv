@@ -1,6 +1,7 @@
 name: Validate Resume Generation
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - resume.yaml
@@ -10,9 +11,13 @@ on:
       - pt-br/index.html
       - pt-br/main.tex
       - .github/scripts/update_resume.py
+      - .github/scripts/validate_pdf_text.py
+      - .github/actions/check-resume-text/**
+      - .github/ats/**
       - tests/**
       - requirements*.txt
       - assets/**
+      - .github/workflows/action.yml
       - .github/workflows/validate-resume.yml
 
 jobs:
@@ -56,3 +61,6 @@ jobs:
 
       - name: Compile Brazilian Portuguese PDF
         run: cd pt-br && tectonic main.tex
+
+      - name: Check PDF text and ATS extraction
+        uses: ./.github/actions/check-resume-text

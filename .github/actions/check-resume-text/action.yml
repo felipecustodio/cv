@@ -1,0 +1,22 @@
+name: Check resume PDF text
+description: Compare the localized PDFs with resume.yaml using three independent readers.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "24"
+        cache: npm
+        cache-dependency-path: .github/ats/package-lock.json
+
+    - name: Install PDF and ATS readers
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y poppler-utils
+        python -m pip install -r requirements.txt pypdf==6.21.4
+        npm ci --prefix .github/ats --ignore-scripts --no-audit --no-fund
+
+    - name: Verify English and Brazilian Portuguese reading order
+      shell: bash
+      run: python -X utf8 .github/scripts/validate_pdf_text.py

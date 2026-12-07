@@ -97,6 +97,7 @@ This project uses two main GitHub Actions workflows:
    - Triggered on pull requests that affect resume sources, templates, generator, or tests
    - Runs tests and regeneration checks
    - Fails if generated `index.html` and `main.tex` are out of sync with committed files
+   - Checks PDF text and reading order against the source YAML in both languages
 
 2. **Update Resume from YAML**:
    - Triggered when `resume.yaml` or `layout.yaml` changes
@@ -107,7 +108,20 @@ This project uses two main GitHub Actions workflows:
 3. **Build PDF Resume**:
    - Builds after the update workflow completes successfully
    - Compiles every localized LaTeX source to its matching PDF
+   - Runs the same PDF text check before publishing the files
    - Commits the generated PDFs and makes them available as artifacts
+
+### PDF text and ATS checks
+
+Poppler, pypdf, and [ATS Engine](https://github.com/VeriWorkly/ats-engine) read the English and Brazilian Portuguese PDFs on the CI runner. Their extracted text must match the localized content and reading order defined by `resume.yaml`. The check allows differences in wrapping and the spaces some readers insert around punctuation. ATS Engine also reports when its structured employer or skills fields omit entries. These warnings identify that scanner's interpretation and do not affect the exact-text check.
+
+To check the committed PDFs locally, install Poppler (including `pdftotext`) and Node.js 24, then run:
+
+```bash
+python -m pip install -r requirements.txt pypdf==6.21.4
+npm ci --prefix .github/ats --ignore-scripts --no-audit --no-fund
+python -X utf8 .github/scripts/validate_pdf_text.py --pdf-name resume.pdf
+```
 
 ## Testing
 
