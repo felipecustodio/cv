@@ -78,15 +78,15 @@ work:
       pt-BR: Engenheiro de Software
     startDate: 2025-03-01
     summary:
-      en: Build and operate Python services on Belvo’s Data Integration team to collect and normalize external data, including employment records, income estimates, and tax information, for its data aggregation API in Latin America.
-      pt-BR: Desenvolvo e opero serviços em Python no time de Data Integration da Belvo para coletar e padronizar dados de fontes externas, como registros de emprego, estimativas de renda e informações fiscais, para a API de agregação de dados na América Latina.
+      en: Build and operate Python services on Belvo’s Data Integration team, using data modeling to standardize external data such as employment records, income estimates, and tax information for its data aggregation API in Latin America.
+      pt-BR: Desenvolvo e opero serviços em Python no time de Data Integration da Belvo, usando modelagem de dados para padronizar registros de emprego, estimativas de renda e informações fiscais, entre outros dados externos, para a API de agregação de dados na América Latina.
     highlights:
       en:
-        - Evaluate new sources and build web scraping pipelines, using data modeling to map external records to shared schemas.
-        - Provision AWS infrastructure with Terraform for distributed data ingestion pipelines, managing request volume and keeping collection reliable when external sources fail.
+        - Build and maintain large-scale web scraping pipelines, adapting extraction logic to frequent source changes and restoring collection after outages.
+        - Provision AWS infrastructure with Terraform for distributed data ingestion pipelines and manage production request volumes across integrations.
       pt-BR:
-        - Avalio novas fontes e desenvolvo pipelines de web scraping, usando modelagem de dados para mapear registros externos para esquemas compartilhados.
-        - Provisiono infraestrutura na AWS com Terraform para pipelines distribuídos de ingestão de dados, gerenciando o volume de requisições e mantendo a coleta confiável quando fontes externas falham.
+        - Desenvolvo e mantenho pipelines de web scraping em larga escala, ajustando a lógica de extração às mudanças frequentes nas fontes e retomando a coleta após indisponibilidades.
+        - Provisiono infraestrutura na AWS com Terraform para pipelines distribuídos de ingestão de dados e gerencio o volume de requisições das integrações em produção.
   - name: Zyte
     url: https://www.zyte.com/
     logo: assets/zyte-favicon.svg
