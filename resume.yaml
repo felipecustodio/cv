@@ -78,8 +78,8 @@ work:
       pt-BR: Engenheiro de Software
     startDate: 2025-03-01
     summary:
-      en: Build and operate Python services on Belvo’s Data Integration team, integrating data from external sources into its data aggregation API for Latin America.
-      pt-BR: Desenvolvo e opero serviços em Python no time de Data Integration da Belvo, integrando dados de fontes externas à API de agregação de dados para a América Latina.
+      en: Build and operate Python services on Belvo’s Data Integration team that collect and normalize records from external sources and make them available to customers across Latin America through Belvo’s data aggregation API.
+      pt-BR: Desenvolvo e opero serviços em Python no time de Data Integration da Belvo que coletam e padronizam registros de fontes externas e os disponibilizam a clientes na América Latina pela API de agregação de dados.
     highlights:
       en:
         - Evaluate new sources and build web scraping pipelines, using data modeling to map external records to shared schemas.
