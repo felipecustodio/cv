@@ -132,8 +132,8 @@ work:
     url: https://www.monks.com/
     logo: assets/monks-logo.svg
     location:
-      en: On-site, São Carlos, Brazil
-      pt-BR: Presencial, São Carlos, Brasil
+      en: On-site, Brazil
+      pt-BR: Presencial, Brasil
     position:
       en: Software Engineering Intern
       pt-BR: Estagiário em Engenharia de Software
