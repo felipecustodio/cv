@@ -419,7 +419,7 @@ if __name__ == "__main__":
         self.assertIn("% EDUCATION:START", tex_first)
         self.assertIn("% SKILLS:START", tex_first)
         en_summary = data["basics"]["summary"]["en"]
-        self.assertIn(f'<p class="hero-summary">{en_summary}</p>', html_first)
+        self.assertNotIn(en_summary, html_first)
         self.assertIn(r"\resumeSummary{" + en_summary + "}", tex_first)
 
         # Verify that the configured Brazilian Portuguese locale renders from the same templates.
@@ -454,7 +454,7 @@ if __name__ == "__main__":
         self.assertIn(r"\section{Experi", pt_tex_content)
         self.assertIn("Presente", pt_tex_content)
         pt_summary = data["basics"]["summary"]["pt-BR"]
-        self.assertIn(f'<p class="hero-summary">{pt_summary}</p>', pt_html_content)
+        self.assertNotIn(pt_summary, pt_html_content)
         self.assertIn(r"\resumeSummary{" + pt_summary + "}", pt_tex_content)
         self.assertNotIn(en_summary, pt_html_content)
         self.assertNotIn(en_summary, pt_tex_content)
