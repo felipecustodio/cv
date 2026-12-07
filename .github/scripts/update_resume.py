@@ -515,9 +515,9 @@ def update_latex_file(data, file_path, locale="en", template_content=None, layou
         f'{escape_latex(strings[key])}: \\href{{{url}}}{{{display}}}'
         for key, url, display in contacts if url
     )
-    header_latex = f'''\\noindent\\textbf{{\\LARGE {name}}}\\par
-\\noindent{{\\large {label}}}\\par
-\\noindent{{\\small {contact_line}\\par}}'''
+    header_latex = f'''\\resumeName{{{name}}}
+\\resumeRole{{{label}}}
+\\resumeContacts{{{contact_line}}}'''
 
     latex_content = replace_section_or_raise(
         latex_content,
@@ -652,7 +652,8 @@ def main():
         localized_html_path = os.path.join(output_dir, "index.html")
         localized_tex_path = os.path.join(output_dir, "main.tex")
         update_html_file(data, localized_html_path, locale, asset_prefix, html_template, layout['web'])
-        update_latex_file(data, localized_tex_path, locale, tex_template, layout['pdf'])
+        pdf_layout = {**layout['pdf'], **layout.get('pdf-locales', {}).get(locale, {})}
+        update_latex_file(data, localized_tex_path, locale, tex_template, pdf_layout)
         generated_files.extend([localized_html_path, localized_tex_path])
 
     print(f"Updated HTML and LaTeX files successfully! Generated {len(generated_files)} localized resume files.")

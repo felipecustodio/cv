@@ -262,6 +262,9 @@ class TestResumeUpdate(unittest.TestCase):
         self.assertIn('Test course description', content)
 
         header = content.split('% HEADER:START')[1].split('% HEADER:END')[0]
+        self.assertIn(r'\resumeName{Test Name}', header)
+        self.assertIn(r'\resumeRole{Test Label}', header)
+        self.assertIn(r'\resumeContacts{', header)
         self.assertIn(r'\href{mailto:test@example.com}{test@example.com}', header)
         self.assertEqual(header.count(r'\resumeFieldSeparator'), 2)
         self.assertNotIn(r'\begin{tabular*}', header)

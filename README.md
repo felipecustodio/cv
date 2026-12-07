@@ -84,7 +84,10 @@ To generate the PDF locally:
 
 ```bash
 tectonic main.tex
+tectonic pt-br/main.tex
 ```
+
+The PDF build uses the [bundled Archivo fonts](assets/fonts/archivo/OFL.txt). The static font files come from the [Archivo project](https://github.com/Omnibus-Type/Archivo) and are included so Tectonic can use the same faces locally and in CI.
 
 ## GitHub Actions Workflow
 
@@ -120,7 +123,7 @@ The website is automatically deployed to Vercel when changes are pushed to the m
 
 ## Customization
 
-Edit [`layout.yaml`](layout.yaml) to adjust margins, spacing, typography, theme colors, or the mobile breakpoint. The `web` section uses CSS values. The `pdf` section uses LaTeX dimensions and document options. PDF margin adjustments are relative to the dimensions set by `fullpage`.
+Edit [`layout.yaml`](layout.yaml) to adjust margins, spacing, typography, theme colors, or the mobile breakpoint. The `web` section uses CSS values. The `pdf` section uses LaTeX dimensions and document options, and `pdf-locales` can override those values for a language. PDF margin adjustments are relative to the dimensions set by `fullpage`.
 
 Run `python .github/scripts/update_resume.py` to apply the settings to both languages. Run `tectonic main.tex` and `tectonic pt-br/main.tex` to compile the updated LaTeX sources.
 

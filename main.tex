@@ -8,20 +8,31 @@
 \def\ResumeLayoutTextHeightAdjustment{1.0in}
 \def\ResumeLayoutTableColumnPadding{0in}
 \def\ResumeLayoutParagraphIndent{0.2em}
-\def\ResumeLayoutSectionSpaceBefore{-4pt}
+\def\ResumeLayoutNameSize{26pt}
+\def\ResumeLayoutNameLeading{29pt}
+\def\ResumeLayoutContactLineGap{2pt}
+\def\ResumeLayoutSectionSpaceBefore{10pt}
 \def\ResumeLayoutSectionLabelGap{0em}
-\def\ResumeLayoutSectionSpaceAfterRule{-5pt}
+\def\ResumeLayoutSectionRuleOffset{-1pt}
+\def\ResumeLayoutSectionSpaceAfterRule{5pt}
 \def\ResumeLayoutItemSpaceAfter{-2pt}
-\def\ResumeLayoutSubheadingSpaceBefore{-1pt}
+\def\ResumeLayoutSubheadingSpaceBefore{-2pt}
 \def\ResumeLayoutSubheadingWidth{0.97\textwidth}
 \def\ResumeLayoutSubheadingSpaceAfter{-5pt}
 \def\ResumeLayoutSubItemSpaceAfter{-4pt}
 \def\ResumeLayoutHeadingListLeftMargin{0pt}
 \def\ResumeLayoutHeadingListSpaceBefore{4pt}
-\def\ResumeLayoutHeadingListItemSpace{6pt}
-\def\ResumeLayoutDetailListSpaceBefore{3pt}
-\def\ResumeLayoutDetailListItemSpace{1pt}
-\def\ResumeLayoutDetailListSpaceAfter{-5pt}
+\def\ResumeLayoutHeadingListItemSpace{8pt}
+\def\ResumeLayoutDetailListSpaceBefore{4pt}
+\def\ResumeLayoutDetailListItemSpace{3pt}
+\def\ResumeLayoutDetailListSpaceAfter{-2pt}
+\def\ResumeLayoutBulletRaise{0.45ex}
+\def\ResumeLayoutBulletSize{2.4pt}
+\def\ResumeLayoutBulletLabelGap{0.7em}
+\def\ResumeLayoutSkillSize{9pt}
+\def\ResumeLayoutSkillLeading{11.5pt}
+\def\ResumeLayoutSkillLabelWidth{118pt}
+\def\ResumeLayoutSkillGroupGap{3pt}
 % PDF_LAYOUT:END
 
 \usepackage{latexsym}
@@ -37,23 +48,21 @@
 \usepackage[english]{babel}
 \usepackage{tabularx}
 \usepackage[T1]{fontenc}
-% Define \ResumePagella before inputting this file to compare the two fonts.
-\ifdefined\ResumePagella
-  \usepackage{fontspec}
-  \setmainfont{texgyrepagella}[
-    Extension=.otf,
-    UprightFont=*-regular,
-    BoldFont=*-bold,
-    ItalicFont=*-italic,
-    BoldItalicFont=*-bolditalic,
-    Ligatures={TeX,NoCommon}
-  ]
-\else
-  \AddToHook{package/fontspec/after}{%
-    \defaultfontfeatures[AccanthisADFStdNo3]{RawFeature=-rlig}%
-  }
-  \usepackage{accanthis}
-\fi
+\usepackage{fontspec}
+% Tectonic also compiles the localized template from its own directory.
+\IfFileExists{assets/fonts/archivo/Archivo-Regular.ttf}
+  {\def\ResumeFontPath{assets/fonts/archivo/}}
+  {\def\ResumeFontPath{../assets/fonts/archivo/}}
+\setmainfont{Archivo-Regular.ttf}[
+  Path=\ResumeFontPath,
+  BoldFont=Archivo-Semibold.ttf,
+  ItalicFont=Archivo-Italic.ttf,
+  Ligatures={TeX,NoCommon}
+]
+\newfontface\ResumeDisplay{Archivo-DisplayBold.ttf}[
+  Path=\ResumeFontPath,
+  Ligatures={TeX,NoCommon}
+]
 
 \pagestyle{fancy}
 \fancyhf{} % clear all header and footer fields
@@ -78,12 +87,22 @@
 \setlength{\parindent}{\ResumeLayoutParagraphIndent}
 
 % Sections formatting
-\titleformat{\section}{
-  \vspace{\ResumeLayoutSectionSpaceBefore}\raggedright\large
-}{}{\ResumeLayoutSectionLabelGap}{}[\color{black}\titlerule \vspace{\ResumeLayoutSectionSpaceAfterRule}]
+\titlespacing*{\section}{0pt}{\ResumeLayoutSectionSpaceBefore}{\ResumeLayoutSectionSpaceAfterRule}
+\titleformat{\section}{\raggedright\large\bfseries}
+  {}{\ResumeLayoutSectionLabelGap}{}[\vspace{\ResumeLayoutSectionRuleOffset}\titlerule]
 
 %-------------------------
 % Custom commands
+\newcommand{\resumeName}[1]{%
+  \noindent{\ResumeDisplay\fontsize{\ResumeLayoutNameSize}{\ResumeLayoutNameLeading}\selectfont #1}\par
+}
+\newcommand{\resumeRole}[1]{%
+  \vspace{\ResumeLayoutContactLineGap}\noindent{\normalsize\bfseries #1}\par
+}
+\newcommand{\resumeContacts}[1]{%
+  \vspace{\ResumeLayoutContactLineGap}\noindent{\small #1\par}
+}
+
 \newcommand{\resumeItem}[2]{
   \item\small{
     \textbf{#1:}{ #2 \vspace{\ResumeLayoutItemSpaceAfter}}
@@ -91,7 +110,7 @@
 }
 
 \newcommand{\resumeItemNoTitle}[1]{
-  \item #1 \vspace{\ResumeLayoutItemSpaceAfter}
+  \item #1
 }
 
 \newcommand{\resumeSubheading}[4]{
@@ -116,18 +135,27 @@
 
 \newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{\ResumeLayoutSubItemSpaceAfter}}
 \newcommand{\resumeFieldSeparator}{\enspace\textbar\enspace}
-\newcommand{\resumeSkillLine}[2]{\noindent{\small\textbf{#1:} #2\par}}
+\newcommand{\resumeSkillLine}[2]{%
+  {\fontsize{\ResumeLayoutSkillSize}{\ResumeLayoutSkillLeading}\selectfont
+  \hangindent=\ResumeLayoutSkillLabelWidth\hangafter=1\noindent
+  \makebox[\ResumeLayoutSkillLabelWidth][l]{\textbf{#1:}}#2\par}
+  \vspace{\ResumeLayoutSkillGroupGap}%
+}
 
 \newcommand{\resumeSubItemNoBullet}[1]{%
-    \hspace*{\dimexpr-\labelsep -\labelwidth}%
     \item[] #1 \vspace{\ResumeLayoutItemSpaceAfter}%
 }
 
-\renewcommand{\labelitemii}{$\circ$}
+\newcommand{\resumeBullet}{%
+  \raisebox{\ResumeLayoutBulletRaise}{\rule{\ResumeLayoutBulletSize}{\ResumeLayoutBulletSize}}%
+}
 
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[label={},leftmargin=\ResumeLayoutHeadingListLeftMargin,topsep=\ResumeLayoutHeadingListSpaceBefore,itemsep=\ResumeLayoutHeadingListItemSpace]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*,topsep=\ResumeLayoutDetailListSpaceBefore,itemsep=\ResumeLayoutDetailListItemSpace]}
+\newcommand{\resumeItemListStart}{%
+  \begin{itemize}[label=\resumeBullet,leftmargin=*,labelsep=\ResumeLayoutBulletLabelGap,
+    topsep=\ResumeLayoutDetailListSpaceBefore,itemsep=\ResumeLayoutDetailListItemSpace,parsep=0pt,partopsep=0pt]%
+}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{\ResumeLayoutDetailListSpaceAfter}}
 
 %-------------------------------------------
@@ -138,9 +166,9 @@
 
 %----------HEADING-----------------
 % HEADER:START
-\noindent\textbf{\LARGE Felipe Scrochio Custódio}\par
-\noindent{\large Software Engineer}\par
-\noindent{\small Email: \href{mailto:felipe.crochi@gmail.com}{felipe.crochi@gmail.com} \resumeFieldSeparator{} GitHub: \href{https://github.com/felipecustodio}{github.com/felipecustodio} \resumeFieldSeparator{} LinkedIn: \href{https://www.linkedin.com/in/fscustodio}{linkedin.com/in/fscustodio}\par}
+\resumeName{Felipe Scrochio Custódio}
+\resumeRole{Software Engineer}
+\resumeContacts{Email: \href{mailto:felipe.crochi@gmail.com}{felipe.crochi@gmail.com} \resumeFieldSeparator{} GitHub: \href{https://github.com/felipecustodio}{github.com/felipecustodio} \resumeFieldSeparator{} LinkedIn: \href{https://www.linkedin.com/in/fscustodio}{linkedin.com/in/fscustodio}}
 % HEADER:END
 
 
@@ -207,11 +235,7 @@
   \resumeSubHeadingListStart
     \resumeSubheading
       {\href{https://mba-iabigdata-icmc-usp-br.translate.goog/?\_x\_tr\_sl=pt\&\_x\_tr\_tl=en\&\_x\_tr\_hl=en}{ICMC USP - University of São Paulo}}{São Carlos, São Paulo, Brazil}
-      {Master in Business Administration}{Oct. 2026}
-      \resumeItemListStart
-        \resumeSubItemNoBullet
-          {Advanced AI and Big Data, with hands-on work in data storage and processing.}
-      \resumeItemListEnd
+      {Master in Business Administration (Advanced AI and Big Data)}{Oct. 2026}
     \resumeSubheading
       {\href{https://www.icmc.usp.br/en/}{ICMC USP - University of São Paulo}}{São Carlos, São Paulo, Brazil}
       {Bachelor in Computer Science}{Dec. 2021}

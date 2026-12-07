@@ -153,17 +153,38 @@ pdf:
   TextHeightAdjustment: 1.0in
   TableColumnPadding: 0in
   ParagraphIndent: 0.2em
-  SectionSpaceBefore: -4pt
+  NameSize: 26pt
+  NameLeading: 29pt
+  ContactLineGap: 2pt
+  SectionSpaceBefore: 10pt
   SectionLabelGap: 0em
-  SectionSpaceAfterRule: -5pt
+  SectionRuleOffset: -1pt
+  SectionSpaceAfterRule: 5pt
   ItemSpaceAfter: -2pt
-  SubheadingSpaceBefore: -1pt
+  SubheadingSpaceBefore: -2pt
   SubheadingWidth: 0.97\textwidth
   SubheadingSpaceAfter: -5pt
   SubItemSpaceAfter: -4pt
   HeadingListLeftMargin: 0pt
   HeadingListSpaceBefore: 4pt
-  HeadingListItemSpace: 6pt
-  DetailListSpaceBefore: 3pt
-  DetailListItemSpace: 1pt
-  DetailListSpaceAfter: -5pt
+  HeadingListItemSpace: 8pt
+  DetailListSpaceBefore: 4pt
+  DetailListItemSpace: 3pt
+  DetailListSpaceAfter: -2pt
+  BulletRaise: 0.45ex
+  BulletSize: 2.4pt
+  BulletLabelGap: 0.7em
+  SkillSize: 9pt
+  SkillLeading: 11.5pt
+  SkillLabelWidth: 118pt
+  SkillGroupGap: 3pt
+pdf-locales:
+  pt-BR:
+    # The longer Portuguese text needs slightly tighter gaps to fit one page.
+    TextHeightAdjustment: 1.12in
+    SectionSpaceBefore: 9pt
+    HeadingListItemSpace: 6pt
+    DetailListSpaceBefore: 3pt
+    DetailListItemSpace: 2pt
+    DetailListSpaceAfter: -4pt
+    SkillGroupGap: 2pt

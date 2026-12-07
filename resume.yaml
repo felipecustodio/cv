@@ -155,7 +155,6 @@ education:
       en: ICMC USP - University of São Paulo
       pt-BR: ICMC USP - Universidade de São Paulo
     url: "https://mba-iabigdata-icmc-usp-br.translate.goog/?_x_tr_sl=pt&_x_tr_tl=en&_x_tr_hl=en"
-    urlLabel: mba.iabigdata.icmc.usp.br
     logo: assets/logo-usp.svg
     location:
       en: São Carlos, São Paulo, Brazil
@@ -167,14 +166,9 @@ education:
       en: Master
       pt-BR: MBA
     degree:
-      en: Master in Business Administration
-      pt-BR: MBA em Administração de Empresas
+      en: Master in Business Administration (Advanced AI and Big Data)
+      pt-BR: MBA em Administração de Empresas (IA avançada e Big Data)
     endDate: 2026-10-01
-    courses:
-      en:
-        - Advanced AI and Big Data, with hands-on work in data storage and processing.
-      pt-BR:
-        - IA avançada e Big Data, com atividades práticas de armazenamento e processamento de dados.
   - institution:
       en: ICMC USP - University of São Paulo
       pt-BR: ICMC USP - Universidade de São Paulo
