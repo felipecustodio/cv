@@ -251,11 +251,15 @@ skills:
       pt-BR: Ferramentas de IA
     keywords:
       en:
+        - Agent Harness Engineering
         - Agent Skills
-        - AI Developer Tooling
+        - LLM Integration
+        - LLM Application Deployment
       pt-BR:
+        - Harness Engineering para agentes
         - Agent Skills
-        - Ferramentas de IA para desenvolvimento
+        - Integração de LLMs
+        - Deploy de aplicações com LLMs
   - name:
       en: Languages
       pt-BR: Idiomas
