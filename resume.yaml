@@ -75,15 +75,15 @@ work:
       pt-BR: Engenheiro de Software
     startDate: 2025-03-01
     summary:
-      en: Build and operate Python services that deliver employment records, income estimates, and tax data through Belvo’s open finance API in Latin America.
-      pt-BR: Desenvolvo e opero serviços em Python que disponibilizam dados de emprego, estimativas de renda e informações fiscais pela API de open finance da Belvo na América Latina.
+      en: Build and operate Python services on Belvo’s Data Integration team, delivering employment records, income estimates, and tax data through its data aggregation API in Latin America.
+      pt-BR: Desenvolvo e opero serviços em Python no time de Data Integration da Belvo, disponibilizando dados de emprego, estimativas de renda e informações fiscais pela API de agregação de dados na América Latina.
     highlights:
       en:
         - Evaluate new data sources and build web scraping pipelines that map external records to shared data models across integrations.
-        - Provision AWS infrastructure for data integrations with Terraform and implement controls for request volume and upstream failures in production.
+        - Provision AWS infrastructure with Terraform for distributed ingestion pipelines, managing request volume and keeping data collection reliable when external sources fail.
       pt-BR:
         - Avalio novas fontes e desenvolvo pipelines de web scraping que convertem registros externos em modelos de dados comuns a várias integrações.
-        - Provisiono com Terraform a infraestrutura das integrações na AWS e implemento mecanismos para controlar o volume de requisições e lidar com falhas de fontes externas em produção.
+        - Provisiono infraestrutura na AWS com Terraform para pipelines distribuídos de ingestão de dados, gerenciando o volume de requisições e mantendo a coleta confiável quando fontes externas falham.
   - name: Zyte
     url: https://www.zyte.com/
     logo: assets/zyte-favicon.svg
