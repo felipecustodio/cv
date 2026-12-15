@@ -6,9 +6,8 @@
     <title>Felipe Scrochio Custódio - CV</title>
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vsalvino/computer-modern@main/fonts/bright.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vsalvino/computer-modern@main/fonts/serif.css">
-    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&amp;display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
     <script>
         (function () {
             try {
@@ -28,40 +27,36 @@
             --accent-foreground: #FFFFFF;
             --border: #000000;
             --border-light: #E5E5E5;
-            --font-display: "Computer Modern Serif", Georgia, serif;
-            --font-body: "Computer Modern Serif", Georgia, serif;
-            --font-ui: "Computer Modern Bright", Arial, sans-serif;
+            --font-display: "Bricolage Grotesque", Arial, sans-serif;
+            --font-body: var(--font-display);
+            --font-ui: var(--font-body);
             --speed-fast: 100ms;
             --radius-none: 0;
             --logo-surface: #FFFFFF;
-            --body-line-height: 1.6;
-            --page-shell-max-width: 72rem;
-            --page-shell-padding: 1.25rem 1.5rem 3rem;
-            --utility-nav-gap: 0.75rem;
-            --utility-nav-margin-bottom: 2rem;
-            --utility-nav-links-gap: 0.75rem;
-            --utility-nav-controls-gap: 0.35rem;
+            --body-line-height: 1.55;
+            --page-shell-max-width: 75rem;
+            --page-shell-padding: clamp(1.25rem, 4vw, 3.5rem);
+            --utility-nav-gap: 0.5rem 1rem;
+            --utility-nav-margin-bottom: clamp(2rem, 5vw, 4rem);
+            --utility-nav-links-gap: 0.5rem;
+            --utility-nav-controls-gap: 0.5rem;
             --control-target-size: 44px;
-            --action-button-gap: 0.55rem;
+            --action-button-gap: 0.5rem;
             --border-width: 1px;
-            --action-padding: 0.75rem 1rem;
-            --action-button-font-size: 0.74rem;
-            --action-button-letter-spacing: 0.12em;
-            --picker-font-size: 0.68rem;
-            --theme-toggle-letter-spacing: 0.1em;
-            --focus-outline-width: 3px;
+            --action-padding: 0.65rem 0.9rem;
+            --action-button-font-size: 0.9rem;
+            --picker-font-size: 0.9rem;
+            --focus-outline-width: 2px;
             --focus-outline-offset: 3px;
             --theme-toggle-icon-left: 1rem;
-            --control-icon-size: 1rem;
+            --control-icon-size: 1.15rem;
             --icon-transform-transition: transform 160ms ease;
             --theme-icon-fade-transition: opacity 220ms ease;
-            --theme-toggle-icon-svg-stroke-width: 1.7;
             --light-theme-moon-transform: rotate(-90deg) scale(.7);
-            --theme-toggle-label-margin-left: 1.6rem;
+            --theme-toggle-label-margin-left: 1.65rem;
             --dark-theme-sun-transform: rotate(90deg) scale(.7);
             --language-picker-trigger-gap: 0.45rem;
-            --language-picker-trigger-padding: 0.75rem 0.6rem;
-            --language-picker-trigger-letter-spacing: 0.1em;
+            --language-picker-trigger-padding: 0.65rem 0.5rem;
             --language-picker-trigger-focus-opacity: 0.62;
             --language-arrow-half-width: 0.24rem;
             --language-arrow-height: 0.28rem;
@@ -72,59 +67,55 @@
             --language-picker-menu-padding: 0.35rem;
             --language-menu-shadow-offset: 0.35rem;
             --language-picker-menu-a-padding: 0.55rem 0.65rem;
-            --language-picker-menu-a-letter-spacing: 0.06em;
             --language-picker-menu-a-focus-outline-width: 2px;
             --language-picker-menu-a-focus-outline-offset: -2px;
-            --button-icon-svg-stroke-width: 1.6;
-            --hero-border-top-width: 4px;
-            --hero-padding: 1.5rem 0 1.2rem;
-            --hero-margin-bottom: 1.8rem;
-            --h1-margin: 0.55rem 0 0;
-            --h1-font-size: clamp(2.25rem, 8vw, 4.5rem);
+            --hero-border-bottom-width: 3px;
+            --hero-padding: 0 0 clamp(2rem, 4vw, 3rem);
+            --hero-margin-bottom: clamp(2.5rem, 5vw, 4rem);
+            --h1-margin: 0;
+            --h1-font-size: clamp(2.75rem, 6.6vw, 6rem);
             --display-line-height: 0.95;
             --h1-letter-spacing: -0.05em;
             --hero-role-margin-top: 0.75rem;
-            --hero-role-font-size: 0.8rem;
-            --hero-role-letter-spacing: 0.14em;
-            --contact-row-margin-top: 1rem;
-            --contact-row-gap: 0.75rem;
+            --hero-role-font-size: clamp(1rem, 1.5vw, 1.2rem);
+            --contact-row-margin-top: 1.25rem;
+            --contact-row-gap: 0.5rem;
             --contact-button-gap: 0.5rem;
-            --contact-button-padding: 0.7rem 0.9rem;
-            --contact-button-font-size: 0.73rem;
-            --contact-button-letter-spacing: 0.1em;
-            --section-border-top-width: 2px;
-            --section-padding-top: 1.4rem;
-            --section-margin-top: 1.4rem;
-            --section-h2-font-size: clamp(2rem, 4vw, 3.4rem);
-            --section-h2-letter-spacing: -0.03em;
-            --entries-margin-top: 1rem;
-            --entries-gap: 1rem;
-            --entry-divider-padding: 1rem;
-            --entry-header-gap: 1.25rem;
-            --entry-header-margin-bottom: 0.5rem;
-            --entry-logo-size: 48px;
-            --entry-logo-padding: 6px;
-            --entry-title-font-size: 1.8rem;
-            --entry-title-letter-spacing: -0.02em;
-            --entry-role-margin: 0.45rem 0 0;
-            --emphasis-font-weight: 600;
-            --entry-role-font-size: 1.02rem;
-            --entry-meta-margin: 0.45rem 0 0;
-            --entry-meta-font-size: 0.72rem;
-            --entry-meta-letter-spacing: 0.12em;
-            --entry-list-margin: 0.9rem 0 0;
+            --contact-button-padding: var(--action-padding);
+            --contact-button-font-size: var(--action-button-font-size);
+            --section-border-top-width: 1px;
+            --section-padding-top: 1rem;
+            --section-margin-top: 2rem;
+            --section-columns: clamp(11rem, 22vw, 17.5rem) minmax(0, 1fr);
+            --section-column-gap: clamp(1.5rem, 4vw, 3.5rem);
+            --section-h2-font-size: clamp(2rem, 3vw, 2.65rem);
+            --section-h2-letter-spacing: -0.04em;
+            --entries-gap: 1.25rem;
+            --entry-divider-padding: 1.25rem;
+            --entry-header-gap: 1rem;
+            --entry-header-margin-bottom: 0;
+            --entry-logo-size: 4.5rem;
+            --entry-logo-padding: 0.5rem;
+            --entry-title-font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+            --entry-title-letter-spacing: -0.03em;
+            --entry-role-margin: 0.3rem 0 0;
+            --emphasis-font-weight: 700;
+            --entry-role-font-size: 1rem;
+            --entry-meta-margin: 0.15rem 0 0;
+            --entry-meta-font-size: 0.9rem;
+            --entry-list-margin: 0.75rem 0 0;
             --entry-list-padding-left: 1.2rem;
-            --entry-list-gap: 0.25rem;
-            --entry-list-font-size: 1.1rem;
-            --entry-list-line-height: 1.45;
+            --entry-list-gap: 0.4rem;
+            --entry-list-font-size: 1rem;
+            --entry-list-line-height: 1.55;
             --skills-list-padding-left: 1.2rem;
             --skills-list-gap: 0.75rem;
-            --skills-label-font-size: 0.73rem;
-            --skills-label-letter-spacing: 0.12em;
+            --skills-label-font-size: 1rem;
             --mobile-page-shell-padding: 1.25rem 1rem 2.5rem;
-            --mobile-hero-padding: 1.15rem 0 1rem;
-            --mobile-hero-margin-bottom: 1.35rem;
-            --mobile-entry-title-font-size: 1.45rem;
+            --mobile-hero-padding: 0 0 1.75rem;
+            --mobile-hero-margin-bottom: 2rem;
+            --mobile-entry-logo-size: 3.5rem;
+            --mobile-h1-font-size: clamp(2.65rem, 8vw, 3.5rem);
             /* WEB_LAYOUT:END */
         }
 
@@ -175,7 +166,7 @@
             padding: var(--action-padding);
             background: var(--accent);
             color: var(--accent-foreground);
-            transform: translateY(calc(-100% - 1rem));
+            transform: translateY(calc(-100% - 2rem));
         }
 
         .skip-link:focus {
@@ -190,7 +181,7 @@
 
         .utility-nav {
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             justify-content: space-between;
             gap: var(--utility-nav-gap);
             flex-wrap: wrap;
@@ -216,6 +207,7 @@
             display: inline-flex;
             align-items: center;
             gap: var(--action-button-gap);
+            line-height: 1;
             border: var(--border-width) solid var(--border);
             border-radius: var(--radius-none);
             padding: var(--action-padding);
@@ -223,8 +215,6 @@
             color: var(--foreground);
             font-family: var(--font-ui);
             font-size: var(--action-button-font-size);
-            letter-spacing: var(--action-button-letter-spacing);
-            text-transform: uppercase;
             transition: background-color var(--speed-fast) linear, color var(--speed-fast) linear;
         }
 
@@ -245,8 +235,6 @@
             color: var(--foreground);
             font-family: var(--font-ui);
             font-size: var(--picker-font-size);
-            letter-spacing: var(--theme-toggle-letter-spacing);
-            text-transform: uppercase;
             cursor: pointer;
             white-space: nowrap;
             transition: background-color var(--speed-fast) linear, color var(--speed-fast) linear;
@@ -256,7 +244,6 @@
         .theme-toggle:focus-visible { background: var(--muted); }
         .theme-toggle:focus-visible { outline: var(--focus-outline-width) solid var(--border); outline-offset: var(--focus-outline-offset); }
         .theme-toggle__icon { position: absolute; left: var(--theme-toggle-icon-left); width: var(--control-icon-size); height: var(--control-icon-size); display: grid; place-items: center; transition: var(--icon-transform-transition), var(--theme-icon-fade-transition); }
-        .theme-toggle__icon svg { width: 100%; height: 100%; stroke: currentColor; stroke-width: var(--theme-toggle-icon-svg-stroke-width); stroke-linecap: round; stroke-linejoin: round; }
         .theme-toggle__icon--moon { opacity: 0; transform: var(--light-theme-moon-transform); }
         .theme-toggle__label { margin-left: var(--theme-toggle-label-margin-left); }
         html[data-theme="dark"] .theme-toggle__icon--sun { opacity: 0; transform: var(--dark-theme-sun-transform); }
@@ -277,8 +264,6 @@
             color: var(--foreground);
             font-family: var(--font-ui);
             font-size: var(--picker-font-size);
-            letter-spacing: var(--language-picker-trigger-letter-spacing);
-            text-transform: uppercase;
             cursor: pointer;
             transition: opacity var(--speed-fast) linear;
         }
@@ -315,8 +300,6 @@
             color: var(--foreground);
             font-family: var(--font-ui);
             font-size: var(--picker-font-size);
-            letter-spacing: var(--language-picker-menu-a-letter-spacing);
-            text-transform: uppercase;
         }
 
         .language-picker__menu a:hover,
@@ -337,22 +320,16 @@
             display: inline-grid;
             place-items: center;
             flex: none;
-            transition: var(--icon-transform-transition);
         }
 
-        .button-icon svg {
-            width: var(--control-icon-size);
-            height: var(--control-icon-size);
-            stroke-width: var(--button-icon-svg-stroke-width);
-            stroke: currentColor;
-            fill: none;
-            stroke-linecap: round;
-            stroke-linejoin: round;
+        .button-icon,
+        .theme-toggle__icon {
+            font-size: var(--control-icon-size);
+            line-height: 1;
         }
 
         .hero {
-            border-top: var(--hero-border-top-width) solid var(--border);
-            border-bottom: 0;
+            border-bottom: var(--hero-border-bottom-width) solid var(--border);
             padding: var(--hero-padding);
             margin-bottom: var(--hero-margin-bottom);
         }
@@ -363,14 +340,13 @@
             font-size: var(--h1-font-size);
             line-height: var(--display-line-height);
             letter-spacing: var(--h1-letter-spacing);
+            text-wrap: balance;
         }
 
         .hero-role {
-            margin-top: var(--hero-role-margin-top);
+            margin: var(--hero-role-margin-top) 0 0;
             font-family: var(--font-ui);
             font-size: var(--hero-role-font-size);
-            letter-spacing: var(--hero-role-letter-spacing);
-            text-transform: uppercase;
             color: var(--muted-foreground);
         }
 
@@ -387,12 +363,11 @@
             display: inline-flex;
             align-items: center;
             gap: var(--contact-button-gap);
-            border: var(--border-width) solid var(--border-light);
+            border: var(--border-width) solid var(--border);
             padding: var(--contact-button-padding);
+            line-height: 1;
             font-family: var(--font-ui);
             font-size: var(--contact-button-font-size);
-            letter-spacing: var(--contact-button-letter-spacing);
-            text-transform: uppercase;
             transition: border-color var(--speed-fast) linear, background-color var(--speed-fast) linear, color var(--speed-fast) linear;
         }
 
@@ -404,7 +379,11 @@
         }
 
         .section {
-            border-top: var(--section-border-top-width) solid var(--border);
+            display: grid;
+            grid-template-columns: var(--section-columns);
+            align-items: start;
+            gap: var(--section-column-gap);
+            border-top: var(--section-border-top-width) solid var(--border-light);
             padding-top: var(--section-padding-top);
             margin-top: var(--section-margin-top);
         }
@@ -413,12 +392,11 @@
             margin: 0;
             font-family: var(--font-display);
             font-size: var(--section-h2-font-size);
-            line-height: var(--display-line-height);
+            line-height: 1.15;
             letter-spacing: var(--section-h2-letter-spacing);
         }
 
         .entries {
-            margin-top: var(--entries-margin-top);
             display: grid;
             gap: var(--entries-gap);
         }
@@ -450,6 +428,7 @@
             width: 100%;
             height: 100%;
             object-fit: contain;
+            filter: grayscale(1) contrast(1.15);
         }
 
         .entry-header-text {
@@ -461,7 +440,7 @@
             margin: 0;
             font-family: var(--font-display);
             font-size: var(--entry-title-font-size);
-            line-height: 1;
+            line-height: 1.15;
             letter-spacing: var(--entry-title-letter-spacing);
         }
 
@@ -469,12 +448,14 @@
             color: inherit;
             text-decoration: underline;
             text-decoration-color: var(--muted-foreground);
-            text-underline-offset: 0.15em;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.2em;
         }
 
         .company-link:hover,
         .company-link:focus-visible {
             text-decoration-color: currentColor;
+            text-decoration-thickness: 2px;
         }
 
         .entry-role {
@@ -487,8 +468,6 @@
             margin: var(--entry-meta-margin);
             font-family: var(--font-ui);
             font-size: var(--entry-meta-font-size);
-            text-transform: uppercase;
-            letter-spacing: var(--entry-meta-letter-spacing);
             color: var(--muted-foreground);
         }
 
@@ -501,8 +480,13 @@
             line-height: var(--entry-list-line-height);
         }
 
+        .entry-header:has(.entry-logo) + .entry-list {
+            margin-inline-start: calc(var(--entry-logo-size) + var(--entry-header-gap));
+            padding-inline-start: 0;
+        }
+
         .skills-list {
-            margin: var(--entries-margin-top) 0 0;
+            margin: 0;
             padding-left: var(--skills-list-padding-left);
             display: grid;
             gap: var(--skills-list-gap);
@@ -511,13 +495,11 @@
         .skills-label {
             font-family: var(--font-ui);
             font-size: var(--skills-label-font-size);
-            text-transform: uppercase;
-            letter-spacing: var(--skills-label-letter-spacing);
             font-weight: var(--emphasis-font-weight);
         }
 
         /* WEB_BREAKPOINT:START */
-        @media (max-width: 640px) {
+        @media (max-width: 680px) {
         /* WEB_BREAKPOINT:END */
             .page-shell {
                 padding: var(--mobile-page-shell-padding);
@@ -528,8 +510,24 @@
                 margin-bottom: var(--mobile-hero-margin-bottom);
             }
 
-            .entry-title {
-                font-size: var(--mobile-entry-title-font-size);
+            h1 {
+                font-size: var(--mobile-h1-font-size);
+            }
+
+            .section {
+                grid-template-columns: minmax(0, 1fr);
+                gap: var(--section-padding-top);
+            }
+
+            .entry-logo {
+                width: var(--mobile-entry-logo-size);
+                height: var(--mobile-entry-logo-size);
+                padding: 0.375rem;
+            }
+
+            .entry-header:has(.entry-logo) + .entry-list {
+                margin-inline-start: 0;
+                padding-inline-start: var(--entry-list-padding-left);
             }
         }
 
@@ -553,7 +551,7 @@ Home
 <!-- UI:HOME:END --></span>
                 </a>
                 <a class="action-button" href="resume.pdf" download="Felipe_Scrochio_Custodio_CV.pdf">
-                    <span class="button-icon" aria-hidden="true"><i data-lucide="download"></i></span>
+                    <span class="button-icon" aria-hidden="true"><i class="ph ph-download-simple"></i></span>
                     <span><!-- UI:DOWNLOAD_PDF:START -->
 Download PDF
 <!-- UI:DOWNLOAD_PDF:END --></span>
@@ -561,8 +559,8 @@ Download PDF
             </div>
             <div class="utility-nav__controls">
             <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" data-label-dark="Dark mode" data-label-light="Light mode" data-switch-dark="Switch to dark mode" data-switch-light="Switch to light mode">
-                <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true"><i data-lucide="sun"></i></span>
-                <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true"><i data-lucide="moon"></i></span>
+                <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true"><i class="ph ph-sun"></i></span>
+                <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true"><i class="ph ph-moon"></i></span>
                 <span class="theme-toggle__label"><!-- UI:THEME_MODE:START -->
 Dark mode
 <!-- UI:THEME_MODE:END --></span>
@@ -592,32 +590,19 @@ Software Engineer
 <!-- UI:ROLE:END --></p>
             <div class="contact-row">
                 <a class="contact-button" href="mailto:felipe.crochi@gmail.com">
-                    <span class="button-icon" aria-hidden="true"><i data-lucide="mail"></i></span>
+                    <span class="button-icon" aria-hidden="true"><i class="ph ph-envelope-simple"></i></span>
                     <span><!-- UI:EMAIL:START -->
 Email
 <!-- UI:EMAIL:END --></span>
                 </a>
                 <a class="contact-button" href="https://github.com/felipecustodio" target="_blank" rel="noopener">
-                    <span class="button-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <path d="M9 19c-5 1.5-5-2.5-7-3"></path>
-                            <path d="M15 22v-4a4 4 0 0 0-1-3.5c3.5-.4 7-1.7 7-7.5a5.8 5.8 0 0 0-1.6-4A5.4 5.4 0 0 0 19.3 1S18 0.6 15 2.6a13.4 13.4 0 0 0-6 0C6 0.6 4.7 1 4.7 1A5.4 5.4 0 0 0 4.6 4 5.8 5.8 0 0 0 3 8c0 5.8 3.5 7.1 7 7.5A4 4 0 0 0 9 18v4"></path>
-                        </svg>
-                    </span>
+                    <span class="button-icon" aria-hidden="true"><i class="ph ph-github-logo"></i></span>
                     <span><!-- UI:GITHUB:START -->
 GitHub
 <!-- UI:GITHUB:END --></span>
                 </a>
                 <a class="contact-button" href="https://www.linkedin.com/in/fscustodio" target="_blank" rel="noopener">
-                    <span class="button-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <path d="M16 8a6 6 0 0 1 6 6v7"></path>
-                            <path d="M2 9h4v12H2z"></path>
-                            <path d="M10 9h4v12h-4z"></path>
-                            <circle cx="4" cy="4" r="2"></circle>
-                            <path d="M14 14a4 4 0 0 1 4-4"></path>
-                        </svg>
-                    </span>
+                    <span class="button-icon" aria-hidden="true"><i class="ph ph-linkedin-logo"></i></span>
                     <span><!-- UI:LINKEDIN:START -->
 LinkedIn
 <!-- UI:LINKEDIN:END --></span>
@@ -774,9 +759,6 @@ Skills
     </div>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
-            if (typeof lucide !== "undefined") {
-                lucide.createIcons();
-            }
             var toggle = document.querySelector(".theme-toggle");
             var root = document.documentElement;
             var languagePicker = document.querySelector(".language-picker");

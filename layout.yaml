@@ -1,6 +1,6 @@
 # Layout settings for both resume languages. Regenerate after editing.
 web:
-  mobile-breakpoint: 640px
+  mobile-breakpoint: 680px
   tokens:
     background: '#FFFFFF'
     foreground: '#000000'
@@ -10,40 +10,36 @@ web:
     accent-foreground: '#FFFFFF'
     border: '#000000'
     border-light: '#E5E5E5'
-    font-display: '"Computer Modern Serif", Georgia, serif'
-    font-body: '"Computer Modern Serif", Georgia, serif'
-    font-ui: '"Computer Modern Bright", Arial, sans-serif'
+    font-display: '"Bricolage Grotesque", Arial, sans-serif'
+    font-body: var(--font-display)
+    font-ui: var(--font-body)
     speed-fast: 100ms
     radius-none: '0'
     logo-surface: '#FFFFFF'
-    body-line-height: '1.6'
-    page-shell-max-width: 72rem
-    page-shell-padding: 1.25rem 1.5rem 3rem
-    utility-nav-gap: 0.75rem
-    utility-nav-margin-bottom: 2rem
-    utility-nav-links-gap: 0.75rem
-    utility-nav-controls-gap: 0.35rem
+    body-line-height: '1.55'
+    page-shell-max-width: 75rem
+    page-shell-padding: clamp(1.25rem, 4vw, 3.5rem)
+    utility-nav-gap: 0.5rem 1rem
+    utility-nav-margin-bottom: clamp(2rem, 5vw, 4rem)
+    utility-nav-links-gap: 0.5rem
+    utility-nav-controls-gap: 0.5rem
     control-target-size: 44px
-    action-button-gap: 0.55rem
+    action-button-gap: 0.5rem
     border-width: 1px
-    action-padding: 0.75rem 1rem
-    action-button-font-size: 0.74rem
-    action-button-letter-spacing: 0.12em
-    picker-font-size: 0.68rem
-    theme-toggle-letter-spacing: 0.1em
-    focus-outline-width: 3px
+    action-padding: 0.65rem 0.9rem
+    action-button-font-size: 0.9rem
+    picker-font-size: 0.9rem
+    focus-outline-width: 2px
     focus-outline-offset: 3px
     theme-toggle-icon-left: 1rem
-    control-icon-size: 1rem
+    control-icon-size: 1.15rem
     icon-transform-transition: transform 160ms ease
     theme-icon-fade-transition: opacity 220ms ease
-    theme-toggle-icon-svg-stroke-width: '1.7'
     light-theme-moon-transform: rotate(-90deg) scale(.7)
-    theme-toggle-label-margin-left: 1.6rem
+    theme-toggle-label-margin-left: 1.65rem
     dark-theme-sun-transform: rotate(90deg) scale(.7)
     language-picker-trigger-gap: 0.45rem
-    language-picker-trigger-padding: 0.75rem 0.6rem
-    language-picker-trigger-letter-spacing: 0.1em
+    language-picker-trigger-padding: 0.65rem 0.5rem
     language-picker-trigger-focus-opacity: '0.62'
     language-arrow-half-width: 0.24rem
     language-arrow-height: 0.28rem
@@ -54,59 +50,55 @@ web:
     language-picker-menu-padding: 0.35rem
     language-menu-shadow-offset: 0.35rem
     language-picker-menu-a-padding: 0.55rem 0.65rem
-    language-picker-menu-a-letter-spacing: 0.06em
     language-picker-menu-a-focus-outline-width: 2px
     language-picker-menu-a-focus-outline-offset: -2px
-    button-icon-svg-stroke-width: '1.6'
-    hero-border-top-width: 4px
-    hero-padding: 1.5rem 0 1.2rem
-    hero-margin-bottom: 1.8rem
-    h1-margin: 0.55rem 0 0
-    h1-font-size: clamp(2.25rem, 8vw, 4.5rem)
+    hero-border-bottom-width: 3px
+    hero-padding: 0 0 clamp(2rem, 4vw, 3rem)
+    hero-margin-bottom: clamp(2.5rem, 5vw, 4rem)
+    h1-margin: '0'
+    h1-font-size: clamp(2.75rem, 6.6vw, 6rem)
     display-line-height: '0.95'
     h1-letter-spacing: -0.05em
     hero-role-margin-top: 0.75rem
-    hero-role-font-size: 0.8rem
-    hero-role-letter-spacing: 0.14em
-    contact-row-margin-top: 1rem
-    contact-row-gap: 0.75rem
+    hero-role-font-size: clamp(1rem, 1.5vw, 1.2rem)
+    contact-row-margin-top: 1.25rem
+    contact-row-gap: 0.5rem
     contact-button-gap: 0.5rem
-    contact-button-padding: 0.7rem 0.9rem
-    contact-button-font-size: 0.73rem
-    contact-button-letter-spacing: 0.1em
-    section-border-top-width: 2px
-    section-padding-top: 1.4rem
-    section-margin-top: 1.4rem
-    section-h2-font-size: clamp(2rem, 4vw, 3.4rem)
-    section-h2-letter-spacing: -0.03em
-    entries-margin-top: 1rem
-    entries-gap: 1rem
-    entry-divider-padding: 1rem
-    entry-header-gap: 1.25rem
-    entry-header-margin-bottom: 0.5rem
-    entry-logo-size: 48px
-    entry-logo-padding: 6px
-    entry-title-font-size: 1.8rem
-    entry-title-letter-spacing: -0.02em
-    entry-role-margin: 0.45rem 0 0
-    emphasis-font-weight: '600'
-    entry-role-font-size: 1.02rem
-    entry-meta-margin: 0.45rem 0 0
-    entry-meta-font-size: 0.72rem
-    entry-meta-letter-spacing: 0.12em
-    entry-list-margin: 0.9rem 0 0
+    contact-button-padding: var(--action-padding)
+    contact-button-font-size: var(--action-button-font-size)
+    section-border-top-width: 1px
+    section-padding-top: 1rem
+    section-margin-top: 2rem
+    section-columns: clamp(11rem, 22vw, 17.5rem) minmax(0, 1fr)
+    section-column-gap: clamp(1.5rem, 4vw, 3.5rem)
+    section-h2-font-size: clamp(2rem, 3vw, 2.65rem)
+    section-h2-letter-spacing: -0.04em
+    entries-gap: 1.25rem
+    entry-divider-padding: 1.25rem
+    entry-header-gap: 1rem
+    entry-header-margin-bottom: '0'
+    entry-logo-size: 4.5rem
+    entry-logo-padding: 0.5rem
+    entry-title-font-size: clamp(1.2rem, 1.8vw, 1.5rem)
+    entry-title-letter-spacing: -0.03em
+    entry-role-margin: 0.3rem 0 0
+    emphasis-font-weight: '700'
+    entry-role-font-size: 1rem
+    entry-meta-margin: 0.15rem 0 0
+    entry-meta-font-size: 0.9rem
+    entry-list-margin: 0.75rem 0 0
     entry-list-padding-left: 1.2rem
-    entry-list-gap: 0.25rem
-    entry-list-font-size: 1.1rem
-    entry-list-line-height: '1.45'
+    entry-list-gap: 0.4rem
+    entry-list-font-size: 1rem
+    entry-list-line-height: '1.55'
     skills-list-padding-left: 1.2rem
     skills-list-gap: 0.75rem
-    skills-label-font-size: 0.73rem
-    skills-label-letter-spacing: 0.12em
+    skills-label-font-size: 1rem
     mobile-page-shell-padding: 1.25rem 1rem 2.5rem
-    mobile-hero-padding: 1.15rem 0 1rem
-    mobile-hero-margin-bottom: 1.35rem
-    mobile-entry-title-font-size: 1.45rem
+    mobile-hero-padding: 0 0 1.75rem
+    mobile-hero-margin-bottom: 2rem
+    mobile-entry-logo-size: 3.5rem
+    mobile-h1-font-size: clamp(2.65rem, 8vw, 3.5rem)
   dark:
     background: '#0D0D0F'
     foreground: '#F3F0E8'
