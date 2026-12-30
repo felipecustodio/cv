@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "sourceCommit": "77c324388765bbcf466df0c0d8b32e45bc461df4",
+  "files": [
+    {
+      "path": "base.css",
+      "bytes": 1924,
+      "sha256": "3cc029552cbcda843b0ea6ad941201d814a0b27c61d97c59d42a5237f131fedf"
+    },
+    {
+      "path": "components.css",
+      "bytes": 3548,
+      "sha256": "6b6bda0a53a6726b613cd9f0091443f0b920df2addcd6344eb6f19293eccba65"
+    },
+    {
+      "path": "fonts/bricolage-grotesque-latin-ext-wght-normal.woff2",
+      "bytes": 17576,
+      "sha256": "99d8039e5fefc6edf0733e9476e19aaeb47382408f1c4d862d12e1eda24eecda"
+    },
+    {
+      "path": "fonts/bricolage-grotesque-latin-wght-normal.woff2",
+      "bytes": 45772,
+      "sha256": "d76a8e27a4f094d9323282fab39d9a7bd73f9e25cca8ea96e7aa06a142318c73"
+    },
+    {
+      "path": "icons/article.svg",
+      "bytes": 394,
+      "sha256": "25d8411c49a9f4b7ddfcb592dab55be0f817c53908f96b3012681bc1e19cc207"
+    },
+    {
+      "path": "icons/download-simple.svg",
+      "bytes": 317,
+      "sha256": "c48678aa09b44ba4974954690ee6cc846379c448a7214f8c802604c2a1562014"
+    },
+    {
+      "path": "icons/envelope-simple.svg",
+      "bytes": 282,
+      "sha256": "f114441afbd3c3da8aee24ba4cddea1576cf55aa304eb507410fca494c8ee169"
+    },
+    {
+      "path": "icons/file-text.svg",
+      "bytes": 416,
+      "sha256": "9a580a038cce9f6dd223597864abe1b5c5c03bf8176d2f7171574598468b16f7"
+    },
+    {
+      "path": "icons/github-logo.svg",
+      "bytes": 890,
+      "sha256": "eec5e2120017580de1e12f638488a0231478c02f1f404cfee8b4ff9e6bcce7ac"
+    },
+    {
+      "path": "icons/linkedin-logo.svg",
+      "bytes": 415,
+      "sha256": "e8f573d6b822de2befad63e797e06cd2676b13674052bba2f95c81b748ee0ad0"
+    },
+    {
+      "path": "icons/moon.svg",
+      "bytes": 467,
+      "sha256": "5c91f82aea4e7b53305bf29628caebc22a1198ba9fa46c62eef13fb8b3c3f21d"
+    },
+    {
+      "path": "icons/rss.svg",
+      "bytes": 492,
+      "sha256": "468b597bf8c730bcd63d7ebdd53b212b2fbb4950fbcac5694a57fd31d3d3cb82"
+    },
+    {
+      "path": "icons/sun.svg",
+      "bytes": 685,
+      "sha256": "8df1c7b747774f8b2c1fe353b1b785c74aac35bfa50f2ed7d8d9a85a4191b2ac"
+    },
+    {
+      "path": "licenses/fontsource-variable-bricolage-grotesque-6.0.2-OFL.txt",
+      "bytes": 4403,
+      "sha256": "4b5a7d8f37f5602621c8a8d7358a6a2e71317e6c231c661e15aef0275d3e07ba"
+    },
+    {
+      "path": "licenses/phosphor-icons-core-2.1.1-MIT.txt",
+      "bytes": 1071,
+      "sha256": "b5b1f1da112d18ea2147decfd48ddc1bf2b5aeb6c265381579340e95b15a2bb2"
+    },
+    {
+      "path": "theme.js",
+      "bytes": 3016,
+      "sha256": "3196f6487b597413a65b3c89fa619765c31e2b699dfb5098dcd4ff2d1a13db77"
+    },
+    {
+      "path": "tokens.css",
+      "bytes": 1367,
+      "sha256": "43d0b8110c66545a77e9b98aadaa166a889f8bc91fbf98a6e1a9e302eed713e8"
+    }
+  ]
+}

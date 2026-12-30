@@ -1,0 +1,11 @@
+{
+  "assetId": 973323770,
+  "assetName": "design-system-v1.0.0.zip",
+  "assetSha256": "aaf87cffb38ce4cdd32248f6aa3a45b290b31d7112c3a3fb64331ca9b8d533e9",
+  "manifestSha256": "f45c9fa814b624cea5564cc75ec43fcaddac0cfe8a8d9d97e1a41ce14a5ab708",
+  "repository": "felipecustodio/design-system",
+  "schemaVersion": 1,
+  "sourceCommit": "77c324388765bbcf466df0c0d8b32e45bc461df4",
+  "tag": "v1.0.0",
+  "vendorDir": "assets/design-system"
+}
