@@ -411,6 +411,8 @@ if __name__ == "__main__":
         self.assertIn("<!-- SKILLS:START -->", html_first)
         self.assertIn('href="#resume-content"', html_first)
         self.assertIn('id="resume-content" tabindex="-1"', html_first)
+        self.assertIn('href="pt-br/"', html_first)
+        self.assertIn('src="assets/belvo.svg" width="48" height="48" alt=""', html_first)
         self.assertIn("Skip to content", html_first)
         self.assertNotIn("UI:CURRICULUM_VITAE", html_first)
 
@@ -440,12 +442,21 @@ if __name__ == "__main__":
         with open(pt_tex, "r") as f:
             pt_tex_content = f.read()
 
+        prod_module.update_html_file(data, pt_html, "pt-BR", "../", html_second)
+        prod_module.update_latex_file(data, pt_tex, "pt-BR", tex_second)
+        with open(pt_html, "r") as f:
+            self.assertEqual(f.read(), pt_html_content)
+        with open(pt_tex, "r") as f:
+            self.assertEqual(f.read(), pt_tex_content)
+
         self.assertIn('lang="pt-BR"', pt_html_content)
         self.assertIn("<title>Felipe Scrochio Cust", pt_html_content)
         self.assertIn("- CV</title>", pt_html_content)
         self.assertNotIn("UI:PAGE_TITLE", pt_html_content)
         self.assertIn("Experi", pt_html_content)
         self.assertIn('href="resume.pdf"', pt_html_content)
+        self.assertIn('href="../"', pt_html_content)
+        self.assertNotIn('src="../../assets/', pt_html_content)
         self.assertIn("Pular para o conteúdo", pt_html_content)
         self.assertIn('src="../assets/belvo.svg" width="48" height="48" alt=""', pt_html_content)
         self.assertIn(r'\resumeLogo{belvo}{\ResumeLayoutWorkLogoMaxWidth}', pt_tex_content)

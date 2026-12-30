@@ -12,6 +12,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../.git
 
 # Import directly from the script
 from update_resume import (
+    apply_web_layout,
     build_degree_text,
     escape_latex,
     format_date,
@@ -317,6 +318,41 @@ class TestResumeUpdate(unittest.TestCase):
 
         self.assertIn('Test University', education)
         self.assertNotIn('class="entry-list"', education)
+
+    def test_apply_web_layout_replaces_local_tokens_and_allows_empty_dark_layout(self):
+        template = (
+            ":root { /* WEB_LAYOUT:START */ --page-shell-padding: 1rem; /* WEB_LAYOUT:END */ }\n"
+            ':root[data-theme="dark"] { /* WEB_DARK_LAYOUT:START */ --old-color: black; /* WEB_DARK_LAYOUT:END */ }\n'
+            "/* WEB_BREAKPOINT:START */ @media (max-width: 640px) { /* WEB_BREAKPOINT:END */ }"
+        )
+        layout = {
+            "tokens": {"page-shell-padding": "2rem"},
+            "dark": {},
+            "mobile-breakpoint": "680px",
+        }
+
+        updated = apply_web_layout(template, layout)
+
+        self.assertIn("--page-shell-padding: 2rem;", updated)
+        self.assertNotIn("--old-color:", updated)
+        self.assertRegex(updated, r"/\* WEB_DARK_LAYOUT:START \*/\s*/\* WEB_DARK_LAYOUT:END \*/")
+        self.assertIn("@media (max-width: 680px)", updated)
+        self.assertEqual(apply_web_layout(updated, layout), updated)
+
+    def test_apply_web_layout_rejects_invalid_marker_counts(self):
+        regions = {
+            "WEB_LAYOUT": "/* WEB_LAYOUT:START */ /* WEB_LAYOUT:END */",
+            "WEB_DARK_LAYOUT": "/* WEB_DARK_LAYOUT:START */ /* WEB_DARK_LAYOUT:END */",
+            "web breakpoint": "/* WEB_BREAKPOINT:START */ @media (max-width: 640px) { /* WEB_BREAKPOINT:END */ }",
+        }
+        layout = {"tokens": {}, "dark": {}, "mobile-breakpoint": "680px"}
+
+        for marker, region in regions.items():
+            siblings = [value for name, value in regions.items() if name != marker]
+            for count in (0, 2):
+                with self.subTest(marker=marker, count=count):
+                    with self.assertRaisesRegex(ValueError, f"{marker}; expected 1 match, found {count}"):
+                        apply_web_layout("\n".join(siblings + [region] * count), layout)
 
     def test_update_html_file_raises_when_marker_missing(self):
         """Missing template markers should fail fast instead of silently skipping."""
