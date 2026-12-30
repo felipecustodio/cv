@@ -151,7 +151,8 @@ It runs the tests, regenerates both languages twice, checks the committed files,
 
 **Update Resume from YAML** calls **Build PDF Resume** for source changes on `main`.
 Both manual workflows use the same build. Changes to the design package alone never start the writer.
-The build compiles both PDFs when print inputs change. It checks the PDFs before replacing either download.
+The build compares print inputs with the commit that last changed each PDF.
+If an earlier run missed an update, the next build compiles and checks both PDFs before replacing either download.
 One job verifies the output files and commits them only if `main` still points to the source commit.
 If `main` changed during the build, run the workflow again on its new tip.
 The last job checks the Vercel status for the final commit.

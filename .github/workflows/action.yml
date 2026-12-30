@@ -30,18 +30,21 @@ jobs:
           python -m pip install -r requirements-dev.txt
           python -m unittest discover tests/
           python .github/scripts/update_resume.py
-      - name: Identify print changes
+      - name: Identify print changes since each published PDF
         id: print
-        env:
-          BEFORE: ${{ github.event.before }}
         run: |
-          if [[ -n "$BEFORE" ]] && git diff --quiet "$BEFORE" -- resume.yaml main.tex pt-br/main.tex \
-            assets/fonts assets/pdf .github/scripts .github/ats .github/actions/check-resume-text \
-            .github/workflows/action.yml requirements*.txt; then
-            echo 'compile=false' >> "$GITHUB_OUTPUT"
-          else
-            echo 'compile=true' >> "$GITHUB_OUTPUT"
-          fi
+          compile=false
+          for pdf in resume.pdf pt-br/resume.pdf; do
+            published=$(git log --first-parent -1 --format=%H -- "$pdf")
+            if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ -z "$published" ] || \
+              ! git diff --quiet "$published" -- resume.yaml main.tex pt-br/main.tex \
+                assets/fonts assets/pdf .github/scripts .github/ats .github/actions/check-resume-text \
+                .github/workflows/action.yml requirements*.txt; then
+              compile=true
+              break
+            fi
+          done
+          echo "compile=$compile" >> "$GITHUB_OUTPUT"
       - uses: wtfjoke/setup-tectonic@v3
         if: steps.print.outputs.compile == 'true'
       - name: Compile both PDFs
