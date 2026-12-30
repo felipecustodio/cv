@@ -107,24 +107,25 @@ def localize_resume_data(data, locale):
     return localized
 
 
-def replace_marker(content, start_marker, end_marker, replacement, section_name):
-    """Replace an optional persistent marker pair, preserving markers for future runs."""
-    pattern = re.escape(start_marker) + r".*?" + re.escape(end_marker)
-    updated, count = re.subn(
-        pattern,
-        lambda _: f"{start_marker}\n{replacement}\n{end_marker}",
-        content,
-        flags=re.DOTALL,
+def replace_marker(content, start_marker, end_marker, replacement, section_name, *, optional=False):
+    """Keep one pair of markers for the next generation."""
+    if optional and start_marker not in content and end_marker not in content:
+        return content
+    if content.count(start_marker) != 1 or content.count(end_marker) != 1:
+        raise ValueError(f"Expected one {start_marker} and {end_marker} for {section_name}.")
+    return replace_section_or_raise(
+        content, re.escape(start_marker) + r".*?" + re.escape(end_marker),
+        f"{start_marker}\n{replacement}\n{end_marker}", section_name,
     )
-    if count > 1:
-        raise ValueError(f"Could not uniquely update {section_name}; found {count} marker pairs.")
-    return updated
 
 
 def replace_attribute(content, selector_pattern, attribute, value):
-    """Replace an attribute in one generated element when the template includes it."""
+    """Update one required attribute in the HTML template."""
     pattern = rf"({selector_pattern}[^>]*\s{re.escape(attribute)}=\")([^\"]*)(\")"
-    return re.sub(pattern, lambda match: f"{match.group(1)}{escape_html(value)}{match.group(3)}", content, count=1)
+    return replace_section_or_raise(
+        content, pattern, lambda match: f"{match[1]}{escape_html(value)}{match[3]}",
+        f"{selector_pattern} {attribute}",
+    )
 
 
 def locale_directory(data, locale):
@@ -296,23 +297,41 @@ def update_html_file(data, file_path, locale="en", asset_prefix="", template_con
     strings = get_locale_strings(data, locale)
     basics = localized_data.get("basics", {})
 
-    html_content = re.sub(
-        r'(<html\s+lang=")[^"]*("\s+data-locale=")[^"]*(")',
-        lambda match: f'{match.group(1)}{escape_html(locale)}{match.group(2)}{escape_html(locale)}{match.group(3)}',
-        html_content,
-        count=1,
+    html_content = replace_section_or_raise(
+        html_content, r'(<html\s+lang=")[^"]*("\s+data-locale=")[^"]*(")',
+        lambda match: f'{match[1]}{escape_html(locale)}{match[2]}{escape_html(locale)}{match[3]}',
+        "HTML language",
     )
-    html_content = re.sub(
-        r"<title>.*?</title>",
+    html_content = replace_section_or_raise(
+        html_content, r"<title>.*?</title>",
         f"<title>{escape_html(basics.get('name', ''))} - {escape_html(strings['pageTitle'])}</title>",
-        html_content,
-        count=1,
-        flags=re.DOTALL,
+        "HTML title",
+    )
+    design = f"{asset_prefix}assets/design-system/"
+    html_content = replace_marker(
+        html_content, "<!-- DS_ASSETS:START -->", "<!-- DS_ASSETS:END -->",
+        "\n".join([
+            f'    <script src="{design}theme.js"></script>',
+            *(f'    <link rel="stylesheet" href="{design}{name}.css">' for name in ("tokens", "base", "components")),
+        ]), "design system assets",
+    )
+    locales = get_locales(data)
+    if locale not in locales:
+        locales = {**locales, locale: {}}
+    canonical_root = "https://www.felipecustodio.dev/cv/"
+    urls = {code: canonical_root + ("" if code == "en" else locale_link(data, "en", code)) for code in locales}
+    urls["x-default"] = urls["en"]
+    html_content = replace_marker(
+        html_content, "<!-- LOCALE_LINKS:START -->", "<!-- LOCALE_LINKS:END -->",
+        "\n".join([
+            f'    <link rel="canonical" href="{escape_html(urls[locale])}">',
+            *(f'    <link rel="alternate" hreflang="{escape_html(code)}" href="{escape_html(url)}">'
+              for code, url in urls.items()),
+        ]), "locale links",
     )
     html_content = replace_attribute(html_content, r'<nav class="utility-nav"', "aria-label", strings["utilityNavigation"])
     html_content = replace_attribute(html_content, r'<button class="theme-toggle"', "aria-label", strings["switchToDarkMode"])
     html_content = replace_attribute(html_content, r'<button class="language-picker__trigger"', "aria-label", strings["languageMenu"])
-    html_content = replace_attribute(html_content, r'<button class="language-picker__trigger"', "data-label", strings["languageMenu"])
     for attribute, key in (
         ("data-label-dark", "darkMode"),
         ("data-label-light", "lightMode"),
@@ -326,6 +345,7 @@ def update_html_file(data, file_path, locale="en", asset_prefix="", template_con
         ("DOWNLOAD_PDF", strings["downloadPdf"]),
         ("THEME_MODE", strings["darkMode"]),
         ("LANGUAGE_MENU", strings["languageMenu"]),
+        ("CURRENT_LANGUAGE", locales[locale].get("label", locale)),
         ("SKIP_TO_CONTENT", strings["skipToContent"]),
         ("NAME", basics.get("name", "")),
         ("ROLE", basics.get("label", "")),
@@ -344,30 +364,22 @@ def update_html_file(data, file_path, locale="en", asset_prefix="", template_con
             f"HTML {key.lower()} label",
         )
 
-    language_switcher = '<div class="language-picker">\n'
-    language_switcher += f'                <button class="language-picker__trigger" type="button" aria-expanded="false" aria-controls="language-options" aria-label="{escape_html(strings["languageMenu"])}">\n'
-    language_switcher += f'                    <span class="language-picker__current">{escape_html(get_locales(data).get(locale, {}).get("label", locale))}</span>\n'
-    language_switcher += '                    <span class="language-picker__arrow" aria-hidden="true"></span>\n'
-    language_switcher += '                </button>\n'
-    language_switcher += '                <div class="language-picker__menu" id="language-options" hidden>\n'
-    for language_code, language_config in get_locales(data).items():
+    options = []
+    for language_code, language_config in locales.items():
         language_label = language_config.get("label", language_code)
         current_attribute = ' aria-current="page"' if language_code == locale else ''
         href = locale_link(data, locale, language_code)
-        language_switcher += f'                    <a href="{escape_html(href)}"{current_attribute}>{escape_html(language_label)}</a>\n'
-    language_switcher += '                </div>\n            </div>'
+        options.append(
+            f'                    <a href="{escape_html(href)}" lang="{escape_html(language_code)}"'
+            f'{current_attribute}>{escape_html(language_label)}</a>'
+        )
     html_content = replace_marker(
-        html_content,
-        "<!-- LANGUAGE_SWITCHER:START -->",
-        "<!-- LANGUAGE_SWITCHER:END -->",
-        language_switcher,
-        "HTML language switcher",
+        html_content, "<!-- LANGUAGE_SWITCHER:START -->", "<!-- LANGUAGE_SWITCHER:END -->",
+        "\n".join(options), "HTML language switcher",
     )
-    html_content = re.sub(
-        r'(<a class="action-button" href=")[^"]*(" download="[^>]*>)',
-        lambda match: f'{match.group(1)}resume.pdf{match.group(2)}',
-        html_content,
-        count=1,
+    html_content = replace_section_or_raise(
+        html_content, r'(<a class="action-button" href=")[^"]*(" download="[^>]*>)',
+        lambda match: f'{match[1]}resume.pdf{match[2]}', "HTML PDF download",
     )
 
     # Update experience section
@@ -635,6 +647,7 @@ def update_latex_file(data, file_path, locale="en", template_content=None, layou
             f"% UI:{marker}:END",
             f"\\section{{{escape_latex(value)}\\texorpdfstring{{\\resumeSectionIcon{{{icon}}}}}{{}}}}",
             f"LaTeX {marker.lower()} heading",
+            optional=True,
         )
 
     # Write updated content back to file

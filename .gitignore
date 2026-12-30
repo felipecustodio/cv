@@ -1,3 +1,8 @@
 *.pyc
 /output/pdf/
 /.github/ats/node_modules/
+/dist/
+/.dist-*/
+/main.pdf
+/pt-br/main.pdf
+/.venv/

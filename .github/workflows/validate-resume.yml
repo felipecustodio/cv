@@ -3,64 +3,62 @@ name: Validate Resume Generation
 on:
   workflow_dispatch:
   pull_request:
+  push:
+    branches: [main]
     paths:
-      - resume.yaml
-      - layout.yaml
-      - index.html
-      - main.tex
-      - pt-br/index.html
-      - pt-br/main.tex
-      - .github/scripts/update_resume.py
-      - .github/scripts/validate_pdf_text.py
-      - .github/actions/check-resume-text/**
-      - .github/ats/**
-      - tests/**
-      - requirements*.txt
-      - assets/**
-      - .github/workflows/action.yml
+      - .gitattributes
+      - vercel.json
+      - justfile
+      - design.lock.json
+      - design.manifest.json
+      - scripts/**
+      - assets/design-system/**
+      - assets/*.svg
+      - resume.pdf
+      - pt-br/resume.pdf
       - .github/workflows/validate-resume.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cv-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v4
+      - uses: actions/checkout@v4
         with:
-          python-version: "3.10"
-
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.10'
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements-dev.txt
-
-      - name: Run tests
+        run: python -m pip install -r requirements-dev.txt
+      - name: Test the generator and language links
         run: python -m unittest discover tests/
-
-      - name: Regenerate resume outputs
-        run: python .github/scripts/update_resume.py
-
-      - name: Ensure generated files are committed
-        run: git diff --exit-code -- index.html main.tex pt-br/index.html pt-br/main.tex
-
-      - uses: actions/cache@v3
-        name: Tectonic Cache
-        with:
-          path: ~/.cache/Tectonic
-          key: ${{ runner.os }}-tectonic-${{ hashFiles('**/*.tex') }}
-          restore-keys: |
-            ${{ runner.os }}-tectonic-
-
+      - name: Check generation twice
+        run: |
+          for pass in 1 2; do
+            python .github/scripts/update_resume.py
+            git diff --exit-code -- index.html main.tex pt-br/index.html pt-br/main.tex
+          done
+      - name: Verify the design release and build the static site offline
+        run: python scripts/build.py
       - uses: wtfjoke/setup-tectonic@v3
-
-      - name: Compile LaTeX PDF
-        run: tectonic main.tex
-
-      - name: Compile Brazilian Portuguese PDF
-        run: cd pt-br && tectonic main.tex
-
-      - name: Check PDF text and ATS extraction
-        uses: ./.github/actions/check-resume-text
+      - name: Compile both PDFs
+        run: |
+          tectonic main.tex
+          (cd pt-br && tectonic main.tex)
+      - uses: ./.github/actions/check-resume-text
+      - name: Check distributed PDFs unless the generator still has to update them
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ -z "$BASE" ]] || git diff --quiet "$BASE" HEAD -- resume.yaml main.tex pt-br/main.tex || \
+            ! git diff --quiet "$BASE" HEAD -- resume.pdf pt-br/resume.pdf; then
+            python -X utf8 .github/scripts/validate_pdf_text.py --pdf-name resume.pdf
+          fi

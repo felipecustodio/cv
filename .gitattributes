@@ -1,0 +1,4 @@
+/assets/design-system/** -text
+/design.lock.json -text
+/design.manifest.json -text
+/scripts/update_design.py -text

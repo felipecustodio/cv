@@ -50,7 +50,7 @@ The system also supports Overleaf git sync, allowing use of the Overleaf editor 
 
 ### Prerequisites
 
-- Python 3.6+
+- Python 3.10 with an active virtual environment
 - LaTeX environment (for local PDF generation)
 - Git
 
@@ -58,7 +58,7 @@ The system also supports Overleaf git sync, allowing use of the Overleaf editor 
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/yourusername/cv.git
+   git clone https://github.com/felipecustodio/cv.git
    cd cv
    ```
 
@@ -78,13 +78,66 @@ The system also supports Overleaf git sync, allowing use of the Overleaf editor 
    ```
 3. Your updates will be reflected in the generated English and Brazilian Portuguese HTML and LaTeX files
 
+### Build and preview the website
+
+Use Python 3.10.18 or a newer Python 3.10 patch. The static build uses only the Python standard library and local files.
+It checks the installed design release, then replaces `dist/` with both HTML pages, their PDFs, logos, and design assets.
+
+```sh
+python scripts/update_design.py --verify
+python scripts/build.py
+python -m http.server 4173 --bind 127.0.0.1 --directory dist
+```
+
+Open `http://127.0.0.1:4173/` and `http://127.0.0.1:4173/pt-br/`.
+Check the language selector, keyboard focus, theme, and PDF download on each page.
+Keep all local links relative so both pages also work under `/cv/`.
+
+The equivalent recipes are `just verify-design`, `just build`, and `just preview`.
+Use `just generate` to refresh the templates and `just test` to run the Python tests.
+On Windows, use Git Bash for the recipes or run the Python commands directly with `-X utf8`.
+
+### Update the design system
+
+The shared package supplies colors, fonts, icons, focus styles, buttons, and the theme switch.
+Change shared styles in the design system. Keep the CV layout and its 680 px breakpoint in `layout.yaml`.
+
+To install a published version, authenticate `gh` with access to the design repository.
+The following example downloads an exact release from GitHub. Use the approved tag in place of `v1.0.0`.
+
+```sh
+python scripts/update_design.py v1.0.0 --dry-run
+python scripts/update_design.py v1.0.0
+```
+
+`just update-design v1.0.0` runs the second command.
+For an offline installation, use the verified lock and ZIP digest for the same release:
+
+```sh
+python scripts/update_design.py v1.0.0 --archive design-system-v1.0.0.zip --sha256 DIGEST --lock PATH_TO_VERIFIED_LOCK
+```
+
+Run the tests and the static build. Review `assets/design-system/`, `design.lock.json`, and `design.manifest.json` together.
+The lock records the installed version. Never edit these files by hand.
+To restore a previous release, repeat its installation command with `--rollback`, then verify and rebuild.
+
+Before publication, use three approved local files to test a candidate:
+
+```sh
+python scripts/test_candidate.py design-system-v1.0.0.zip manifest.json SHA256SUMS
+```
+
+`just test-candidate` accepts the same three paths.
+Serve the printed directory instead of `dist/`. Remove its temporary parent after testing.
+The candidate leaves the checkout and release lock unchanged. The official build requires an installed release.
+
 ### Generate PDF Locally
 
 To generate the PDF locally:
 
 ```bash
 tectonic main.tex
-tectonic pt-br/main.tex
+(cd pt-br && tectonic main.tex)
 ```
 
 The PDF build uses the [bundled Archivo fonts](assets/fonts/archivo/OFL.txt). The static font files come from the [Archivo project](https://github.com/Omnibus-Type/Archivo) and are included so Tectonic can use the same faces locally and in CI.
@@ -93,25 +146,15 @@ PDF graphics are bundled as PNGs in [assets/pdf](assets/pdf). A company or schoo
 
 ## GitHub Actions Workflow
 
-This project uses two main GitHub Actions workflows:
+**Validate Resume Generation** runs on pull requests and checks design updates on `main`.
+It runs the tests, regenerates both languages twice, checks the committed files, builds the site, and validates PDF extraction.
 
-1. **Validate Resume Generation**:
-   - Triggered on pull requests that affect resume sources, templates, generator, or tests
-   - Runs tests and regeneration checks
-   - Fails if generated `index.html` and `main.tex` are out of sync with committed files
-   - Checks PDF text and reading order against the source YAML in both languages
-
-2. **Update Resume from YAML**:
-   - Triggered when `resume.yaml` or `layout.yaml` changes
-   - Runs tests to validate changes
-   - Updates HTML and LaTeX files for every locale configured in `resume.yaml`
-   - Commits changes back to the repository
-
-3. **Build PDF Resume**:
-   - Builds after the update workflow completes successfully
-   - Compiles every localized LaTeX source to its matching PDF
-   - Runs the same PDF text check before publishing the files
-   - Commits the generated PDFs and makes them available as artifacts
+**Update Resume from YAML** calls **Build PDF Resume** for source changes on `main`.
+Both manual workflows use the same build. Changes to the design package alone never start the writer.
+The build compiles both PDFs when print inputs change. It checks the PDFs before replacing either download.
+One job verifies the output files and commits them only if `main` still points to the source commit.
+If `main` changed during the build, run the workflow again on its new tip.
+The last job checks the Vercel status for the final commit.
 
 ### PDF text and ATS checks
 
@@ -135,13 +178,15 @@ python -m unittest discover tests/
 
 ## Deployment
 
-The website is automatically deployed to Vercel when changes are pushed to the main branch.
+Vercel builds `dist/` from `main` with `python3 scripts/build.py`. The deployment needs neither Tectonic nor Node.js.
+Check both languages and their PDFs at [the main site](https://www.felipecustodio.dev/cv/) and [the CV host](https://cv.felipecustodio.dev/).
 
 ## Customization
 
-Edit [`layout.yaml`](layout.yaml) to adjust margins, spacing, typography, theme colors, or the mobile breakpoint. The `web` section uses CSS values. The `pdf` section uses LaTeX dimensions and document options, and `pdf-locales` can override those values for a language. PDF margin adjustments are relative to the dimensions set by `fullpage`.
+Edit [`layout.yaml`](layout.yaml) to adjust margins, spacing, typography, or the mobile breakpoint. The `web` section uses CSS values. The `pdf` section uses LaTeX dimensions and document options, and `pdf-locales` can override those values for a language. PDF margin adjustments are relative to the dimensions set by `fullpage`.
 
-Run `python .github/scripts/update_resume.py` to apply the settings to both languages. Run `tectonic main.tex` and `tectonic pt-br/main.tex` to compile the updated LaTeX sources.
+Run `python .github/scripts/update_resume.py` to apply the settings to both languages.
+Run `tectonic main.tex` in each language directory, or use `just pdf` from the root.
 
 ### Customize HTML Template
 

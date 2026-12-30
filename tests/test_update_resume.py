@@ -28,6 +28,12 @@ class TestResumeUpdate(unittest.TestCase):
 
         # Create a sample YAML file
         self.yaml_data = {
+            'site': {
+                'locales': {
+                    'en': {'label': 'English', 'directory': '.'},
+                    'pt-BR': {'label': 'Português (Brasil)', 'directory': 'pt-br'},
+                }
+            },
             'basics': {
                 'name': 'Test Name',
                 'label': 'Test Label',
@@ -92,43 +98,8 @@ class TestResumeUpdate(unittest.TestCase):
         with open(self.yaml_path, 'w') as f:
             yaml.dump(self.yaml_data, f)
 
-        # Create sample HTML file
         self.html_path = os.path.join(self.test_dir, 'test_index.html')
-        with open(self.html_path, 'w') as f:
-            f.write("""
-            <!DOCTYPE html>
-            <html>
-            <head>
-                <title>Test Resume</title>
-            </head>
-            <body>
-                <section>
-                    <h2>Experience</h2>
-                    <div>
-                        <!-- EXPERIENCE:START -->
-                        <div>Experience content will be replaced here</div>
-                        <!-- EXPERIENCE:END -->
-                    </div>
-                </section>
-                <section>
-                    <h2>Education</h2>
-                    <div>
-                        <!-- EDUCATION:START -->
-                        <div>Education content will be replaced here</div>
-                        <!-- EDUCATION:END -->
-                    </div>
-                </section>
-                <section>
-                    <h2>Skills</h2>
-                    <div>
-                        <!-- SKILLS:START -->
-                        <div>Skills content will be replaced here</div>
-                        <!-- SKILLS:END -->
-                    </div>
-                </section>
-            </body>
-            </html>
-            """)
+        shutil.copyfile(os.path.join(os.path.dirname(__file__), 'web_template.html'), self.html_path)
 
         # Create sample LaTeX file
         self.tex_path = os.path.join(self.test_dir, 'test_main.tex')
@@ -362,6 +333,26 @@ class TestResumeUpdate(unittest.TestCase):
         with self.assertRaises(ValueError):
             update_html_file(self.yaml_data, self.html_path)
 
+    def test_update_html_file_requires_unique_controls_and_markers(self):
+        with open(self.html_path) as source:
+            template = source.read()
+        for selector in (
+            '<nav class="utility-nav"', '<button class="theme-toggle"',
+            '<button class="language-picker__trigger"', 'data-switch-light=',
+            '<a class="action-button" href=', '<!-- DS_ASSETS:START -->',
+            '<!-- LOCALE_LINKS:END -->', '<!-- UI:HOME:START -->',
+            '<!-- UI:DOWNLOAD_PDF:END -->', '<!-- UI:THEME_MODE:START -->',
+            '<!-- UI:LANGUAGE_MENU:END -->', '<!-- LANGUAGE_SWITCHER:END -->',
+        ):
+            with self.subTest(selector=selector):
+                with self.assertRaises(ValueError):
+                    update_html_file(self.yaml_data, self.html_path, template_content=template.replace(selector, ""))
+        for line in template.splitlines():
+            if 'DS_ASSETS:START' in line or 'class="action-button"' in line or 'class="theme-toggle"' in line:
+                with self.subTest(duplicate=line):
+                    with self.assertRaises(ValueError):
+                        update_html_file(self.yaml_data, self.html_path, template_content=template + line)
+
     def test_update_latex_file_raises_when_marker_missing(self):
         """Missing LaTeX section markers should raise an explicit error."""
         with open(self.tex_path, "w") as f:
@@ -462,6 +453,10 @@ class TestResumeUpdate(unittest.TestCase):
         # Check that the files still exist
         self.assertTrue(os.path.exists(self.html_path))
         self.assertTrue(os.path.exists(self.tex_path))
+
+        update_html_file(data, self.html_path, "pt-BR", "../")
+        with open(self.html_path) as page:
+            self.assertIn('href="./" lang="pt-BR" aria-current="page"', page.read())
 
 
 if __name__ == '__main__':

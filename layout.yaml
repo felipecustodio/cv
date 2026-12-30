@@ -2,20 +2,7 @@
 web:
   mobile-breakpoint: 680px
   tokens:
-    background: '#FFFFFF'
-    foreground: '#000000'
-    muted: '#F5F5F5'
-    muted-foreground: '#525252'
-    accent: '#000000'
-    accent-foreground: '#FFFFFF'
-    border: '#000000'
-    border-light: '#E5E5E5'
-    font-display: '"Bricolage Grotesque", Arial, sans-serif'
-    font-body: var(--font-display)
     font-ui: var(--font-body)
-    speed-fast: 100ms
-    radius-none: '0'
-    logo-surface: '#FFFFFF'
     body-line-height: '1.55'
     page-shell-max-width: 75rem
     page-shell-padding: clamp(1.25rem, 4vw, 3.5rem)
@@ -23,24 +10,14 @@ web:
     utility-nav-margin-bottom: clamp(2rem, 5vw, 4rem)
     utility-nav-links-gap: 0.5rem
     utility-nav-controls-gap: 0.5rem
-    control-target-size: 44px
-    action-button-gap: 0.5rem
     border-width: 1px
     action-padding: 0.65rem 0.9rem
     action-button-font-size: 0.9rem
     picker-font-size: 0.9rem
-    focus-outline-width: 2px
-    focus-outline-offset: 3px
-    theme-toggle-icon-left: 1rem
     control-icon-size: 1.15rem
     icon-transform-transition: transform 160ms ease
-    theme-icon-fade-transition: opacity 220ms ease
-    light-theme-moon-transform: rotate(-90deg) scale(.7)
-    theme-toggle-label-margin-left: 1.65rem
-    dark-theme-sun-transform: rotate(90deg) scale(.7)
     language-picker-trigger-gap: 0.45rem
     language-picker-trigger-padding: 0.65rem 0.5rem
-    language-picker-trigger-focus-opacity: '0.62'
     language-arrow-half-width: 0.24rem
     language-arrow-height: 0.28rem
     language-arrow-open-transform: rotate(180deg)
@@ -99,16 +76,7 @@ web:
     mobile-hero-margin-bottom: 2rem
     mobile-entry-logo-size: 3.5rem
     mobile-h1-font-size: clamp(2.65rem, 8vw, 3.5rem)
-  dark:
-    background: '#0D0D0F'
-    foreground: '#F3F0E8'
-    muted: '#17171A'
-    muted-foreground: '#A6A29A'
-    accent: '#F3F0E8'
-    accent-foreground: '#0D0D0F'
-    border: '#F3F0E8'
-    border-light: '#3A3938'
-    logo-surface: '#F3F0E8'
+  dark: {}
 pdf:
   PaperSize: letterpaper
   BaseFontSize: 10pt

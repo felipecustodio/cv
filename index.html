@@ -6,33 +6,22 @@
     <title>Felipe Scrochio Custódio - CV</title>
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&amp;display=swap">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
-    <script>
-        (function () {
-            try {
-                if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
-            } catch (error) {}
-        }());
-    </script>
+    <!-- LOCALE_LINKS:START -->
+    <link rel="canonical" href="https://www.felipecustodio.dev/cv/">
+    <link rel="alternate" hreflang="en" href="https://www.felipecustodio.dev/cv/">
+    <link rel="alternate" hreflang="pt-BR" href="https://www.felipecustodio.dev/cv/pt-br/">
+    <link rel="alternate" hreflang="x-default" href="https://www.felipecustodio.dev/cv/">
+<!-- LOCALE_LINKS:END -->
+    <!-- DS_ASSETS:START -->
+    <script src="assets/design-system/theme.js"></script>
+    <link rel="stylesheet" href="assets/design-system/tokens.css">
+    <link rel="stylesheet" href="assets/design-system/base.css">
+    <link rel="stylesheet" href="assets/design-system/components.css">
+<!-- DS_ASSETS:END -->
     <style>
         :root {
-            color-scheme: light;
             /* WEB_LAYOUT:START */
-            --background: #FFFFFF;
-            --foreground: #000000;
-            --muted: #F5F5F5;
-            --muted-foreground: #525252;
-            --accent: #000000;
-            --accent-foreground: #FFFFFF;
-            --border: #000000;
-            --border-light: #E5E5E5;
-            --font-display: "Bricolage Grotesque", Arial, sans-serif;
-            --font-body: var(--font-display);
             --font-ui: var(--font-body);
-            --speed-fast: 100ms;
-            --radius-none: 0;
-            --logo-surface: #FFFFFF;
             --body-line-height: 1.55;
             --page-shell-max-width: 75rem;
             --page-shell-padding: clamp(1.25rem, 4vw, 3.5rem);
@@ -40,24 +29,14 @@
             --utility-nav-margin-bottom: clamp(2rem, 5vw, 4rem);
             --utility-nav-links-gap: 0.5rem;
             --utility-nav-controls-gap: 0.5rem;
-            --control-target-size: 44px;
-            --action-button-gap: 0.5rem;
             --border-width: 1px;
             --action-padding: 0.65rem 0.9rem;
             --action-button-font-size: 0.9rem;
             --picker-font-size: 0.9rem;
-            --focus-outline-width: 2px;
-            --focus-outline-offset: 3px;
-            --theme-toggle-icon-left: 1rem;
             --control-icon-size: 1.15rem;
             --icon-transform-transition: transform 160ms ease;
-            --theme-icon-fade-transition: opacity 220ms ease;
-            --light-theme-moon-transform: rotate(-90deg) scale(.7);
-            --theme-toggle-label-margin-left: 1.65rem;
-            --dark-theme-sun-transform: rotate(90deg) scale(.7);
             --language-picker-trigger-gap: 0.45rem;
             --language-picker-trigger-padding: 0.65rem 0.5rem;
-            --language-picker-trigger-focus-opacity: 0.62;
             --language-arrow-half-width: 0.24rem;
             --language-arrow-height: 0.28rem;
             --language-arrow-open-transform: rotate(180deg);
@@ -120,17 +99,8 @@
         }
 
         html[data-theme="dark"] {
-            color-scheme: dark;
             /* WEB_DARK_LAYOUT:START */
-            --background: #0D0D0F;
-            --foreground: #F3F0E8;
-            --muted: #17171A;
-            --muted-foreground: #A6A29A;
-            --accent: #F3F0E8;
-            --accent-foreground: #0D0D0F;
-            --border: #F3F0E8;
-            --border-light: #3A3938;
-            --logo-surface: #F3F0E8;
+
             /* WEB_DARK_LAYOUT:END */
         }
 
@@ -141,7 +111,6 @@
         html {
             background: var(--background);
             color: var(--foreground);
-            color-scheme: inherit;
         }
 
         body {
@@ -151,11 +120,6 @@
             color: var(--foreground);
             background: var(--background);
             line-height: var(--body-line-height);
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
         }
 
         .skip-link {
@@ -201,53 +165,12 @@
             flex-wrap: wrap;
         }
 
-        .action-button {
-            min-height: var(--control-target-size);
-            min-width: var(--control-target-size);
-            display: inline-flex;
-            align-items: center;
-            gap: var(--action-button-gap);
-            line-height: 1;
-            border: var(--border-width) solid var(--border);
-            border-radius: var(--radius-none);
+        .action-button,
+        .theme-toggle {
             padding: var(--action-padding);
-            background: var(--background);
-            color: var(--foreground);
             font-family: var(--font-ui);
             font-size: var(--action-button-font-size);
-            transition: background-color var(--speed-fast) linear, color var(--speed-fast) linear;
         }
-
-        .action-button:hover,
-        .action-button:focus-visible {
-            background: var(--accent);
-            color: var(--accent-foreground);
-        }
-
-        .theme-toggle {
-            min-height: var(--control-target-size);
-            display: inline-flex;
-            align-items: center;
-            position: relative;
-            border: 0;
-            padding: var(--action-padding);
-            background: transparent;
-            color: var(--foreground);
-            font-family: var(--font-ui);
-            font-size: var(--picker-font-size);
-            cursor: pointer;
-            white-space: nowrap;
-            transition: background-color var(--speed-fast) linear, color var(--speed-fast) linear;
-        }
-
-        .theme-toggle:hover,
-        .theme-toggle:focus-visible { background: var(--muted); }
-        .theme-toggle:focus-visible { outline: var(--focus-outline-width) solid var(--border); outline-offset: var(--focus-outline-offset); }
-        .theme-toggle__icon { position: absolute; left: var(--theme-toggle-icon-left); width: var(--control-icon-size); height: var(--control-icon-size); display: grid; place-items: center; transition: var(--icon-transform-transition), var(--theme-icon-fade-transition); }
-        .theme-toggle__icon--moon { opacity: 0; transform: var(--light-theme-moon-transform); }
-        .theme-toggle__label { margin-left: var(--theme-toggle-label-margin-left); }
-        html[data-theme="dark"] .theme-toggle__icon--sun { opacity: 0; transform: var(--dark-theme-sun-transform); }
-        html[data-theme="dark"] .theme-toggle__icon--moon { opacity: 1; transform: rotate(0) scale(1); }
 
         .language-picker {
             position: relative;
@@ -265,12 +188,10 @@
             font-family: var(--font-ui);
             font-size: var(--picker-font-size);
             cursor: pointer;
-            transition: opacity var(--speed-fast) linear;
         }
 
         .language-picker__trigger:hover,
-        .language-picker__trigger:focus-visible { opacity: var(--language-picker-trigger-focus-opacity); }
-        .language-picker__trigger:focus-visible { outline: var(--focus-outline-width) solid var(--border); outline-offset: var(--focus-outline-offset); }
+        .language-picker__trigger:focus-visible { background: var(--muted); }
         .language-picker__arrow {
             width: 0;
             height: 0;
@@ -282,7 +203,7 @@
 
         .language-picker__trigger[aria-expanded="true"] .language-picker__arrow { transform: var(--language-arrow-open-transform); }
 
-        .language-picker__menu {
+        .language-picker__trigger:not([hidden]) + .language-picker__menu {
             position: absolute;
             top: calc(100% - var(--language-menu-overlap));
             right: 0;
@@ -306,13 +227,6 @@
         .language-picker__menu a:focus-visible,
         .language-picker__menu a[aria-current="page"] { background: var(--muted); }
         .language-picker__menu a:focus-visible { outline: var(--language-picker-menu-a-focus-outline-width) solid var(--border); outline-offset: var(--language-picker-menu-a-focus-outline-offset); }
-
-        .action-button:focus-visible,
-        .contact-button:focus-visible,
-        .company-link:focus-visible {
-            outline: var(--focus-outline-width) solid var(--border);
-            outline-offset: var(--focus-outline-offset);
-        }
 
         .button-icon {
             width: var(--control-icon-size);
@@ -358,6 +272,7 @@
         }
 
         .contact-button {
+            text-decoration: none;
             min-height: var(--control-target-size);
             min-width: var(--control-target-size);
             display: inline-flex;
@@ -505,6 +420,10 @@
                 padding: var(--mobile-page-shell-padding);
             }
 
+            .language-picker__trigger:not([hidden]) + .language-picker__menu {
+                position: static;
+            }
+
             .hero {
                 padding: var(--mobile-hero-padding);
                 margin-bottom: var(--mobile-hero-margin-bottom);
@@ -545,11 +464,12 @@ Skip to content
 <!-- UI:SKIP_TO_CONTENT:END --></a>
         <nav class="utility-nav" aria-label="Utility links">
             <div class="utility-nav__links">
-                <a class="action-button" href="https://felipecustodio.dev" rel="noopener">
+                <a class="action-button action-button--secondary" href="https://www.felipecustodio.dev/">
                     <span><!-- UI:HOME:START -->
 Home
 <!-- UI:HOME:END --></span>
                 </a>
+                <a class="action-button action-button--secondary" href="https://www.felipecustodio.dev/blog/">Blog</a>
                 <a class="action-button" href="resume.pdf" download="Felipe_Scrochio_Custodio_CV.pdf">
                     <span class="button-icon" aria-hidden="true"><i class="ph ph-download-simple"></i></span>
                     <span><!-- UI:DOWNLOAD_PDF:START -->
@@ -558,25 +478,30 @@ Download PDF
                 </a>
             </div>
             <div class="utility-nav__controls">
-            <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" data-label-dark="Dark mode" data-label-light="Light mode" data-switch-dark="Switch to dark mode" data-switch-light="Switch to light mode">
+            <button class="theme-toggle" type="button" hidden aria-label="Switch to dark mode" aria-pressed="false" data-label-dark="Dark mode" data-label-light="Light mode" data-switch-dark="Switch to dark mode" data-switch-light="Switch to light mode">
                 <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true"><i class="ph ph-sun"></i></span>
                 <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true"><i class="ph ph-moon"></i></span>
                 <span class="theme-toggle__label"><!-- UI:THEME_MODE:START -->
 Dark mode
 <!-- UI:THEME_MODE:END --></span>
             </button>
-            <!-- LANGUAGE_SWITCHER:START -->
-<div class="language-picker">
-                <button class="language-picker__trigger" type="button" aria-expanded="false" aria-controls="language-options" aria-label="Language">
-                    <span class="language-picker__current">English</span>
+            <div class="language-picker">
+                <button class="language-picker__trigger" type="button" hidden aria-expanded="false" aria-controls="language-options" aria-label="Language" aria-labelledby="language-label current-language">
+                    <span id="language-label" hidden><!-- UI:LANGUAGE_MENU:START -->
+Language
+<!-- UI:LANGUAGE_MENU:END --></span>
+                    <span id="current-language" class="language-picker__current"><!-- UI:CURRENT_LANGUAGE:START -->
+English
+<!-- UI:CURRENT_LANGUAGE:END --></span>
                     <span class="language-picker__arrow" aria-hidden="true"></span>
                 </button>
-                <div class="language-picker__menu" id="language-options" hidden>
-                    <a href="./" aria-current="page">English</a>
-                    <a href="pt-br/">Português (Brasil)</a>
+                <div class="language-picker__menu" id="language-options">
+                    <!-- LANGUAGE_SWITCHER:START -->
+                    <a href="./" lang="en" aria-current="page">English</a>
+                    <a href="pt-br/" lang="pt-BR">Português (Brasil)</a>
+<!-- LANGUAGE_SWITCHER:END -->
                 </div>
             </div>
-<!-- LANGUAGE_SWITCHER:END -->
             </div>
         </nav>
 
@@ -759,21 +684,7 @@ Skills
     </div>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
-            var toggle = document.querySelector(".theme-toggle");
-            var root = document.documentElement;
             var languagePicker = document.querySelector(".language-picker");
-            function updateTheme() {
-                var isDark = root.dataset.theme === "dark";
-                if (!toggle) return;
-                toggle.setAttribute("aria-pressed", String(isDark));
-                toggle.setAttribute("aria-label", isDark ? toggle.dataset.switchLight : toggle.dataset.switchDark);
-                toggle.querySelector(".theme-toggle__label").textContent = isDark ? toggle.dataset.labelLight : toggle.dataset.labelDark;
-            }
-            if (toggle) toggle.addEventListener("click", function () {
-                root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-                try { localStorage.setItem("theme", root.dataset.theme); } catch (error) {}
-                updateTheme();
-            });
             if (languagePicker) {
                 var languageTrigger = languagePicker.querySelector(".language-picker__trigger");
                 var languageMenu = languagePicker.querySelector(".language-picker__menu");
@@ -785,6 +696,19 @@ Skills
                     var isOpen = languageTrigger.getAttribute("aria-expanded") === "true";
                     languageTrigger.setAttribute("aria-expanded", String(!isOpen));
                     languageMenu.hidden = isOpen;
+                    if (!isOpen) languageMenu.querySelector('[aria-current="page"]').focus();
+                });
+                languageMenu.addEventListener("keydown", function (event) {
+                    if (event.key === "ArrowDown") {
+                        event.preventDefault();
+                        (event.target.nextElementSibling || languageMenu.firstElementChild).focus();
+                    } else if (event.key === "ArrowUp") {
+                        event.preventDefault();
+                        (event.target.previousElementSibling || languageMenu.lastElementChild).focus();
+                    }
+                });
+                languagePicker.addEventListener("focusout", function (event) {
+                    if (event.relatedTarget && !languagePicker.contains(event.relatedTarget)) closeLanguageMenu();
                 });
                 document.addEventListener("click", function (event) {
                     if (!languagePicker.contains(event.target)) closeLanguageMenu();
@@ -795,8 +719,9 @@ Skills
                         languageTrigger.focus();
                     }
                 });
+                closeLanguageMenu();
+                languageTrigger.hidden = false;
             }
-            updateTheme();
         });
     </script>
 </body>

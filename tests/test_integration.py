@@ -103,49 +103,7 @@ class TestIntegration(unittest.TestCase):
             yaml.dump(self.yaml_data, f)
 
         self.html_path = os.path.join(self.test_dir, 'index.html')
-        with open(self.html_path, 'w') as f:
-            f.write("""
-            <!DOCTYPE html>
-            <html>
-            <head>
-                <title>Test Resume</title>
-                <style>
-                    :root { /* WEB_LAYOUT:START */ --page-shell-padding: 1rem; /* WEB_LAYOUT:END */ }
-                    html[data-theme="dark"] { /* WEB_DARK_LAYOUT:START */ --background: black; /* WEB_DARK_LAYOUT:END */ }
-                    /* WEB_BREAKPOINT:START */
-                    @media (max-width: 640px) {
-                    /* WEB_BREAKPOINT:END */
-                    }
-                </style>
-            </head>
-            <body>
-                <section>
-                    <h2>Experience</h2>
-                    <div>
-                        <!-- EXPERIENCE:START -->
-                        <div>Old content</div>
-                        <!-- EXPERIENCE:END -->
-                    </div>
-                </section>
-                <section>
-                    <h2>Education</h2>
-                    <div>
-                        <!-- EDUCATION:START -->
-                        <div>Old content</div>
-                        <!-- EDUCATION:END -->
-                    </div>
-                </section>
-                <section>
-                    <h2>Skills</h2>
-                    <div>
-                        <!-- SKILLS:START -->
-                        <div>Old content</div>
-                        <!-- SKILLS:END -->
-                    </div>
-                </section>
-            </body>
-            </html>
-            """)
+        shutil.copyfile(os.path.join(os.path.dirname(__file__), 'web_template.html'), self.html_path)
 
         self.tex_path = os.path.join(self.test_dir, 'main.tex')
         with open(self.tex_path, 'w') as f:
@@ -448,6 +406,40 @@ if __name__ == "__main__":
             self.assertEqual(f.read(), pt_html_content)
         with open(pt_tex, "r") as f:
             self.assertEqual(f.read(), pt_tex_content)
+
+        root = "https://www.felipecustodio.dev/cv/"
+        for page, prefix, suffix, lang, switch in (
+            (html_second, "", "", "en", "pt-br/"),
+            (pt_html_content, "../", "pt-br/", "pt-BR", "../"),
+        ):
+            with self.subTest(locale=lang):
+                self.assertIn(f'<link rel="canonical" href="{root}{suffix}">', page)
+                for code, path in (("en", ""), ("pt-BR", "pt-br/"), ("x-default", "")):
+                    self.assertEqual(page.count(f'rel="alternate" hreflang="{code}" href="{root}{path}"'), 1)
+                self.assertIn('href="https://www.felipecustodio.dev/"', page)
+                self.assertIn('href="https://www.felipecustodio.dev/blog/"', page)
+                self.assertIn('href="resume.pdf" download=', page)
+                self.assertIn(f'href="{switch}" lang=', page)
+                self.assertEqual(page.count(f'href="./" lang="{lang}" aria-current="page"'), 1)
+                self.assertIn('id="language-options">', page)
+                self.assertIn('class="theme-toggle" type="button" hidden', page)
+                strings = data["strings"][lang]
+                for attr, key in (("label-dark", "darkMode"), ("label-light", "lightMode"),
+                                  ("switch-dark", "switchToDarkMode"), ("switch-light", "switchToLightMode")):
+                    self.assertIn(f'data-{attr}="{strings[key]}"', page)
+                self.assertIn(f'aria-label="{strings["languageMenu"]}"', page)
+                order = []
+                for asset in ("theme.js", "tokens.css", "base.css", "components.css"):
+                    local = f'"{prefix}assets/design-system/{asset}"'
+                    self.assertEqual(page.count(local), 1)
+                    order.append(page.index(local))
+                self.assertEqual(order, sorted(order))
+                self.assertLess(order[-1], page.index("<style>"))
+                self.assertIn("@media (max-width: 680px)", page)
+                self.assertNotIn("../../assets/", page)
+                self.assertNotIn("localStorage", page)
+                self.assertNotIn("--background:", page)
+                self.assertRegex(page, r"/\* WEB_DARK_LAYOUT:START \*/\s*/\* WEB_DARK_LAYOUT:END \*/")
 
         self.assertIn('lang="pt-BR"', pt_html_content)
         self.assertIn("<title>Felipe Scrochio Cust", pt_html_content)

@@ -1,61 +1,137 @@
-name: 'Build PDF Resume'
+name: Build PDF Resume
+
 on:
-  workflow_run:
-    workflows: ["Update Resume from YAML"]
-    branches: [main]
-    types:
-      - completed
+  workflow_call:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cv-main-outputs
+  cancel-in-progress: false
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    outputs:
+      digest: ${{ steps.outputs.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.10'
+      - name: Generate both languages
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m unittest discover tests/
+          python .github/scripts/update_resume.py
+      - name: Identify print changes
+        id: print
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [[ -n "$BEFORE" ]] && git diff --quiet "$BEFORE" -- resume.yaml main.tex pt-br/main.tex \
+            assets/fonts assets/pdf .github/scripts .github/ats .github/actions/check-resume-text \
+            .github/workflows/action.yml requirements*.txt; then
+            echo 'compile=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'compile=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: wtfjoke/setup-tectonic@v3
+        if: steps.print.outputs.compile == 'true'
+      - name: Compile both PDFs
+        if: steps.print.outputs.compile == 'true'
+        run: |
+          tectonic main.tex
+          (cd pt-br && tectonic main.tex)
+      - uses: ./.github/actions/check-resume-text
+        if: steps.print.outputs.compile == 'true'
+      - name: Prepare verified outputs
+        id: outputs
+        run: |
+          if [[ '${{ steps.print.outputs.compile }}' == true ]]; then
+            mv main.pdf resume.pdf
+            mv pt-br/main.pdf pt-br/resume.pdf
+          fi
+          python scripts/build.py
+          digest=$(sha256sum index.html main.tex resume.pdf pt-br/{index.html,main.tex,resume.pdf} | sha256sum)
+          echo "digest=${digest%% *}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resume-${{ github.sha }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          path: |
+            index.html
+            main.tex
+            resume.pdf
+            pt-br/index.html
+            pt-br/main.tex
+            pt-br/resume.pdf
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    outputs:
+      final: ${{ steps.push.outputs.final }}
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify outputs from this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ needs.build.outputs.digest }}
+        run: |
+          dir="$RUNNER_TEMP/generated"
+          gh run download "$GITHUB_RUN_ID" -n "resume-$GITHUB_SHA-$GITHUB_RUN_ATTEMPT" -D "$dir"
+          files=(index.html main.tex resume.pdf pt-br/{index.html,main.tex,resume.pdf})
+          digest=$(cd "$dir" && sha256sum "${files[@]}" | sha256sum)
+          test "${digest%% *}" = "$EXPECTED"
+          for path in "${files[@]}"; do
+            test -f "$dir/$path" && test ! -L "$dir/$path" || exit 1
+            cp --remove-destination "$dir/$path" "$path"
+          done
+          git add -- "${files[@]}"
+      - name: Publish only at the current main tip
+        id: push
+        run: |
+          tip=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          test "$tip" = "$GITHUB_SHA" || { echo 'main changed. Run the workflow on the new tip.' >&2; exit 1; }
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'build(cv): refresh localized resume outputs'
+            git push origin HEAD:refs/heads/main
+          fi
+          final=$(git rev-parse HEAD)
+          test "$final" = "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          echo "final=$final" >> "$GITHUB_OUTPUT"
+          echo "CV main commit: $final" >> "$GITHUB_STEP_SUMMARY"
+
+  deployment:
+    needs: publish
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-    # Run only when resume update workflow succeeds, or when manually triggered.
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
-
+      statuses: read
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - uses: actions/cache@v3
-        name: Tectonic Cache
-        with:
-          path: ~/.cache/Tectonic
-          key: ${{ runner.os }}-tectonic-${{ hashFiles('**/*.tex') }}
-          restore-keys: |
-            ${{ runner.os }}-tectonic-
-
-      - uses: wtfjoke/setup-tectonic@v3
-
-      - name: Run Tectonic
-        run: tectonic main.tex
-
-      - name: Run Tectonic for Brazilian Portuguese resume
-        run: cd pt-br && tectonic main.tex
-
-      - uses: actions/setup-python@v4
-        with:
-          python-version: "3.10"
-
-      - name: Check PDF text and ATS extraction
-        uses: ./.github/actions/check-resume-text
-
-      - name: Upload pdf
-        uses: actions/upload-artifact@v4
-        with:
-          name: main
-          path: |
-            main.pdf
-            pt-br/main.pdf
-
-      - name: Commit and Push PDF
+      - name: Check Vercel on the final commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FINAL: ${{ needs.publish.outputs.final }}
         run: |
-          mv main.pdf resume.pdf
-          mv pt-br/main.pdf pt-br/resume.pdf
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add resume.pdf pt-br/resume.pdf
-          git commit -m 'build: Update generated PDF' || echo "No changes to commit"
-          git push origin main
+          for attempt in {1..30}; do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$FINAL/status" \
+              --jq '.statuses[] | select(.context == "Vercel") | .state')
+            case "$state" in
+              success) echo "Vercel deployed $FINAL"; exit 0 ;;
+              failure|error) echo "Vercel failed for $FINAL" >&2; exit 1 ;;
+            esac
+            sleep 10
+          done
+          echo "No successful Vercel status for $FINAL" >&2
+          exit 1
