@@ -44,12 +44,9 @@
             --menu-layer: 2;
             --language-picker-menu-min-width: 10rem;
             --language-picker-menu-padding: 0.35rem;
-            --language-menu-shadow-offset: 0.35rem;
             --language-picker-menu-a-padding: 0.55rem 0.65rem;
             --language-picker-menu-a-focus-outline-width: 2px;
             --language-picker-menu-a-focus-outline-offset: -2px;
-            --hero-border-bottom-width: 3px;
-            --hero-padding: 0 0 clamp(2rem, 4vw, 3rem);
             --hero-margin-bottom: clamp(2.5rem, 5vw, 4rem);
             --h1-margin: 0;
             --h1-font-size: clamp(2.75rem, 6.6vw, 6rem);
@@ -91,7 +88,6 @@
             --skills-list-gap: 0.75rem;
             --skills-label-font-size: 1rem;
             --mobile-page-shell-padding: 1.25rem 1rem 2.5rem;
-            --mobile-hero-padding: 0 0 1.75rem;
             --mobile-hero-margin-bottom: 2rem;
             --mobile-entry-logo-size: 3.5rem;
             --mobile-h1-font-size: clamp(2.65rem, 8vw, 3.5rem);
@@ -212,7 +208,6 @@
             padding: var(--language-picker-menu-padding);
             border: var(--border-width) solid var(--border-light);
             background: var(--background);
-            box-shadow: var(--language-menu-shadow-offset) var(--language-menu-shadow-offset) 0 var(--border-light);
         }
 
         .language-picker__menu a {
@@ -243,8 +238,6 @@
         }
 
         .hero {
-            border-bottom: var(--hero-border-bottom-width) solid var(--border);
-            padding: var(--hero-padding);
             margin-bottom: var(--hero-margin-bottom);
         }
 
@@ -425,7 +418,6 @@
             }
 
             .hero {
-                padding: var(--mobile-hero-padding);
                 margin-bottom: var(--mobile-hero-margin-bottom);
             }
 
